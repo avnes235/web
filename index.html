@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-11-28-2330">
+<meta name="app-version" content="2026-11-29-0100">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -5095,6 +5095,30 @@ html{scrollbar-gutter:stable}
 .pchb .pf{background:radial-gradient(circle at 35% 30%,#ffffffaa 0 18%,transparent 20%),var(--pc);border:2.5px solid #000;box-shadow:0 2px 0 #0007}
 .pchd{display:grid;place-items:center;padding:6px;background:#fffdf6}
 .pchd svg{width:100%;height:100%}
+/* 2026-11-28-d */
+@media (min-width:881px){
+ .nav5 .nb[data-v="ayuda"]{display:flex!important;margin-top:auto;order:90}
+ .nav5 #navAdmin{order:80}
+ .nav5 .navfoot{margin-top:10px!important;order:99}
+ #buffStack{right:auto;left:14px;top:auto;bottom:150px;align-items:flex-start;flex-direction:column-reverse}
+}
+.foldh.fold2{position:relative;overflow:hidden;gap:14px;padding:12px 14px;border:2px solid color-mix(in srgb,var(--fc) 70%,#000);background:linear-gradient(90deg,color-mix(in srgb,var(--fc) 24%,var(--card)),var(--card) 70%);box-shadow:0 4px 0 #0008}
+.foldh.fold2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fc)}
+.foldh.fold2 .fhi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--fc) 30%,#000);border:2px solid #000}
+.foldh.fold2 .fhi .emo{font-size:26px}
+.foldh.fold2 .fht{flex:0 1 auto}
+.foldh.fold2 .fht b{font-size:18px}
+.foldh.fold2 .fht small{opacity:.85}
+.foldh.fold2 .fhb{flex:none;margin-left:6px;padding:9px 16px;border-radius:999px;background:var(--fc);color:#141a2e;border:2px solid #000;font:900 14px var(--f-b);box-shadow:0 3px 0 #000;white-space:nowrap}
+.foldh.fold2[aria-expanded="false"] .fhb{animation:fhBob 2.8s ease-in-out infinite}
+.foldh.fold2[aria-expanded="true"]{background:var(--card)}
+.foldh.fold2[aria-expanded="true"] .fhb{background:transparent;color:var(--fg);border-color:var(--line);box-shadow:none}
+.foldh.fold2:hover{filter:brightness(1.12)}
+.foldh.fold2 .fhc{display:none}
+@keyframes fhBob{0%,80%,100%{transform:none}86%{transform:translateY(3px)}93%{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.foldh.fold2 .fhb{animation:none!important}}
+@media (max-width:620px){.foldh.fold2{flex-wrap:wrap}.foldh.fold2 .fht{flex:1 1 calc(100% - 70px)}.foldh.fold2 .fhb{flex:1 1 100%;margin:2px 0 0;text-align:center}}
+.hlpset{width:100%;margin:0 0 14px;justify-content:center;gap:8px}
 </style>
 
 <!-- ===== SEO: Casinetori ===== -->
@@ -16500,7 +16524,7 @@ try{if(!FAQ.some(x=>x[0]==='¿Cómo se juega al Parchís?'))FAQ.unshift(['¿Cóm
 try{if(!FAQ.some(x=>x[0]==='¿Cuánto devuelven los juegos nuevos del casino?'))FAQ.unshift(['¿Cuánto devuelven los juegos nuevos del casino?','Video póker, alrededor del 96 % jugando bien; Bacará, un 98,8-99 % (el empate, un 85,6 %); Rueda de la Fortuna, el 96 %; Dragón y Tigre, alrededor del 96 %; Doble o Nada, un 97 % por cada lanzamiento. Las tablas completas están en la página de probabilidades.'])}catch(e){}
 try{i18nAdd([['Más claro y más bonito','Clearer and nicer','Plus clair et plus joli','Mais claro e mais bonito'],['Botón de Ayuda','Help button','Bouton Aide','Botão de Ajuda'],['Arriba, al lado del título, siempre a mano: te explica la pantalla y te lleva a los tutoriales, las preguntas y las novedades.','Always at the top, next to the title: it explains the screen and takes you to tutorials, questions and what\'s new.','Toujours en haut, à côté du titre : il explique l\'écran et t\'emmène aux tutoriels, questions et nouveautés.','Sempre em cima, ao lado do título: explica o ecrã e leva-te aos tutoriais, perguntas e novidades.'],['Menos cosas a la vez','Fewer things at once','Moins de choses à la fois','Menos coisas ao mesmo tempo'],['Locuras, la Caja fuerte, el Banco, los Premios cada hora y otras partes grandes ahora se abren y se cierran con un toque. Al cambiar de sección vuelves arriba y la pantalla ya no salta.','Madness, the Safe, the Bank, Hourly prizes and other big parts now open and close with one tap. Changing section takes you to the top and the screen no longer jumps.','Folies, le Coffre-fort, la Banque, les Prix chaque heure et d\'autres grandes parties s\'ouvrent et se ferment d\'un toucher. En changeant de section tu remontes en haut et l\'écran ne saute plus.','Loucuras, o Cofre, o Banco, os Prémios a cada hora e outras partes grandes abrem-se e fecham-se com um toque. Ao mudar de secção voltas ao topo e o ecrã já não salta.'],['Dibujos nuevos y arreglos','New drawings and fixes','Nouveaux dessins et corrections','Desenhos novos e correções'],['Portadas dibujadas para los juegos nuevos, topos de verdad, tablero de Parchís nuevo con dado dibujado. Arreglado: en Dragón y Tigre y en Bacará algunas cartas salían en blanco.','Drawn covers for the new games, real moles, a new Ludo board with a drawn die. Fixed: in Dragon Tiger and Baccarat some cards showed up blank.','Couvertures dessinées pour les nouveaux jeux, vraies taupes, nouveau plateau de Petits chevaux avec un dé dessiné. Corrigé : dans Dragon Tigre et Baccara certaines cartes apparaissaient blanches.','Capas desenhadas para os jogos novos, toupeiras a sério, tabuleiro de Ludo novo com dado desenhado. Corrigido: no Dragão e Tigre e no Bacará algumas cartas apareciam em branco.']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Dónde está la ayuda?'))FAQ.unshift(['¿Dónde está la ayuda?','Arriba del todo, al lado del nombre de la sección, tienes el botón amarillo «Ayuda» (en el móvil es un «?» amarillo). Te explica la pantalla en la que estás y te lleva a los tutoriales, a las preguntas frecuentes y a las novedades.'])}catch(e){}
-try{if(!FAQ.some(x=>x[0]==='¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?'))FAQ.unshift(['¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?','Siguen en el mismo sitio, pero plegados para que la pantalla no abrume. Toca su barra («Ver») para abrirlos y otra vez («Ocultar») para cerrarlos. El juego recuerda cómo los dejaste.'])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?'))FAQ.unshift(['¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?','Siguen en el mismo sitio, pero plegados para que la pantalla no abrume. Toca su barra de color («▼ Abrir») para abrirlos y otra vez para cerrarlos. El juego recuerda cómo los dejaste.'])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -17771,6 +17795,21 @@ window.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 setInterval(()=>{if(document.hidden)return;try{foldSync()}catch(e){}},1500);
 setTimeout(()=>{try{foldSync();hlpSync()}catch(e){}},300);
 try{i18nAdd([['Ayuda','Help','Aide','Ajuda'],['Ocultar','Hide','Masquer','Ocultar'],['Ver','Show','Voir','Ver'],['Toca para ocultar','Tap to hide','Touche pour masquer','Toca para ocultar'],['📚 Tutoriales','📚 Tutorials','📚 Tutoriels','📚 Tutoriais'],['❓ Preguntas','❓ Questions','❓ Questions','❓ Perguntas'],['✨ Novedades','✨ What\'s new','✨ Nouveautés','✨ Novidades'],['❓ ¿Cómo se gana?','❓ How do you win?','❓ Comment on gagne ?','❓ Como se ganha?'],['Locuras: todo a una tirada','Madness: all on one shot','Folies : tout en un coup','Loucuras: tudo numa jogada'],['Premios cada hora','Hourly prizes','Prix chaque heure','Prémios a cada hora'],['La Torre y Renacer','The Tower and Rebirth','La Tour et Renaître','A Torre e Renascer'],['Caja fuerte','Safe','Coffre-fort','Cofre'],['Banco','Bank','Banque','Banco'],['¿Qué es Casinetori?','What is Casinetori?','Qu\'est-ce que Casinetori ?','O que é Casinetori?'],['Tus jugadas','Your plays','Tes coups','As tuas jogadas']])}catch(e){}
+/* ===================== 2026-11-28-d: Ayuda en el menú, avisos que no tapan y barras plegadas que se ven ===================== */
+const FOLD_C={lz:'#ff6a2b',toppay:'#ffd600',sinks:'#b06bff',safe:'#e8c15a',bank:'#3f9bff',about:'#7fd3ff',mom:'#ff5fa8'};
+const FOLD_DEF={lz:1,toppay:1,sinks:1};
+foldOpen=function(k){const f=S.fold||{};return k in f?!!f[k]:!!FOLD_DEF[k]};
+foldSet=function(k,on){S.fold=S.fold||{};S.fold[k]=on?1:0;try{save()}catch(e){}foldSync()};
+foldSync=function(){FOLDS.forEach(([sel,k,em,t,sub])=>{const el=document.querySelector(sel);if(!el)return;
+  let h=el.previousElementSibling;if(!h||h.dataset.foldh!==k){h=document.createElement('button');h.type='button';h.className='foldh fold2';h.dataset.foldh=k;el.insertAdjacentElement('beforebegin',h)}
+  const on=foldOpen(k);el.dataset.fold=k;el.classList.toggle('fold-x',!on);h.setAttribute('aria-expanded',on);h.style.setProperty('--fc',FOLD_C[k]||'#ffd600');h.classList.add('fold2');
+  let s='';try{s=sub()}catch(e){}
+  const html=`<span class="fhi"><span class="emo">${em}</span></span><span class="fht"><b>${t}</b><small>${on?'Toca la barra para cerrarlo':esc(s)}</small></span><span class="fhb">${on?'▲ Cerrar':'▼ Abrir'}</span>`;
+  if(h._h!==html){h._h=html;h.innerHTML=html}h.hidden=!!(el.hidden||el.style.display==='none')})};
+/* Ajustes: acceso a la Ayuda (en el móvil no cabe en la barra de abajo) */
+{const _ra=renderAjustes;renderAjustes=function(){const r=_ra.apply(this,arguments);try{const b=$('#cfgBody');if(b&&!b.querySelector('.hlpset'))b.insertAdjacentHTML('afterbegin','<button class="btn alt hlpset" type="button" data-hlgo="tuto"><span class="emo">❓</span> Ayuda: tutoriales, preguntas y novedades</button>')}catch(e){}return r}}
+try{foldSync()}catch(e){}
+try{i18nAdd([['▼ Abrir','▼ Open','▼ Ouvrir','▼ Abrir'],['▲ Cerrar','▲ Close','▲ Fermer','▲ Fechar'],['Toca la barra para cerrarlo','Tap the bar to close it','Touche la barre pour fermer','Toca na barra para fechar'],['Ayuda: tutoriales, preguntas y novedades','Help: tutorials, questions and what\'s new','Aide : tutoriels, questions et nouveautés','Ajuda: tutoriais, perguntas e novidades']])}catch(e){}
 })();
 </script>
 
