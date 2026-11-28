@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-11-29-0100">
+<meta name="app-version" content="2026-11-29-0200">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -5119,6 +5119,26 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){.foldh.fold2 .fhb{animation:none!important}}
 @media (max-width:620px){.foldh.fold2{flex-wrap:wrap}.foldh.fold2 .fht{flex:1 1 calc(100% - 70px)}.foldh.fold2 .fhb{flex:1 1 100%;margin:2px 0 0;text-align:center}}
 .hlpset{width:100%;margin:0 0 14px;justify-content:center;gap:8px}
+/* 2026-11-29-a: ratón */
+@media (hover:hover) and (pointer:fine){
+ .czcard,.gcard,.prod,.cjbox,.nwtiles button{transition:transform .18s ease-out,box-shadow .18s ease-out;transform-style:preserve-3d;will-change:transform}
+ .fx-tilt{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-3px)!important;box-shadow:6px 8px 0 #000!important;position:relative}
+ .fx-tilt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff2e,transparent 45%);z-index:3}
+ .foldh.fold2.fx-tilt{transform:translateY(-2px)!important}
+ #nav .nb .ico{transition:transform .2s ease-out}
+ #nav .nb:hover .ico{transform:rotate(-8deg) scale(1.12)}
+ .btn{transition:transform .12s ease-out,filter .12s}
+ .btn:not(:disabled):hover{transform:translateY(-1px)}
+ .btn:not(:disabled):active{transform:translateY(1px) scale(.97)}
+ #nav .brand .fx-l{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+ #nav .brand:hover .fx-l{transform:translateY(-4px) rotate(calc((var(--i) - 4) * 1.5deg));transition-delay:calc(var(--i) * 25ms)}
+ .chip:hover .coin,.chip:hover .emo:first-child{animation:fxSpin .6s ease-out}
+}
+@keyframes fxSpin{to{transform:rotateY(360deg)}}
+.fx-spark{position:fixed;width:0;height:0;pointer-events:none;z-index:200}
+.fx-spark i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:2px;border:1px solid #000;animation:fxSp .5s ease-out forwards}
+@keyframes fxSp{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-tilt{transform:none!important}.fx-spark{display:none}#nav .brand .fx-l{transform:none!important}}
 </style>
 
 <!-- ===== SEO: Casinetori ===== -->
@@ -7371,6 +7391,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-11-29-a',t:'Más vivo',items:[['🖱️','Todo reacciona al ratón','En el ordenador, las tarjetas de los juegos se inclinan un poco y brillan donde pasas el ratón, y los botones importantes sueltan chispitas. Si no te gusta, se quita en Ajustes.','new','#ff5fa8'],['❓','Ayuda siempre a mano','En el ordenador, la Ayuda está abajo del todo en el menú de la izquierda; en el móvil, dentro de Ajustes. Las partes plegadas ahora tienen color y un botón «▼ Abrir» bien visible.','imp','#6b8bff']]},
  {v:'2026-11-28-c',t:'Más claro y más bonito',items:[['❓','Botón de Ayuda','Arriba, al lado del título, siempre a mano: te explica la pantalla y te lleva a los tutoriales, las preguntas y las novedades.','imp','#ffd600'],['📂','Menos cosas a la vez','Locuras, la Caja fuerte, el Banco, los Premios cada hora y otras partes grandes ahora se abren y se cierran con un toque. Al cambiar de sección vuelves arriba y la pantalla ya no salta.','imp','#3f9bff'],['🎨','Dibujos nuevos y arreglos','Portadas dibujadas para los juegos nuevos, topos de verdad, tablero de Parchís nuevo con dado dibujado. Arreglado: en Dragón y Tigre y en Bacará algunas cartas salían en blanco.','fix','#14e08a']]},
  {v:'2026-11-28-b',t:'10 juegos nuevos',items:[['🎮','5 minijuegos nuevos','2048, Apila, Topos, Simón y Parchís (tú contra 3 bots, se sale con un 5). Todos con récord semanal y clasificación.','new','#3f9bff'],['🃏','5 juegos de casino nuevos','Video póker (hasta x250), Bacará, Rueda de la Fortuna (hasta x48), Dragón y Tigre y Doble o Nada (cara o cruz, hasta x2.800).','new','#ff4d63']]},
  {v:'2026-11-28',t:'El juego, ordenado',items:[['🧹','Menú de 5 secciones','Inicio, Casino, Juegos, Tienda y Competir. El Trading está dentro del Casino, la Fábrica en Juegos, la Bolsa en la Tienda, y la Clasificación, los duelos y los Logros en Competir.','new','#ffd600'],['🎨','4 estilos para elegir','Calle, Tapete, Vino y Medianoche, sin brillos de neón. Cámbialo en Ajustes.','new','#14e08a'],['⚔️','Reta a alguien desde el juego','En Dados, Tragaperras, Carreras, Ruleta, Blackjack, Mayor o menor y Cajas hay un botón para jugar eso mismo contra gente de verdad.','new','#ff6b4a'],['🔢','Cifras más claras y menos avisos','Las cifras largas llevan su abreviatura al lado (por ejemplo, 1,68 cuatrill.) y sale un solo aviso a la vez.','fix','#7fd3ff']]},
@@ -16525,6 +16546,7 @@ try{if(!FAQ.some(x=>x[0]==='¿Cuánto devuelven los juegos nuevos del casino?'))
 try{i18nAdd([['Más claro y más bonito','Clearer and nicer','Plus clair et plus joli','Mais claro e mais bonito'],['Botón de Ayuda','Help button','Bouton Aide','Botão de Ajuda'],['Arriba, al lado del título, siempre a mano: te explica la pantalla y te lleva a los tutoriales, las preguntas y las novedades.','Always at the top, next to the title: it explains the screen and takes you to tutorials, questions and what\'s new.','Toujours en haut, à côté du titre : il explique l\'écran et t\'emmène aux tutoriels, questions et nouveautés.','Sempre em cima, ao lado do título: explica o ecrã e leva-te aos tutoriais, perguntas e novidades.'],['Menos cosas a la vez','Fewer things at once','Moins de choses à la fois','Menos coisas ao mesmo tempo'],['Locuras, la Caja fuerte, el Banco, los Premios cada hora y otras partes grandes ahora se abren y se cierran con un toque. Al cambiar de sección vuelves arriba y la pantalla ya no salta.','Madness, the Safe, the Bank, Hourly prizes and other big parts now open and close with one tap. Changing section takes you to the top and the screen no longer jumps.','Folies, le Coffre-fort, la Banque, les Prix chaque heure et d\'autres grandes parties s\'ouvrent et se ferment d\'un toucher. En changeant de section tu remontes en haut et l\'écran ne saute plus.','Loucuras, o Cofre, o Banco, os Prémios a cada hora e outras partes grandes abrem-se e fecham-se com um toque. Ao mudar de secção voltas ao topo e o ecrã já não salta.'],['Dibujos nuevos y arreglos','New drawings and fixes','Nouveaux dessins et corrections','Desenhos novos e correções'],['Portadas dibujadas para los juegos nuevos, topos de verdad, tablero de Parchís nuevo con dado dibujado. Arreglado: en Dragón y Tigre y en Bacará algunas cartas salían en blanco.','Drawn covers for the new games, real moles, a new Ludo board with a drawn die. Fixed: in Dragon Tiger and Baccarat some cards showed up blank.','Couvertures dessinées pour les nouveaux jeux, vraies taupes, nouveau plateau de Petits chevaux avec un dé dessiné. Corrigé : dans Dragon Tigre et Baccara certaines cartes apparaissaient blanches.','Capas desenhadas para os jogos novos, toupeiras a sério, tabuleiro de Ludo novo com dado desenhado. Corrigido: no Dragão e Tigre e no Bacará algumas cartas apareciam em branco.']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Dónde está la ayuda?'))FAQ.unshift(['¿Dónde está la ayuda?','Arriba del todo, al lado del nombre de la sección, tienes el botón amarillo «Ayuda» (en el móvil es un «?» amarillo). Te explica la pantalla en la que estás y te lleva a los tutoriales, a las preguntas frecuentes y a las novedades.'])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?'))FAQ.unshift(['¿Dónde se ha ido Locuras (o la Caja fuerte, o el Banco)?','Siguen en el mismo sitio, pero plegados para que la pantalla no abrume. Toca su barra de color («▼ Abrir») para abrirlos y otra vez para cerrarlos. El juego recuerda cómo los dejaste.'])}catch(e){}
+try{i18nAdd([['Más vivo','More alive','Plus vivant','Mais vivo'],['Todo reacciona al ratón','Everything reacts to the mouse','Tout réagit à la souris','Tudo reage ao rato'],['En el ordenador, las tarjetas de los juegos se inclinan un poco y brillan donde pasas el ratón, y los botones importantes sueltan chispitas. Si no te gusta, se quita en Ajustes.','On computer, game cards tilt a little and shine where your mouse is, and big buttons throw sparks. You can turn it off in Settings.','Sur ordinateur, les cartes des jeux s\'inclinent un peu et brillent sous la souris, et les gros boutons font des étincelles. Désactivable dans Réglages.','No computador, os cartões dos jogos inclinam-se um pouco e brilham onde passas o rato, e os botões grandes soltam faíscas. Podes desligar nos Ajustes.'],['Ayuda siempre a mano','Help always at hand','L\'aide toujours à portée','Ajuda sempre à mão'],['En el ordenador, la Ayuda está abajo del todo en el menú de la izquierda; en el móvil, dentro de Ajustes. Las partes plegadas ahora tienen color y un botón «▼ Abrir» bien visible.','On computer, Help is at the bottom of the left menu; on mobile, inside Settings. Folded sections now have colour and a clear «▼ Open» button.','Sur ordinateur, l\'Aide est tout en bas du menu de gauche ; sur mobile, dans Réglages. Les parties repliées ont maintenant une couleur et un bouton « ▼ Ouvrir » bien visible.','No computador, a Ajuda está no fundo do menu da esquerda; no telemóvel, dentro dos Ajustes. As partes dobradas têm agora cor e um botão «▼ Abrir» bem visível.']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -17810,6 +17832,31 @@ foldSync=function(){FOLDS.forEach(([sel,k,em,t,sub])=>{const el=document.querySe
 {const _ra=renderAjustes;renderAjustes=function(){const r=_ra.apply(this,arguments);try{const b=$('#cfgBody');if(b&&!b.querySelector('.hlpset'))b.insertAdjacentHTML('afterbegin','<button class="btn alt hlpset" type="button" data-hlgo="tuto"><span class="emo">❓</span> Ayuda: tutoriales, preguntas y novedades</button>')}catch(e){}return r}}
 try{foldSync()}catch(e){}
 try{i18nAdd([['▼ Abrir','▼ Open','▼ Ouvrir','▼ Abrir'],['▲ Cerrar','▲ Close','▲ Fermer','▲ Fechar'],['Toca la barra para cerrarlo','Tap the bar to close it','Touche la barre pour fermer','Toca na barra para fechar'],['Ayuda: tutoriales, preguntas y novedades','Help: tutorials, questions and what\'s new','Aide : tutoriels, questions et nouveautés','Ajuda: tutoriais, perguntas e novidades']])}catch(e){}
+/* ===================== 2026-11-29-a: la página reacciona al ratón (suave, sin marear) ===================== */
+const FX11_TILT='.czcard,.gcard,.prod,.foldh.fold2,.cjbox,.nwtiles button,.tqcard .tqch';
+function fx11On(){try{return cfg('hoverfx')!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}}
+{let cur=null,raf=0,last=null;
+ const reset=el=>{if(!el)return;el.classList.remove('fx-tilt');el.style.removeProperty('--rx');el.style.removeProperty('--ry')};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;last=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const ev=last;if(!fx11On()){reset(cur);cur=null;return}
+   const el=ev.target.closest&&ev.target.closest(FX11_TILT);if(el!==cur){reset(cur);cur=el}if(!el)return;
+   const r=el.getBoundingClientRect();if(r.width>900||r.height>700){return}
+   const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,amp=r.width>500?1.5:4;
+   el.classList.add('fx-tilt');el.style.setProperty('--rx',((.5-y)*amp).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*amp).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')})},{passive:true});
+ document.addEventListener('pointerleave',()=>{reset(cur);cur=null},true);
+ document.addEventListener('scroll',()=>{if(cur){reset(cur);cur=null}},{passive:true})}
+/* chispitas al pulsar botones importantes */
+document.addEventListener('pointerdown',e=>{try{if(cfg('hoverfx')===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const b=e.target.closest&&e.target.closest('.btn.big,.c10-main,.lzgo,.czcard,.gcard,.fhb,.foldh,#nav .nb,.hlpbtn,[data-add]');if(!b)return;
+  const n=6,box=document.createElement('div');box.className='fx-spark';box.style.left=e.clientX+'px';box.style.top=e.clientY+'px';
+  for(let i=0;i<n;i++){const s=document.createElement('i');const a=(i/n)*Math.PI*2+Math.random()*.5,d=18+Math.random()*16;s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(1)+'px');s.style.background=['#ffd600','#ff4d63','#3f9bff','#14e08a','#ff9a1c','#fff'][i%6];box.appendChild(s)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),520)}catch(_){}},{passive:true});
+/* el logo: letras que saltan al pasar el ratón */
+function fx11Brand(){const b=document.querySelector('#nav .brand');if(!b||b.dataset.fx)return;b.dataset.fx=1;const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach((ch,i)=>{const s=document.createElement('span');s.className='fx-l';s.style.setProperty('--i',i);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)wrap(c)})};wrap(b)}
+setTimeout(()=>{try{fx11Brand()}catch(e){}},400);
+/* interruptor en Ajustes */
+{const _ra11=renderAjustes;renderAjustes=function(){const r=_ra11.apply(this,arguments);try{const b=$('#cfgBody');if(b&&!b.querySelector('[data-cfg="hoverfx"]')){const on=cfg('hoverfx')!==false;b.insertAdjacentHTML('beforeend',`<div class="crow"><span class="cl"><b>Animaciones con el ratón</b><small>Las tarjetas se inclinan un poco y brillan al pasar el ratón</small></span><button class="sw2" role="switch" data-cfg11="hoverfx" aria-checked="${on}"></button></div>`)}}catch(e){}return r}}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-cfg11]');if(!s)return;const k=s.dataset.cfg11,on=cfg(k)===false;S.cfg=S.cfg||{};S.cfg[k]=on;try{save()}catch(_){}s.setAttribute('aria-checked',on);try{sfx('click')}catch(_){}});
+try{i18nAdd([['Animaciones con el ratón','Mouse animations','Animations avec la souris','Animações com o rato'],['Las tarjetas se inclinan un poco y brillan al pasar el ratón','Cards tilt a little and shine when you hover them','Les cartes s\'inclinent un peu et brillent au survol','Os cartões inclinam-se um pouco e brilham ao passar o rato']])}catch(e){}
 })();
 </script>
 
