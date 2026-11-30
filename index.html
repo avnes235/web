@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-11-29-1200">
+<meta name="app-version" content="2026-11-30-1800">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -5210,6 +5210,37 @@ html{scrollbar-gutter:stable}
 .tpg.tpshake{animation:tpSh .3s linear}
 @keyframes tpSh{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-1px)}}
 @media (prefers-reduced-motion:reduce){.tpg.tpshake{animation:none}}
+/* 2026-11-30: sensación de juego */
+.jzf{position:fixed;z-index:250;pointer-events:none;transform:translate(-50%,-50%);font:900 26px Anton,Impact,Arial;color:#14e08a;-webkit-text-stroke:2px #000;paint-order:stroke;white-space:nowrap;animation:jzF 1.25s cubic-bezier(.2,.8,.3,1) forwards}
+.jzf.big{font-size:40px}
+@keyframes jzF{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}30%{transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
+.jzc{position:fixed;z-index:249;width:22px;height:22px;margin:-11px;border-radius:50%;display:grid;place-items:center;font:900 12px Arial;color:#7a5200;background:radial-gradient(circle at 35% 30%,#fff6c4,#ffd600 45%,#e0a800);border:2px solid #000;pointer-events:none}
+.chip.jzp{animation:jzP .28s ease-out}
+@keyframes jzP{40%{transform:scale(1.12);box-shadow:0 0 0 4px #ffd60066}100%{transform:none}}
+#gScore.jzs{display:inline-block;animation:jzS .22s ease-out}
+@keyframes jzS{40%{transform:scale(1.35);color:#ffd600}100%{transform:none}}
+#jzBig{position:fixed;inset:0;z-index:260;display:grid;place-items:center;background:radial-gradient(circle,#00000088,#000000cc);animation:jzIn .25s ease-out;cursor:pointer}
+#jzBig.out{animation:jzOut .4s ease-in forwards}
+#jzBig .jzb{position:relative;text-align:center;padding:26px 34px;border-radius:22px;border:4px solid #000;background:linear-gradient(160deg,#ffd600,#ff9a1c);box-shadow:0 10px 0 #000,0 0 0 8px #ffd60055;animation:jzPop .5s cubic-bezier(.3,1.6,.5,1)}
+#jzBig.ep .jzb{background:linear-gradient(160deg,#ff5fa8,#a35cff 55%,#3f9bff);color:#fff}
+#jzBig .jzb::before{content:'';position:absolute;inset:-60px;z-index:-1;background:repeating-conic-gradient(#ffd60033 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:jzRot 6s linear infinite}
+#jzBig small{display:block;font:900 22px Anton,Impact,Arial;letter-spacing:1px;color:#141a2e}
+#jzBig.ep small{color:#fff}
+#jzBig .jzn{display:block;font:900 clamp(38px,9vw,64px) Anton,Impact,Arial;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke;margin:4px 0}
+#jzBig em{display:inline-block;font:900 20px Anton,Impact,Arial;font-style:normal;background:#141a2e;color:#ffd600;padding:4px 14px;border-radius:999px}
+@keyframes jzIn{from{opacity:0}}@keyframes jzOut{to{opacity:0;transform:scale(1.05)}}
+@keyframes jzPop{from{transform:scale(.3) rotate(-8deg)}}
+@keyframes jzRot{to{transform:rotate(360deg)}}
+.jzrec{margin:-4px auto 10px;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#ffd600,#ff9a1c);color:#141a2e;font:900 18px Anton,Impact,Arial;border:3px solid #000;animation:jzPop .5s cubic-bezier(.3,1.6,.5,1);text-align:center}
+.jzrec small{display:block;font:700 11px var(--f-b,Arial);opacity:.8}
+#jzLvl{position:fixed;left:50%;top:18%;z-index:255;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;background:linear-gradient(90deg,#a35cff,#3f9bff);border:3px solid #000;box-shadow:0 6px 0 #000;color:#fff;font:900 28px Anton,Impact,Arial;pointer-events:none;animation:jzLv 2.2s ease forwards}
+#jzLvl span{font-size:26px}
+@keyframes jzLv{0%{opacity:0;transform:translate(-50%,-30px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+/* el botón principal de jugar brilla de vez en cuando */
+.c10-main{position:relative;overflow:hidden}
+.c10-main::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:skewX(-20deg);animation:jzSh 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes jzSh{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.c10-main::after,#jzBig .jzb::before{animation:none}.jzf,.jzc{display:none}}
 </style>
 
 <!-- ===== SEO: Casinetori ===== -->
@@ -7462,6 +7493,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-11-30-a',t:'Premios que se sienten',items:[['💰','Ganar se nota','Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','imp','#ffd600'],['🎮','Minijuegos con más chispa','Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','imp','#ff5fa8']]},
  {v:'2026-11-29-d',t:'Más fácil de usar',items:[['📂','Lo plegado se abre en su sitio','Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','imp','#3f9bff'],['🚗','Tráfico de verdad y más efectos','En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','imp','#14e08a'],['✍️','Textos más claros','Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','fix','#ffd600']]},
  {v:'2026-11-29-c',t:'3 juegos nuevos',items:[['🚗','Adivina el vehículo (casino)','¿Qué sale del túnel? Coche x1,9, moto x3,8, camión x6,3, autobús x11,9… o algo raro (ambulancia, tractor o limusina) x47.','new','#3f9bff'],['🔮','Carrera de canicas (casino)','Seis canicas bajan por la pista: elige tu color y, si llega la primera, cobras x5,7.','new','#ff9a1c'],['⭕','Anillos (Juegos)','La bola sale hacia arriba: toca cuando el hueco del anillo pase por arriba para atravesarlo. Cada anillo estalla y el siguiente gira más rápido.','new','#ff5fa8']]},
  {v:'2026-11-29-b',t:'🎄 Navidad en camino',items:[['🎄','Evento de Navidad (1 dic - 6 ene)','Junta copos de nieve ❄️ con misiones, el calendario de Adviento (un regalo cada día, más grande el 24, el 25, el 31, el 1 y el 6), los regalos que cruzan la pantalla y la Ruleta de Navidad. Caras, colores, marcos, fondos y títulos exclusivos de Navidad 2026, y podio con premio para los tres primeros.','new','#e8333a']]},
@@ -16626,6 +16658,7 @@ try{if(!FAQ.some(x=>x[0]==='¿Qué es el evento de Navidad?'))FAQ.unshift(['¿Qu
 try{i18nAdd([['3 juegos nuevos','3 new games','3 nouveaux jeux','3 jogos novos'],['Adivina el vehículo (casino)','Guess the vehicle (casino)','Devine le véhicule (casino)','Adivinha o veículo (casino)'],['¿Qué sale del túnel? Coche x1,9, moto x3,8, camión x6,3, autobús x11,9… o algo raro (ambulancia, tractor o limusina) x47.','What comes out of the tunnel? Car x1.9, motorbike x3.8, truck x6.3, bus x11.9… or something rare (ambulance, tractor or limo) x47.','Qu\'est-ce qui sort du tunnel ? Voiture x1,9, moto x3,8, camion x6,3, bus x11,9… ou un rare (ambulance, tracteur ou limousine) x47.','O que sai do túnel? Carro x1,9, mota x3,8, camião x6,3, autocarro x11,9… ou algo raro (ambulância, trator ou limusina) x47.'],['Carrera de canicas (casino)','Marble race (casino)','Course de billes (casino)','Corrida de berlindes (casino)'],['Seis canicas bajan por la pista: elige tu color y, si llega la primera, cobras x5,7.','Six marbles race down the track: pick your colour and if it finishes first you win x5.7.','Six billes dévalent la piste : choisis ta couleur et si elle arrive première tu gagnes x5,7.','Seis berlindes descem a pista: escolhe a tua cor e, se chegar primeiro, ganhas x5,7.'],['Anillos (Juegos)','Rings (Games)','Anneaux (Jeux)','Anéis (Jogos)'],['La bola sale hacia arriba: toca cuando el hueco del anillo pase por arriba para atravesarlo. Cada anillo estalla y el siguiente gira más rápido.','The ball shoots up: tap when the ring\'s gap is at the top to get through. Each ring bursts and the next spins faster.','La bille part vers le haut : touche quand le trou de l\'anneau est en haut pour le traverser. Chaque anneau éclate et le suivant tourne plus vite.','A bola sai para cima: toca quando o buraco do anel estiver em cima para o atravessar. Cada anel rebenta e o seguinte gira mais depressa.']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Cuánto devuelven Adivina el vehículo y la Carrera de canicas?'))FAQ.unshift(['¿Cuánto devuelven Adivina el vehículo y la Carrera de canicas?','Adivina el vehículo devuelve alrededor del 95 % (el coche sale la mitad de las veces y paga x1,9; lo raro sale un 2 % y paga x47). La Carrera de canicas devuelve el 95 %: cada canica tiene 1 de 6 de ganar y paga x5,7.'])}catch(e){}
 try{i18nAdd([['Más fácil de usar','Easier to use','Plus simple à utiliser','Mais fácil de usar'],['Lo plegado se abre en su sitio','Folded parts open in place','Les parties repliées s\'ouvrent sur place','As partes dobradas abrem no sítio'],['Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','When you tap a folded bar, its content opens right below it and the bar stays put. Changing section has a short, smooth transition.','Quand tu touches une barre repliée, son contenu s\'ouvre juste en dessous et la barre ne bouge pas. Changer de section a une transition courte et douce.','Ao tocar numa barra dobrada, o conteúdo abre logo por baixo e a barra não se mexe. Mudar de secção tem uma transição curta e suave.'],['Tráfico de verdad y más efectos','Real traffic and more effects','Vrai trafic et plus d\'effets','Trânsito a sério e mais efeitos'],['En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','In Guess the vehicle, traffic never stops: bet and the next one out of the tunnel is yours. Rings has a crash effect and every hit in Moles throws stars.','Dans Devine le véhicule, la circulation ne s\'arrête plus : mise et le prochain qui sort du tunnel est le tien. Anneaux a un effet de choc et chaque coup dans Taupes lance des étoiles.','No Adivinha o veículo passam carros sem parar: apostas e o próximo a sair do túnel é o teu. Anéis tem efeito ao bater e em Toupeiras cada pancada solta estrelas.'],['Textos más claros','Clearer texts','Textes plus clairs','Textos mais claros'],['Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','Many help, FAQ and tutorial texts reviewed so they don\'t contradict each other and read better.','Beaucoup de textes d\'aide, de questions et de tutoriels revus pour qu\'ils ne se contredisent plus et se comprennent mieux.','Revistos muitos textos de ajuda, perguntas e tutoriais para não se contradizerem e se perceberem melhor.']])}catch(e){}
+try{i18nAdd([['Premios que se sienten','Wins you can feel','Des gains qu\'on ressent','Prémios que se sentem'],['Ganar se nota','Winning feels like it','Gagner se voit','Ganhar nota-se'],['Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','Every casino win shows its «+€» and coins fly to your wallet. Wins of x10 or more show a BIG WIN banner with the amount counting up (x50: EPIC WIN).','Chaque gain du casino affiche son « +€ » et les pièces volent jusqu\'à ton portefeuille. Les gains de x10 ou plus affichent GROS GAIN avec le montant qui monte (x50 : GAIN ÉPIQUE).','Cada prémio do casino mostra o seu «+€» e as moedas voam até à carteira. Prémios de x10 ou mais mostram GRANDE PRÉMIO com o valor a subir (x50: PRÉMIO ÉPICO).'],['Minijuegos con más chispa','Minigames with more spark','Mini-jeux plus vivants','Minijogos com mais vida'],['Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','Points pop as they go up, quick chains make combos, a cheer every 10 points, a party when you beat your record and new sounds. Gentle vibration on mobile (can be turned off).','Les points sautent, les enchaînements rapides font des combos, une fête à chaque record battu et de nouveaux sons. Légère vibration sur mobile (désactivable).','Os pontos saltam ao subir, cadeias rápidas dão combos, festa quando bates o recorde e sons novos. Vibração suave no telemóvel (pode-se desligar).']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18165,6 +18198,43 @@ if(GAMES.topos){const _h=GAMES.topos.hit;GAMES.topos.hit=function(b){const up=ru
   if(bomb){const g=this.el&&this.el.querySelector('.tpg');if(g){g.classList.remove('tpshake');void g.offsetWidth;g.classList.add('tpshake')}try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}return}
   b.classList.add('hitm');const fx=document.createElement('span');fx.className='tpfx'+(gold?' gold':'');fx.innerHTML=Array.from({length:8},(_,i)=>`<i style="--a:${i*45}deg"></i>`).join('')+`<b>${gold?'+3':'+1'}</b><em>¡PAM!</em>`;b.appendChild(fx);
   setTimeout(()=>b.classList.remove('hitm'),260);setTimeout(()=>fx.remove(),650)}}
+/* ===================== 2026-11-30: más sensación de juego (premios que se sienten, récords, sonidos) ===================== */
+function jzOn(){try{return !cfg('lite')&&!cfg('ultra')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}}
+function jzBuzz(p){try{if(cfg('haptic')!==false&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+let jzLastPt=null;document.addEventListener('pointerdown',e=>{jzLastPt=[e.clientX,e.clientY,performance.now()]},{capture:true,passive:true});
+function jzFrom(el){if(el&&el.getBoundingClientRect){const b=el.getBoundingClientRect();if(b.width)return[b.left+b.width/2,b.top+b.height/3]}if(jzLastPt&&performance.now()-jzLastPt[2]<8000)return[jzLastPt[0],jzLastPt[1]];return[innerWidth/2,innerHeight*.4]}
+/* texto flotante «+X €» */
+function jzFloat(x,y,txt,col,big){if(!jzOn())return;const d=document.createElement('div');d.className='jzf'+(big?' big':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';if(col)d.style.color=col;document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}
+/* monedas que vuelan hasta la cartera */
+function jzCoins(x,y,n){if(!jzOn())return;const w=$('#wCoins');if(!w||!w.offsetParent)return;const b=w.getBoundingClientRect(),tx=b.left+12,ty=b.top+b.height/2;n=Math.min(n,LOWEND?6:14);
+  for(let i=0;i<n;i++){const c=document.createElement('div');c.className='jzc';c.textContent='€';const sx=x+(Math.random()-.5)*60,sy=y+(Math.random()-.5)*40;c.style.left=sx+'px';c.style.top=sy+'px';document.body.appendChild(c);
+   const dl=i*45,dur=520+Math.random()*180;c.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${(Math.random()-.5)*80}px,${-40-Math.random()*50}px) scale(1.1)`,opacity:1,offset:.3},{transform:`translate(${tx-sx}px,${ty-sy}px) scale(.55)`,opacity:.9}],{duration:dur,delay:dl,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
+   setTimeout(()=>{c.remove();jzPulse();if(i%3===0)try{SFX.tick()}catch(_){}},dl+dur)}}
+function jzPulse(){const ch=$('#wCoins');const c=ch&&ch.closest('.chip');if(!c)return;c.classList.remove('jzp');void c.offsetWidth;c.classList.add('jzp')}
+/* gran premio: cartel con la cifra subiendo */
+function jzBig(pay,mult){if(!jzOn()||$('#jzBig'))return;const ep=mult>=50,d=document.createElement('div');d.id='jzBig';d.className=ep?'ep':'';
+  d.innerHTML=`<div class="jzb"><small>${ep?'¡PREMIO ÉPICO!':'¡GRAN PREMIO!'}</small><b class="jzn">0 €</b><em>x${String(Math.round(mult*10)/10).replace('.',',')}</em></div>`;document.body.appendChild(d);
+  const n=d.querySelector('.jzn'),t0=performance.now(),T=ep?1700:1200;let lastT=0;const f=t=>{const p=Math.min(1,(t-t0)/T),e=1-Math.pow(1-p,3);n.textContent=short(Math.floor(pay*e))+' €';if(t-lastT>70&&p<1){lastT=t;try{SFX.tick()}catch(_){}}if(p<1)requestAnimationFrame(f);else{try{SFX.jackpot()}catch(_){}}};requestAnimationFrame(f);
+  jzBuzz(ep?[60,40,60,40,120]:[50,30,80]);d.addEventListener('click',()=>d.remove());setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},ep?3200:2500)}
+/* el casino: todo premio se ve y se oye */
+{const _cw=casinoWin;casinoWin=function(n,g,bet){const r=_cw.apply(this,arguments);try{const pay=Math.floor(n),b=Math.max(1,Math.floor(bet||0)),m=pay/b;if(pay>b){const st=document.querySelector(`#c-${g} .c10-stage, #c-${g} canvas, #c-${g}`);const[x,y]=jzFrom(st);
+  jzFloat(x,y,'+'+short(pay)+' €',m>=10?'#ffd600':'#14e08a',m>=3);jzCoins(x,y,m>=10?14:m>=3?9:5);if(m>=10)setTimeout(()=>jzBig(pay,m),250);else jzBuzz(m>=3?[30,30,40]:20)}}catch(e){}return r}}
+/* minijuegos: los puntos se notan */
+{let lastS=0,lastT=0,combo=0;const _ss=setScore;setScore=function(v){const prev=score;_ss.apply(this,arguments);try{if(!running||!G||G.best==='min'||v<=prev||!jzOn())return;const el=$('#gScore');if(!el)return;
+  el.classList.remove('jzs');void el.offsetWidth;el.classList.add('jzs');const now=performance.now();combo=now-lastT<900?combo+1:1;lastT=now;
+  if(combo>=4&&combo%2===0){const[x,y]=jzFrom(el);jzFloat(x,y+30,'¡COMBO x'+combo+'!','#ff5fa8',false)}
+  const step=v>=100?50:10;if(Math.floor(v/step)>Math.floor(prev/step)&&v>=step){const[x,y]=jzFrom(el);jzFloat(x,y+30,'¡'+fmt(Math.floor(v/step)*step)+'!','#ffd600',true);try{SFX.level()}catch(_){}jzBuzz(25)}}catch(e){}}}
+/* final de partida: récord con fiesta y monedas */
+{const _ge=gEnd;gEnd=function(){const dk=gid+'.'+curDiff(),prev=S.best?S.best[dk]:undefined,before=S.coins,was=running;const r=_ge.apply(this,arguments);try{if(!was)return r;const now=S.best?S.best[dk]:undefined,gain=S.coins-before;
+  const rec=now!==undefined&&now!==prev&&prev!==undefined;setTimeout(()=>{const o=document.querySelector('.obox');const[x,y]=jzFrom(o);if(gain>0){jzFloat(x,y,'+'+short(gain)+' €','#14e08a',true);jzCoins(x,y,8)}
+   if(rec){confetti(160,x,y);try{SFX.jackpot()}catch(_){}jzBuzz([40,30,60]);if(o&&!o.querySelector('.jzrec')){o.insertAdjacentHTML('afterbegin','<div class="jzrec">🏆 ¡NUEVO RÉCORD! <small>antes: '+(G&&G.fmt?G.fmt(prev):fmt(prev))+'</small></div>')}}},120)}catch(e){}return r}}
+/* sonidos más ricos */
+Object.assign(SFX,{
+ level:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.12,'triangle',.06,0,i*.06)),
+ jackpot:()=>{[523,659,784,1047,1319,1568,2093].forEach((f,i)=>tone(f,.22,'square',.045,0,i*.07));[1047,1319,1568].forEach((f,i)=>tone(f,.5,'triangle',.05,0,.55+i*.02))},
+ win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.07,0,i*.08));tone(2093,.08,'sine',.03,0,.34)},
+ coin:()=>{tone(988,.06,'square',.04);tone(1319,.16,'square',.04,0,.06);tone(2637,.05,'sine',.02,0,.1)}});
+try{i18nAdd([['¡GRAN PREMIO!','BIG WIN!','GROS GAIN !','GRANDE PRÉMIO!'],['¡PREMIO ÉPICO!','EPIC WIN!','GAIN ÉPIQUE !','PRÉMIO ÉPICO!'],['🏆 ¡NUEVO RÉCORD!','🏆 NEW RECORD!','🏆 NOUVEAU RECORD !','🏆 NOVO RECORDE!']])}catch(e){}
 })();
 </script>
 
