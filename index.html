@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-07-1300">
+<meta name="app-version" content="2026-12-07-1400">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3220,7 +3220,6 @@ html.xm-on #nav{box-shadow:inset 0 3px 0 #1d3a22}
 html.xm-on #nav::before{content:'';position:absolute;left:0;right:0;top:-4px;height:8px;pointer-events:none;background:radial-gradient(circle,#ff4d63 0 3px,transparent 3.5px) 0 0/40px 8px,radial-gradient(circle,#ffd600 0 3px,transparent 3.5px) 10px 0/40px 8px,radial-gradient(circle,#14e08a 0 3px,transparent 3.5px) 20px 0/40px 8px,radial-gradient(circle,#3f9bff 0 3px,transparent 3.5px) 30px 0/40px 8px;animation:xmTw 1.6s steps(2) infinite}
 @keyframes xmTw{50%{opacity:.45}}
 html.xm-on .c10-main{box-shadow:inset 0 -6px 0 0 #0002,0 4px 0 #000;background-image:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff2a 14px 22px)}
-html.xm-on .brand::after{content:'🎄';position:absolute;margin-left:4px;font-size:.5em;transform:translateY(-.2em)}
 /* calendario */
 .xmadv h3{margin:0 0 4px}.xmadv>p{opacity:.85;margin:0 0 12px}
 .xmgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
@@ -3315,6 +3314,23 @@ html.xm-on .brand::after{content:'🎄';position:absolute;margin-left:4px;font-s
 .fcfull .fcrow{background:#262b3d;color:#fff;border-color:#ffffff30}.fcfull .fcrow.bt{background:#ff5f6d1c;border-color:#ff5f6d}.fcfull .fcrow.win{background:#14e08a1c;border-color:#14e08a}
 @media (max-width:420px){.psl{width:112px}.algrid{gap:7px}.ale{font-size:34px}.alflip{width:96px}}
 @media (prefers-reduced-motion:reduce){.psclaim,.psl.ready,.alc.r2::after{animation:none}}
+/* ===== menos carteles / arreglos de Navidad ===== */
+html.xm-on #nav .se-dot::after{content:'🎁'}
+#seNudge.out{opacity:0;transform:translateY(10px);transition:.3s}
+/* Inicio y Casino más compactos: menos tarjetones de por medio */
+#tqCard .tqart{display:none}
+#tqCard .tqch{min-height:0!important;padding:10px 12px!important}
+#tqCard .tqci{padding:0!important}
+#casKing{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+#casKing .kcard{padding:8px 10px!important;min-height:0!important}
+#casKing .kcard .me{display:none}
+#casKing .kcard .crown{font-size:22px!important}
+#casKing .kcard .kt b{font-size:15px!important}
+.secard .sebats,.secard .setip,.pscard .setip{display:none!important}
+.pscard .pswk:not(:has(.pswm.ok)){display:none}
+.pscard .pswk .pswm:not(.ok){display:none}
+.psfull .pswk{display:grid;gap:6px;margin:10px 0}
+.psfull .pswm{background:#262b3d;color:#fff}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7607,6 +7623,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-06-c',t:'🧘 Menos carteles',items:[['🧘','Menos carteles por medio','Los consejos y avisos que no son importantes salen como mucho uno cada 4 minutos (y nunca mientras juegas). El aviso del regalo de Adviento sale una vez al día y se va solo. Los regalos voladores y el trineo pasan menos a menudo.','imp','#14e08a'],['📐','Inicio y Casino más limpios','La tarjeta de la Torre, los reyes del casino, el evento y el pase ocupan mucho menos. Los retos de la semana están dentro del pase (en Inicio solo sale el que ya puedes cobrar).','imp','#3f9bff'],['🔧','Arreglos de Navidad','En el ordenador, el árbol del menú tapaba el cartel «Abierto 24 h»; y el botón de Inicio ya no lleva una calabaza de Halloween, sino un regalo.','fix','#ff5f6d']]},
  {v:'2026-12-07-b',t:'🔧 Arreglo en Lluvia de regalos',items:[['🔧','Lluvia de regalos ya no se congela','Cuando caía el primer trozo de carbón la partida se quedaba parada. Ya está arreglado: ahora el carbón cae y se puede esquivar.','fix','#3f9bff']]},
  {v:'2026-12-07-a',t:'⭐ Pase de temporada, Álbum y Retos',items:[['⭐','Pase de temporada gratis (50 niveles)','En Inicio tienes el Pase de temporada: ganas ⭐ jugando partidas, ganando en el casino, cobrando misiones y con 3 retos cada semana. Cada nivel tiene premio (dinero o sobres de cromos) y los niveles 10, 20, 25, 30, 40 y 50 dan cosméticos que solo salen esta temporada. Cada mes empieza una temporada nueva.','new','#ffd600'],['📒','Álbum de cromos','36 cromos en 4 páginas (Casino, Juegos, Navidad y Casinetori), comunes, raros y épicos. Abre un sobre gratis cada día y muchos más con el pase. Cada página completa da dinero y un título; los repetidos se convierten en ⭐.','new','#9a6bff'],['🤝','Retos de amigos','Si un amigo supera tu récord en un minijuego, te avisamos y puedes ir directo a recuperar tu puesto. Cada vez que le vuelves a ganar, +10 ⭐ para el pase.','new','#ff5f6d']]},
  {v:'2026-12-06-a',t:'🎄 Navidad a tope',items:[['🎄','Calendario de Adviento de verdad','Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','new','#e8333a'],['🛷','Trineo y Lluvia de regalos','De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','new','#14e08a'],['🔧','Arreglos','El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','fix','#3f9bff']]},
@@ -16782,6 +16799,7 @@ try{if(!FAQ.some(x=>x[0]==='¿Qué es el Pase de temporada?'))FAQ.unshift(['¿Qu
 try{if(!FAQ.some(x=>x[0]==='¿Cómo funciona el Álbum de cromos?'))FAQ.unshift(['¿Cómo funciona el Álbum de cromos?','Hay 36 cromos en 4 páginas. Cada sobre trae 3 (comunes, raros o épicos). Tienes un sobre gratis cada día y más en los niveles del pase. Completar una página da dinero y un título, y el álbum entero da un título especial. Los repetidos se convierten en ⭐ para el pase.'])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Qué son los Retos de amigos?'))FAQ.unshift(['¿Qué son los Retos de amigos?','Comparan tus récords de los Juegos con los de tus amigos. Si uno te supera te avisamos, y si le vuelves a ganar te llevas +10 ⭐ para el pase. Lo encuentras en la tarjeta del pase, en Inicio.'])}catch(e){}
 try{i18nAdd([['🔧 Arreglo en Lluvia de regalos','🔧 Gift rain fix','🔧 Correction de Pluie de cadeaux','🔧 Correção na Chuva de presentes'],['Lluvia de regalos ya no se congela','Gift rain no longer freezes','Pluie de cadeaux ne se fige plus','A Chuva de presentes já não congela'],['Cuando caía el primer trozo de carbón la partida se quedaba parada. Ya está arreglado: ahora el carbón cae y se puede esquivar.','When the first piece of coal fell, the game froze. It\'s fixed: now coal falls and you can dodge it.','Quand le premier morceau de charbon tombait, la partie se figeait. C\'est corrigé : le charbon tombe et on peut l\'esquiver.','Quando caía o primeiro pedaço de carvão o jogo ficava parado. Já está corrigido: agora o carvão cai e dá para fugir dele.']])}catch(e){}
+try{i18nAdd([['🧘 Menos carteles','🧘 Fewer popups','🧘 Moins de fenêtres','🧘 Menos avisos'],['Menos carteles por medio','Fewer popups in the way','Moins de fenêtres gênantes','Menos avisos pelo meio'],['Inicio y Casino más limpios','Cleaner Home and Casino','Accueil et Casino plus clairs','Início e Casino mais limpos'],['Arreglos de Navidad','Christmas fixes','Corrections de Noël','Correções de Natal'],['Los consejos y avisos que no son importantes salen como mucho uno cada 4 minutos (y nunca mientras juegas). El aviso del regalo de Adviento sale una vez al día y se va solo. Los regalos voladores y el trineo pasan menos a menudo.','Tips and minor notices now appear at most once every 4 minutes (never while you play). The advent gift reminder shows once a day and hides by itself. Flying gifts and the sleigh appear less often.','Les conseils et avis secondaires apparaissent au plus une fois toutes les 4 minutes (jamais pendant que tu joues). Le rappel du cadeau de l\'Avent apparaît une fois par jour et disparaît seul. Les cadeaux volants et le traîneau passent moins souvent.','As dicas e avisos menos importantes aparecem no máximo um a cada 4 minutos (nunca enquanto jogas). O aviso do presente do Advento aparece uma vez por dia e some sozinho. Os presentes voadores e o trenó passam menos vezes.'],['La tarjeta de la Torre, los reyes del casino, el evento y el pase ocupan mucho menos. Los retos de la semana están dentro del pase (en Inicio solo sale el que ya puedes cobrar).','The Tower card, the casino kings, the event and the pass take much less space. Weekly challenges are inside the pass (Home only shows the one you can claim).','La carte de la Tour, les rois du casino, l\'événement et le passe prennent beaucoup moins de place. Les défis de la semaine sont dans le passe (l\'Accueil ne montre que celui à encaisser).','O cartão da Torre, os reis do casino, o evento e o passe ocupam muito menos. Os desafios da semana estão dentro do passe (no Início só aparece o que já podes cobrar).'],['En el ordenador, el árbol del menú tapaba el cartel «Abierto 24 h»; y el botón de Inicio ya no lleva una calabaza de Halloween, sino un regalo.','On computers the menu tree covered the «Open 24 h» sign; and the Home button no longer shows a Halloween pumpkin, but a gift.','Sur ordinateur, le sapin du menu cachait l\'étiquette « Ouvert 24 h » ; et le bouton Accueil n\'a plus de citrouille d\'Halloween, mais un cadeau.','No computador a árvore do menu tapava o letreiro «Aberto 24 h»; e o botão Início já não tem uma abóbora do Halloween, mas um presente.']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18614,6 +18632,30 @@ setInterval(()=>{try{fcScan()}catch(_){}},60000);setTimeout(()=>{try{fcScan()}ca
 {const _rpP=renderPerfil;renderPerfil=function(){const r=_rpP.apply(this,arguments);try{
   $$('#pfBody [data-set]').forEach(b=>{const k=b.dataset.set,v=b.dataset.val||'';if(k==='av'){if(PS_FACES.includes(v)&&SE_FACES[v]&&SE_FACES[v].startsWith('ps')){const lk=b.querySelector('.lk');if(lk)lk.textContent='⭐ Pase'}return}
     if(!/^(ps\d+|alb)/.test(v))return;const own=(S.cosOwn||[]).includes(k+':'+v);if(!own){b.remove();return}const lk=b.querySelector('.lk');const t=v.startsWith('alb')?'📒 Álbum':'⭐ Pase T'+(v.match(/^ps(\d+)/)||[])[1];if(lk){lk.textContent=t;lk.classList.add('xk','sek')}else b.insertAdjacentHTML('beforeend','<span class="lk xk sek">'+t+'</span>')})}catch(_){}return r}}
+/* ===================== 2026-12-06: menos carteles (modo tranquilo) ===================== */
+/* un solo «turno» para los avisos que no son importantes: como mucho uno cada 4 minutos y nunca en el primer minuto ni jugando */
+let calmLast=-1e9;
+function calmOk(){return performance.now()>60000&&performance.now()-calmLast>240000&&$('#modal').hidden&&!(typeof running!=='undefined'&&running)&&!$('.tipbox')&&!$('#novTip')&&!$('#seNudge')}
+function calmMark(){calmLast=performance.now();try{popMark()}catch(_){}}
+/* consejos («Consejo …»): solo para quien empieza (nivel < 12) y respetando el turno */
+{const _nt=novTip;novTip=function(k,e,t,force){if(!force&&((S.lvl||1)>=12||!calmOk()))return false;const r=_nt.apply(this,arguments);if(r)calmMark();return r}}
+/* cajitas de truco (idioma, buzón…): respetan el turno */
+{const _st=showTip;showTip=function(){if(!calmOk())return;const had=!!$('.tipbox');const r=_st.apply(this,arguments);if(!had&&$('.tipbox'))calmMark();return r}}
+/* recordatorio del evento (Adviento): una vez al día, se va solo a los 10 s; el puntito del menú sigue avisando */
+{const _sn=seNudgeDraw;seNudgeDraw=function(){const p0=$('#seNudge');if(!p0&&(S.seNgD===dayKey()||!calmOk())){try{const T=seTodo(),nb=document.querySelector('#nav [data-v="inicio"]');if(nb)nb.classList.toggle('se-dot',!!(T&&S.name&&(T.tt||T.ready.length)))}catch(_){}return}
+  const r=_sn.apply(this,arguments);const p=$('#seNudge');if(p&&!p0){S.seNgD=dayKey();save();calmMark();setTimeout(()=>{if(p.isConnected){p.classList.add('out');setTimeout(()=>p.remove(),300)}},10000)}return r}}
+/* la encuesta «¿cómo has conocido…?» también espera su turno */
+{const _sa=srcAsk;srcAsk=function(){if(!calmOk())return;calmMark();return _sa.apply(this,arguments)}}
+/* regalos voladores y trineo: menos a menudo */
+{const _hp=hwPumpkin;hwPumpkin=function(){const r=_hp.apply(this,arguments);try{hwPumpT=Date.now()+(200+Math.random()*120)*1000}catch(_){}return r}}
+{const _xs=xmSleigh;xmSleigh=function(){const r=_xs.apply(this,arguments);try{xmSlT=performance.now()+(540+Math.random()*240)*1000}catch(_){}return r}}
+/* el aviso de copos ganados: con dibujos de Navidad, no de Halloween */
+{const _cp=cdPop;cdPop=function(){const r=_cp.apply(this,arguments);try{if(seXM()){const d=[...document.querySelectorAll('.cdpop')].pop();if(d)xmText(d)}}catch(_){}return r}}
+/* entre dos carteles grandes, al menos minuto y medio */
+popOk=function(){return performance.now()-popLast>90000};
+/* los retos de la semana se ven dentro del pase (en Inicio solo salen cuando hay uno para cobrar) */
+{const _po=psOpen;psOpen=function(){const r=_po.apply(this,arguments);try{const s=psWeek(),st_=$('#mbox .psstat');if(st_){st_.insertAdjacentHTML('afterend','<h3 style="margin:10px 0 0">🗓️ Retos de la semana</h3><div class="pswk">'+s.wi.map(i=>{const w=PS_WK[i],p=psWProg(s,i),ok=p>=w[1],dn=s.wd.includes(i);return`<div class="pswm ${dn?'dn':ok?'ok':''}"><span><b>${esc(w[2])}</b><small>${fmt(p)} / ${fmt(w[1])}</small></span>${dn?'<em>✔</em>':ok?`<button class="btn sm" data-pswk="${i}">+${w[3]} ⭐</button>`:`<em>+${w[3]} ⭐</em>`}<i style="width:${p/w[1]*100}%"></i></div>`}).join('')+'</div>')}}catch(_){}return r}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mbox [data-pswk]'))setTimeout(()=>{try{psOpen()}catch(_){}},50)});
 })();
 </script>
 
