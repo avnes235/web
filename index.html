@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-06-1900">
+<meta name="app-version" content="2026-12-07-1200">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3245,6 +3245,76 @@ html.xm-on .brand::after{content:'🎄';position:absolute;margin-left:4px;font-s
 @keyframes xmGot{to{transform:scale(1.4);opacity:0}}
 .rgcv{display:block;width:min(360px,100%);height:auto;margin:0 auto;border-radius:14px;border:3px solid #000;touch-action:none;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.xmsleigh{animation-duration:16s}.xmd.today{animation:none}}
+/* ===== Pase de temporada, Álbum y Retos de amigos ===== */
+#psCard.pscard{position:relative;overflow:hidden;background:linear-gradient(150deg,#2b1d5c,#4b2a8c 55%,#7a3aa8);color:#fff;margin:14px 0}
+.pscard::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 15%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 60%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 35% 80%,#fff 0 1px,transparent 2px);opacity:.7}
+.pscard>*{position:relative;z-index:1}
+.pshead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pshead .psclaim{margin-left:auto}
+@media (max-width:520px){.pshead .psclaim{flex:1 1 100%;margin:0}}
+.psbadge{flex:none;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6a8,#ffd600 45%,#ff9a1c);border:3px solid #000;box-shadow:0 3px 0 #000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141a2e;line-height:1}
+.psbadge b{font:900 24px Anton,Impact,Arial}.psbadge small{font-size:10px;font-weight:800}
+.pstit{flex:1;min-width:0}.pstit h3{margin:0;color:#fff}.pstit small{opacity:.9}
+.psclaim{animation:psPulse 1.1s ease-in-out infinite}
+@keyframes psPulse{50%{transform:scale(1.07)}}
+.psbar{position:relative;height:22px;border:3px solid #000;border-radius:99px;background:#1a1236;margin:12px 0 8px;overflow:hidden}
+.psbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffd600,#ff9a1c);border-radius:99px;transition:width .5s}
+.psbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;text-shadow:0 1px 2px #000}
+.psnext{display:flex;align-items:center;gap:8px;background:#ffffff18;border-radius:12px;padding:6px 10px;font-size:14px}
+.psni{font-size:24px}
+.pswk{display:grid;gap:6px;margin:10px 0}
+.pswm{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#00000040;border:2px solid #ffffff30;border-radius:10px;padding:6px 10px;overflow:hidden}
+.pswm>i{position:absolute;left:0;bottom:0;height:3px;background:#ffd600}
+.pswm span{display:flex;flex-direction:column}.pswm small{opacity:.8}.pswm em{font-style:normal;font-weight:900;color:#ffd600;white-space:nowrap}
+.pswm.ok{border-color:#ffd600}.pswm.dn{opacity:.6}
+.psfc{display:grid;gap:6px;margin:6px 0 10px}
+.fcrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#ff5f6d26;border:2px solid #ff5f6d;border-radius:10px;padding:6px 10px;font-size:14px}
+.fcrow>span:nth-child(2){flex:1 1 160px;min-width:0}.fcrow>.btn{margin-left:auto}.fcrow small{display:block;opacity:.85}.fcrow .emo{font-size:22px}
+.psbtns{display:flex;flex-wrap:wrap;gap:8px}.pscard .psbtns>.btn{flex:1 1 140px}
+.pspk{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#ff3b4f;color:#fff;font-size:12px;line-height:20px;margin-left:4px}
+.pscard .setip{margin:10px 0 0;font-size:13px;opacity:.85}
+/* pase entero */
+.psfull h2{font-size:26px;margin:0 0 6px}
+.psstat{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:800;margin:8px 0}
+.pstrack{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.psl{flex:none;width:128px;scroll-snap-align:center;border:3px solid #000;border-radius:14px;background:#262b3d;color:#fff;box-shadow:0 4px 0 #000;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.75}
+.psl small{font-size:11px;line-height:1.25;min-height:42px}
+.psln{font:900 18px Anton,Impact,Arial;background:#ffd600;color:#141a2e;border-radius:99px;padding:0 10px}
+.psli{font-size:30px;line-height:1.1}
+.psl em{font-style:normal;font-weight:900;font-size:12px}
+.psl.big{background:linear-gradient(160deg,#5a3aa8,#8a3ab0);color:#fff}.psl.big .psln{background:#fff}
+.psl.ready{opacity:1;border-color:#14e08a;box-shadow:0 0 0 3px #14e08a,0 4px 0 #000;animation:psPulse 1.4s ease-in-out infinite}
+.psl.got{opacity:1;filter:saturate(.6)}.psl.got .psln{background:#14e08a;color:#000}
+.psl.cur{opacity:1;outline:3px dashed #ffd600;outline-offset:3px}
+/* álbum */
+.alfull h2,.fcfull h2{font-size:26px;margin:0 0 6px}
+.alpk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;font-weight:800}.alpk .emo{font-size:30px}
+.altabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+.altabs button{flex:none;border:3px solid #000;border-radius:99px;padding:6px 12px;font-weight:900;background:#262b3d;color:#fff;cursor:pointer}
+.altabs button.on{background:#ffd600;color:#141a2e}.altabs small{opacity:.75}
+.algrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:0 auto}
+.alc{position:relative;aspect-ratio:3/4;border:3px solid #000;border-radius:12px;background:linear-gradient(160deg,#fff,#e9e6dc);color:#141a2e;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px;box-shadow:0 4px 0 #000;overflow:hidden;text-align:center}
+.alc b{font-size:12px;line-height:1.1}.alc small{font-size:10px;font-weight:800;opacity:.7}
+.alc.r1{background:linear-gradient(160deg,#dff1ff,#8fc7ff)}.alc.r2{background:linear-gradient(160deg,#fff3b0,#ffb84d);box-shadow:0 0 0 2px #ffd600,0 4px 0 #000}
+.alc.r2::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff99 45%,transparent 60%);background-size:250% 100%;animation:alShine 2.4s linear infinite;pointer-events:none}
+@keyframes alShine{from{background-position:120% 0}to{background-position:-120% 0}}
+.alc.miss{background:repeating-linear-gradient(45deg,#d9d6cc 0 8px,#cfccc2 8px 16px);color:#666;box-shadow:inset 0 0 0 2px #fff6,0 4px 0 #000}
+.ale{flex:1;display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1}.alc.miss .ale{font:900 40px Anton,Impact,Arial;opacity:.5}
+.alart{flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}.alart svg{width:100%;height:100%;display:block}
+.alnum{position:absolute;left:5px;top:3px;font:900 11px Anton,Impact,Arial;opacity:.6}
+.aldup{position:absolute;right:5px;top:3px;background:#141a2e;color:#fff;border-radius:99px;font-size:10px;font-weight:900;padding:1px 6px}
+.alopen{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.alflip{position:relative;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:alFlip .6s both}
+.alflip .alc{width:100%}
+@keyframes alFlip{0%{transform:perspective(400px) rotateY(90deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.alnew{background:#14e08a;color:#000;border:2px solid #000;border-radius:99px;font-weight:900;font-size:12px;padding:2px 10px}
+.alrep{font-size:12px;font-weight:800;opacity:.8}
+.alc.new{box-shadow:0 0 0 3px #14e08a,0 4px 0 #000}
+.alpages{display:grid;gap:6px;text-align:center;margin:8px 0 12px;color:#1a8a4a}
+/* retos de amigos */
+.fclist{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.fcfull .fcrow{background:#262b3d;color:#fff;border-color:#ffffff30}.fcfull .fcrow.bt{background:#ff5f6d1c;border-color:#ff5f6d}.fcfull .fcrow.win{background:#14e08a1c;border-color:#14e08a}
+@media (max-width:420px){.psl{width:112px}.algrid{gap:7px}.ale{font-size:34px}.alflip{width:96px}}
+@media (prefers-reduced-motion:reduce){.psclaim,.psl.ready,.alc.r2::after{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7537,6 +7607,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-07-a',t:'⭐ Pase de temporada, Álbum y Retos',items:[['⭐','Pase de temporada gratis (50 niveles)','En Inicio tienes el Pase de temporada: ganas ⭐ jugando partidas, ganando en el casino, cobrando misiones y con 3 retos cada semana. Cada nivel tiene premio (dinero o sobres de cromos) y los niveles 10, 20, 25, 30, 40 y 50 dan cosméticos que solo salen esta temporada. Cada mes empieza una temporada nueva.','new','#ffd600'],['📒','Álbum de cromos','36 cromos en 4 páginas (Casino, Juegos, Navidad y Casinetori), comunes, raros y épicos. Abre un sobre gratis cada día y muchos más con el pase. Cada página completa da dinero y un título; los repetidos se convierten en ⭐.','new','#9a6bff'],['🤝','Retos de amigos','Si un amigo supera tu récord en un minijuego, te avisamos y puedes ir directo a recuperar tu puesto. Cada vez que le vuelves a ganar, +10 ⭐ para el pase.','new','#ff5f6d']]},
  {v:'2026-12-06-a',t:'🎄 Navidad a tope',items:[['🎄','Calendario de Adviento de verdad','Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','new','#e8333a'],['🛷','Trineo y Lluvia de regalos','De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','new','#14e08a'],['🔧','Arreglos','El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','fix','#3f9bff']]},
  {v:'2026-11-30-a',t:'Premios que se sienten',items:[['💰','Ganar se nota','Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','imp','#ffd600'],['🎮','Minijuegos con más chispa','Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','imp','#ff5fa8']]},
  {v:'2026-11-29-d',t:'Más fácil de usar',items:[['📂','Lo plegado se abre en su sitio','Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','imp','#3f9bff'],['🚗','Tráfico de verdad y más efectos','En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','imp','#14e08a'],['✍️','Textos más claros','Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','fix','#ffd600']]},
@@ -16705,6 +16776,10 @@ try{if(!FAQ.some(x=>x[0]==='¿Cuánto devuelven Adivina el vehículo y la Carrer
 try{i18nAdd([['Más fácil de usar','Easier to use','Plus simple à utiliser','Mais fácil de usar'],['Lo plegado se abre en su sitio','Folded parts open in place','Les parties repliées s\'ouvrent sur place','As partes dobradas abrem no sítio'],['Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','When you tap a folded bar, its content opens right below it and the bar stays put. Changing section has a short, smooth transition.','Quand tu touches une barre repliée, son contenu s\'ouvre juste en dessous et la barre ne bouge pas. Changer de section a une transition courte et douce.','Ao tocar numa barra dobrada, o conteúdo abre logo por baixo e a barra não se mexe. Mudar de secção tem uma transição curta e suave.'],['Tráfico de verdad y más efectos','Real traffic and more effects','Vrai trafic et plus d\'effets','Trânsito a sério e mais efeitos'],['En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','In Guess the vehicle, traffic never stops: bet and the next one out of the tunnel is yours. Rings has a crash effect and every hit in Moles throws stars.','Dans Devine le véhicule, la circulation ne s\'arrête plus : mise et le prochain qui sort du tunnel est le tien. Anneaux a un effet de choc et chaque coup dans Taupes lance des étoiles.','No Adivinha o veículo passam carros sem parar: apostas e o próximo a sair do túnel é o teu. Anéis tem efeito ao bater e em Toupeiras cada pancada solta estrelas.'],['Textos más claros','Clearer texts','Textes plus clairs','Textos mais claros'],['Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','Many help, FAQ and tutorial texts reviewed so they don\'t contradict each other and read better.','Beaucoup de textes d\'aide, de questions et de tutoriels revus pour qu\'ils ne se contredisent plus et se comprennent mieux.','Revistos muitos textos de ajuda, perguntas e tutoriais para não se contradizerem e se perceberem melhor.']])}catch(e){}
 try{i18nAdd([['Premios que se sienten','Wins you can feel','Des gains qu\'on ressent','Prémios que se sentem'],['Ganar se nota','Winning feels like it','Gagner se voit','Ganhar nota-se'],['Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','Every casino win shows its «+€» and coins fly to your wallet. Wins of x10 or more show a BIG WIN banner with the amount counting up (x50: EPIC WIN).','Chaque gain du casino affiche son « +€ » et les pièces volent jusqu\'à ton portefeuille. Les gains de x10 ou plus affichent GROS GAIN avec le montant qui monte (x50 : GAIN ÉPIQUE).','Cada prémio do casino mostra o seu «+€» e as moedas voam até à carteira. Prémios de x10 ou mais mostram GRANDE PRÉMIO com o valor a subir (x50: PRÉMIO ÉPICO).'],['Minijuegos con más chispa','Minigames with more spark','Mini-jeux plus vivants','Minijogos com mais vida'],['Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','Points pop as they go up, quick chains make combos, a cheer every 10 points, a party when you beat your record and new sounds. Gentle vibration on mobile (can be turned off).','Les points sautent, les enchaînements rapides font des combos, une fête à chaque record battu et de nouveaux sons. Légère vibration sur mobile (désactivable).','Os pontos saltam ao subir, cadeias rápidas dão combos, festa quando bates o recorde e sons novos. Vibração suave no telemóvel (pode-se desligar).']])}catch(e){}
 try{i18nAdd([['🎄 Navidad a tope','🎄 Full Christmas','🎄 Noël à fond','🎄 Natal a fundo'],['Calendario de Adviento de verdad','A real advent calendar','Un vrai calendrier de l\'Avent','Um calendário do Advento a sério'],['Trineo y Lluvia de regalos','Sleigh and Gift rain','Traîneau et Pluie de cadeaux','Trenó e Chuva de presentes'],['Arreglos','Fixes','Corrections','Correções'],['Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','Now it\'s a calendar with every door of the month: open today\'s one each day with its animation. The 24th, 25th and 31st bring more snowflakes.','C\'est maintenant un calendrier avec toutes les cases du mois : chaque jour tu ouvres la tienne avec son animation. Le 24, le 25 et le 31 donnent plus de flocons.','Agora é um calendário com todas as casas do mês: cada dia abres a tua com animação. Os dias 24, 25 e 31 trazem mais flocos.'],['De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','Now and then Santa\'s sleigh flies by: tap it for snowflakes. New minigame «Gift rain»: catch gifts with the sack and avoid the coal (it also gives snowflakes at Christmas).','De temps en temps le traîneau du Père Noël passe : touche-le pour des flocons. Nouveau mini-jeu « Pluie de cadeaux » : attrape les cadeaux avec le sac et évite le charbon.','De vez em quando passa o trenó do Pai Natal: toca nele e ganhas flocos. Novo minijogo «Chuva de presentes»: apanha presentes com o saco e evita o carvão.'],['El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','The flying gift no longer has the Halloween «candy», new players see fewer popups at once, and the guide and coins point to the right place even in a small window.','Le cadeau volant n\'a plus le « bonbon » d\'Halloween, les nouveaux joueurs voient moins de fenêtres d\'un coup, et le guide et les pièces visent juste même en petite fenêtre.','O presente voador já não tem o «rebuçado» do Halloween, os jogadores novos veem menos avisos de uma vez, e o guia e as moedas apontam bem mesmo com a janela pequena.']])}catch(e){}
+try{i18nAdd([['⭐ Pase de temporada, Álbum y Retos','⭐ Season pass, Album and Challenges','⭐ Passe de saison, Album et Défis','⭐ Passe de temporada, Álbum e Desafios'],['Pase de temporada gratis (50 niveles)','Free season pass (50 levels)','Passe de saison gratuit (50 niveaux)','Passe de temporada grátis (50 níveis)'],['Álbum de cromos','Card album','Album de cartes','Álbum de cromos'],['Retos de amigos','Friend challenges','Défis entre amis','Desafios de amigos'],['En Inicio tienes el Pase de temporada: ganas ⭐ jugando partidas, ganando en el casino, cobrando misiones y con 3 retos cada semana. Cada nivel tiene premio (dinero o sobres de cromos) y los niveles 10, 20, 25, 30, 40 y 50 dan cosméticos que solo salen esta temporada. Cada mes empieza una temporada nueva.','On Home you now have the Season pass: earn ⭐ by playing games, winning at the casino, claiming missions and with 3 weekly challenges. Every level has a reward (money or card packs) and levels 10, 20, 25, 30, 40 and 50 give cosmetics only available this season. A new season starts every month.','Dans Accueil tu as le Passe de saison : gagne des ⭐ en jouant, en gagnant au casino, en encaissant des missions et avec 3 défis par semaine. Chaque niveau a sa récompense (argent ou paquets de cartes) et les niveaux 10, 20, 25, 30, 40 et 50 donnent des cosmétiques uniquement de cette saison. Une nouvelle saison commence chaque mois.','No Início tens o Passe de temporada: ganhas ⭐ a jogar, a ganhar no casino, a cobrar missões e com 3 desafios por semana. Cada nível tem prémio (dinheiro ou pacotes de cromos) e os níveis 10, 20, 25, 30, 40 e 50 dão cosméticos que só saem nesta temporada. Todos os meses começa uma temporada nova.'],['36 cromos en 4 páginas (Casino, Juegos, Navidad y Casinetori), comunes, raros y épicos. Abre un sobre gratis cada día y muchos más con el pase. Cada página completa da dinero y un título; los repetidos se convierten en ⭐.','36 cards on 4 pages (Casino, Games, Christmas and Casinetori): common, rare and epic. Open a free pack every day and many more with the pass. Each full page gives money and a title; duplicates turn into ⭐.','36 cartes sur 4 pages (Casino, Jeux, Noël et Casinetori) : communes, rares et épiques. Ouvre un paquet gratuit chaque jour et beaucoup plus avec le passe. Chaque page complète donne de l\'argent et un titre ; les doublons deviennent des ⭐.','36 cromos em 4 páginas (Casino, Jogos, Natal e Casinetori): comuns, raros e épicos. Abre um pacote grátis por dia e muitos mais com o passe. Cada página completa dá dinheiro e um título; os repetidos viram ⭐.'],['Si un amigo supera tu récord en un minijuego, te avisamos y puedes ir directo a recuperar tu puesto. Cada vez que le vuelves a ganar, +10 ⭐ para el pase.','If a friend beats your record in a minigame, we let you know and you can jump straight in to take your spot back. Every time you beat them again, +10 ⭐ for the pass.','Si un ami bat ton record dans un mini-jeu, on te prévient et tu peux aller directement reprendre ta place. Chaque fois que tu le dépasses à nouveau, +10 ⭐ pour le passe.','Se um amigo bater o teu recorde num minijogo, avisamos-te e podes ir logo recuperar o teu lugar. Sempre que o voltares a superar, +10 ⭐ para o passe.']])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Qué es el Pase de temporada?'))FAQ.unshift(['¿Qué es el Pase de temporada?','Es gratis y está en Inicio. Ganas ⭐ jugando partidas (+3), ganando en el casino (+1), cobrando misiones (+8), con los 3 retos de la semana (+30 a +40), superando a amigos (+10) y con cromos repetidos (+2). Cada 20 ⭐ subes un nivel y lo cobras. Por jugar puedes ganar hasta 200 ⭐ al día. Cada mes empieza una temporada nueva, y si se te olvida cobrar algo te lo damos al empezar la siguiente.'])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Cómo funciona el Álbum de cromos?'))FAQ.unshift(['¿Cómo funciona el Álbum de cromos?','Hay 36 cromos en 4 páginas. Cada sobre trae 3 (comunes, raros o épicos). Tienes un sobre gratis cada día y más en los niveles del pase. Completar una página da dinero y un título, y el álbum entero da un título especial. Los repetidos se convierten en ⭐ para el pase.'])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Qué son los Retos de amigos?'))FAQ.unshift(['¿Qué son los Retos de amigos?','Comparan tus récords de los Juegos con los de tus amigos. Si uno te supera te avisamos, y si le vuelves a ganar te llevas +10 ⭐ para el pase. Lo encuentras en la tarjeta del pase, en Inicio.'])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18363,6 +18438,180 @@ try{COVERS.regalos=`<svg viewBox="0 0 200 120"><rect width="200" height="120" fi
 /* en Navidad, los regalos atrapados también dan copos */
 {const _ge=gEnd;gEnd=function(){const was=running&&gid==='regalos',sc=score;const r=_ge.apply(this,arguments);try{if(was&&seXM()&&sc>0){const n=Math.min(25,Math.max(1,Math.floor(sc/4)));seAdd(n,'Lluvia de regalos')}}catch(e){}return r}}
 try{i18nAdd([['Lluvia de regalos','Gift rain','Pluie de cadeaux','Chuva de presentes'],['🎄 Calendario de Adviento','🎄 Advent calendar','🎄 Calendrier de l\'Avent','🎄 Calendário do Advento'],['Toca la casilla que brilla.','Tap the shining door.','Touche la case qui brille.','Toca a casa que brilha.'],['¡Tócame!','Tap me!','Touche-moi !','Toca-me!'],['Trineo de Papá Noel','Santa\'s sleigh','Traîneau du Père Noël','Trenó do Pai Natal']])}catch(e){}
+/* ===================== 2026-12-07: Pase de temporada (50 niveles), Álbum de cromos y Retos de amigos ===================== */
+const PS_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const PS_LV=50,PS_STEP=20,PS_DAYCAP=200;
+const PS_FACES=['🌟','🪐','🦚','🐙','🦩','🧞','🐲','🦋','🛸','🎩','🧜','🦖','🦁','🐼','🦊','🐬','🦉','🐳','🦜','🐝','🦓','🐯','🦔','🐸'];
+const psN=()=>{const d=new Date(NOWS());return Math.max(1,(d.getFullYear()-2026)*12+d.getMonth()-10)};
+function psInfo(n){n=n||psN();const m0=10+n,y=2026+Math.floor(m0/12),m=m0%12;return{n,from:new Date(y,m,1).getTime(),to:new Date(y,m+1,1).getTime(),name:'Temporada '+n,mes:PS_MES[m]+' '+y}}
+/* cosméticos de cada temporada: se registran todos para que los demás también los vean bien */
+const PS_CSS=[];
+for(let n=1;n<=36;n++){const h=(n*67+190)%360,h2=(h+50)%360,face=PS_FACES[(n-1)%PS_FACES.length];
+  const add=(k,row)=>{if(!COS[k].some(y=>y[0]===row[0]))COS[k].push(row)};
+  add('c',['ps'+n+'c','Estelar T'+n,999,'nc-ps'+n,'s']);add('f',['ps'+n+'f','Estrella T'+n,999,'fr-ps'+n,'s']);add('bg',['ps'+n+'bg','Cielo T'+n,999,'bg-ps'+n,'s']);
+  add('ti',['ps'+n+'t25','⭐ Veterano del Pase T'+n,999,'','s']);add('ti',['ps'+n+'t50','🌟 Leyenda del Pase T'+n,999,'','s']);
+  BGSW['ps'+n+'bg']=`radial-gradient(circle at 25% 30%,hsl(${h} 90% 65% / .55),transparent 45%),radial-gradient(circle at 80% 70%,hsl(${h2} 90% 60% / .5),transparent 45%),radial-gradient(circle at 60% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 15% 80%,#fff 0 1px,transparent 2px),linear-gradient(160deg,hsl(${h} 60% 12%),hsl(${h2} 55% 22%))`;
+  if(!SE_FACES[face])SE_FACES[face]='ps'+n;
+  PS_CSS.push(`.nc-ps${n}{background:linear-gradient(90deg,hsl(${h} 95% 62%),#fff,hsl(${h2} 95% 62%),hsl(${h} 95% 62%));background-size:300% 100%;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:rgbmove 3s linear infinite}`,
+    `.fr-ps${n}{box-shadow:0 0 0 3px hsl(${h} 95% 60%),0 0 0 6px #000,0 0 14px 4px hsl(${h2} 95% 60% / .7)!important}`,`.bg-ps${n}{background:${BGSW['ps'+n+'bg']}!important}`)}
+{const s=document.createElement('style');s.setAttribute('data-noi18n','');s.textContent=PS_CSS.join('\n');document.head.appendChild(s)}
+const PS_FACE=n=>PS_FACES[(n-1)%PS_FACES.length];
+/* premios de cada nivel */
+function psRw(L,n){const r=[];
+  if(L===10)r.push(['c','ps'+n+'c','Color de nombre «Estelar T'+n+'»']);
+  if(L===20)r.push(['f','ps'+n+'f','Marco «Estrella T'+n+'»']);
+  if(L===25)r.push(['ti','ps'+n+'t25','Título «⭐ Veterano del Pase T'+n+'»']);
+  if(L===30)r.push(['bg','ps'+n+'bg','Fondo «Cielo T'+n+'»']);
+  if(L===40)r.push(['av',PS_FACE(n),'Cara '+PS_FACE(n)]);
+  if(L===50)r.push(['ti','ps'+n+'t50','Título «🌟 Leyenda del Pase T'+n+'»']);
+  if(L%10===0)r.push(['eur',L===50?.15:.05]),r.push(['pk',3]);
+  else if(L%5===0)r.push(['pk',2],['eur',.02]);
+  else if(L%2)r.push(['eur',.006*(1+L/25)]);
+  else r.push(['pk',1]);
+  return r}
+const psEur=p=>niceN(Math.max(2e4,(()=>{try{return wR()}catch(_){return +S.coins||0}})()*p));
+function psRwTxt(x){return x[0]==='eur'?'💰 '+short(psEur(x[1]))+' €':x[0]==='pk'?'📦 '+x[1]+' sobre'+(x[1]>1?'s':'')+' de cromos':x[0]==='av'?x[2]:'✨ '+x[2]}
+function psRwIco(rs){const k=rs.find(x=>!['eur','pk'].includes(x[0]));if(k)return k[0]==='av'?k[1]:k[0]==='ti'?'🏷️':k[0]==='c'?'🌈':k[0]==='f'?'🖼️':'🌌';return rs[0][0]==='pk'?'📦':'💰'}
+function psGive(x){if(x[0]==='eur'){const v=psEur(x[1]);give(v);return'+'+short(v)+' €'}if(x[0]==='pk'){alSt().pk+=x[1];return'+'+x[1]+' sobre'+(x[1]>1?'s':'')}
+  if(x[0]==='av'){if(!(S.evFaces||[]).includes(x[1]))S.evFaces=[...(S.evFaces||[]),x[1]];return x[2]}
+  const key=x[0]+':'+x[1];if(!(S.cosOwn||[]).includes(key))S.cosOwn=[...(S.cosOwn||[]),key];return x[2]}
+/* estado */
+function psSt(){const n=psN();let s=S.pass;if(!s||s.n!==n){if(s&&s.n&&s.n<n){/* temporada acabada: te damos lo que no cobraste */
+      const lv=Math.min(PS_LV,Math.floor((s.xp||0)/PS_STEP)),miss=[];for(let L=1;L<=lv;L++)if(!(s.got||[]).includes(L))psRw(L,s.n).forEach(x=>miss.push(psGive(x)));
+      if(miss.length)setTimeout(()=>{try{toast('Premios del pase guardados','Te hemos dado lo que no cobraste de la Temporada '+s.n,'#ffd600','⭐')}catch(_){}},4000)}
+    s=S.pass={n,xp:0,got:[],fr:0,day:'',dx:0,wk:'',wb:{},wd:[]}}return s}
+const psLvl=s=>Math.min(PS_LV,Math.floor(s.xp/PS_STEP));
+function psPend(s){s=s||psSt();const l=psLvl(s);let c=0;for(let L=1;L<=l;L++)if(!s.got.includes(L))c++;return c}
+/* retos de la semana */
+const PS_WK=[['games',25,'Juega 25 partidas en Juegos',40],['wins',40,'Gana 40 veces en el casino',40],['spins',80,'Gira 80 veces la tragaperras',30],['missions',8,'Cobra 8 misiones',40],['buys',5,'Compra 5 cosas en la Tienda',30],['clicks',1500,'Haz 1.500 clics en la Fábrica',30]];
+function psWeekKey(){const t=new Date(NOWS());t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
+function psWeek(){const s=psSt(),k=psWeekKey();if(s.wk!==k){s.wk=k;s.wd=[];s.wb={};const seed=k.split('-').reduce((a,b)=>a*31+(+b),7);const idx=PS_WK.map((_,i)=>i).sort((a,b)=>((a*7919+seed)%13)-((b*7919+seed)%13)).slice(0,3);s.wi=idx;idx.forEach(i=>s.wb[PS_WK[i][0]]=st(PS_WK[i][0]))}return s}
+const psWProg=(s,i)=>Math.min(PS_WK[i][1],Math.max(0,st(PS_WK[i][0])-(+s.wb[PS_WK[i][0]]||0)));
+/* sumar estrellas */
+function psAdd(n,why,free){if(!(n>0))return;const s=psSt(),d=dayKey();if(s.day!==d){s.day=d;s.dx=0}
+  if(!free){const room=Math.max(0,PS_DAYCAP-s.dx);n=Math.min(n,room);s.dx+=n}
+  s.fr=(s.fr||0)+n;const whole=Math.floor(s.fr);if(whole<1)return;s.fr-=whole;
+  const before=psLvl(s);s.xp+=whole;const after=psLvl(s);save();
+  if(after>before){try{sfx('level')}catch(_){try{sfx('big')}catch(__){}}const rs=psRw(after,s.n);
+    toast('¡Nivel '+after+' del pase!','Premio listo: '+rs.map(psRwTxt).join(' + ')+'. Cóbralo en Inicio.','#ffd600','⭐')}
+  else if(why)toast('+'+whole+' ⭐',why,'#ffd600','⭐');
+  try{psCard()}catch(_){}}
+const PS_EV={games:3,wins:1,spins:.2,missions:8,races:2,raceWins:2,duelWins:3,scratch:.5,bj:.5,tnWins:3,pranks:1};
+{const _evP=ev;ev=function(k,n){const r=_evP.apply(this,arguments);try{const v=PS_EV[k];if(v&&S.name)psAdd(v*(n||1))}catch(_){}return r}}
+/* ---------- tarjeta en Inicio ---------- */
+function psCard(){const home=$('#v-inicio');if(!home)return;let c=$('#psCard');
+  if(!c){c=document.createElement('div');c.id='psCard';c.className='panel pscard';const fr=home.querySelector('.funrow');if(fr)fr.parentNode.insertBefore(c,fr);else home.appendChild(c)}
+  const s=psWeek(),I=psInfo(s.n),L=psLvl(s),pend=psPend(s),into=s.xp-L*PS_STEP,nx=Math.min(PS_LV,L+1),rs=psRw(nx,s.n),al=alSt();
+  const fcs=fcList().filter(x=>x.beaten).slice(0,2);
+  const h=`<div class="pshead"><div class="psbadge"><b>${L}</b><small>de ${PS_LV}</small></div><div class="pstit"><h3>⭐ Pase de temporada</h3><small>${I.name} · ${I.mes} · termina en <b>${leftTxt(I.to)}</b></small></div>
+     ${pend?`<button class="btn mint sm psclaim" data-psopen>🎁 Cobrar ${pend}</button>`:''}</div>
+   <div class="psbar"><i style="width:${L>=PS_LV?100:into/PS_STEP*100}%"></i><span>${L>=PS_LV?'¡Pase completo!':'⭐ '+into+' / '+PS_STEP+' para el nivel '+nx}</span></div>
+   ${L<PS_LV?`<div class="psnext"><span class="psni emo">${psRwIco(rs)}</span><span>Nivel ${nx}: <b>${rs.map(psRwTxt).join(' + ')}</b></span></div>`:''}
+   <div class="pswk">${s.wi.map(i=>{const w=PS_WK[i],p=psWProg(s,i),ok=p>=w[1],dn=s.wd.includes(i);return`<div class="pswm ${dn?'dn':ok?'ok':''}"><span><b>${esc(w[2])}</b><small>${fmt(p)} / ${fmt(w[1])}</small></span>${dn?'<em>✔</em>':ok?`<button class="btn sm" data-pswk="${i}">+${w[3]} ⭐</button>`:`<em>+${w[3]} ⭐</em>`}<i style="width:${p/w[1]*100}%"></i></div>`}).join('')}</div>
+   ${fcs.length?`<div class="psfc">${fcs.map(x=>`<div class="fcrow"><span class="emo">😤</span><span><b>${esc(x.name)}</b> te ha superado en <b>${esc(x.gn)}</b>${x.d!=='n'?' ('+esc(x.dn)+')':''}: ${fmt(x.theirs)} contra tus ${fmt(x.mine)}</span><button class="btn coral sm" data-fcplay="${x.gid}" data-fcd="${x.d}">Recuperar puesto</button></div>`).join('')}</div>`:''}
+   <div class="psbtns"><button class="btn" data-psopen>⭐ Ver el pase entero</button><button class="btn alt" data-alopen>📒 Álbum de cromos${al.pk?` <span class="pspk">${al.pk}</span>`:''}</button>${chFriendsSafe().length?'<button class="btn alt" data-fcopen>🤝 Retos de amigos</button>':''}</div>
+   <p class="setip">💡 Ganas ⭐ jugando partidas, ganando en el casino, cobrando misiones y con los retos de la semana.</p>`;
+  if(c._h!==h){c._h=h;c.innerHTML=h}}
+function chFriendsSafe(){try{return chFriends()}catch(_){return[]}}
+setInterval(()=>{try{if(view==='inicio'&&S.name)psCard()}catch(_){}},4000);
+{const _goP=go;go=function(){const r=_goP.apply(this,arguments);try{if(view==='inicio'&&S.name)psCard()}catch(_){}return r}}
+setTimeout(()=>{try{if(view==='inicio'&&S.name)psCard()}catch(_){}},800);
+/* ---------- el pase entero ---------- */
+function psOpen(){const s=psWeek(),I=psInfo(s.n),L=psLvl(s);$('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('notes');mb.classList.add('wide');mb.onclick=null;
+  const cells=Array.from({length:PS_LV},(_,i)=>{const n=i+1,rs=psRw(n,s.n),got=s.got.includes(n),ok=n<=L,big=n%10===0||n===25;
+    return`<div class="psl${got?' got':ok?' ready':''}${big?' big':''}${n===L+1?' cur':''}" data-psl="${n}"><span class="psln">${n}</span><span class="psli emo">${psRwIco(rs)}</span><small>${rs.map(psRwTxt).join('<br>')}</small>${got?'<em>✔ Cobrado</em>':ok?`<button class="btn mint sm" data-psget="${n}">Cobrar</button>`:'<em>🔒</em>'}</div>`}).join('');
+  mb.innerHTML=`<button class="x" data-close aria-label="Cerrar">✕</button><div class="psfull"><h2>⭐ Pase de temporada · ${I.name}</h2>
+    <p class="muted">Es <b>gratis</b> y dura todo ${I.mes} (termina en ${leftTxt(I.to)}). Cada ${PS_STEP} ⭐ subes un nivel y cada nivel tiene premio. Los cosméticos de los niveles 10, 20, 25, 30, 40 y 50 son <b>de esta temporada</b>: el mes que viene salen otros.</p>
+    <div class="psstat"><span>Nivel <b>${L}</b> / ${PS_LV}</span><span>⭐ ${fmt(s.xp)} en total</span><span>Hoy: ${fmt(Math.min(PS_DAYCAP,s.dx||0))} / ${PS_DAYCAP} ⭐ por jugar</span>${psPend(s)?'<button class="btn mint sm" data-psall>🎁 Cobrar todo</button>':''}</div>
+    <div class="pstrack" id="psTrack">${cells}</div>
+    <p class="muted" style="font-size:13px">Cómo se ganan ⭐: partida en Juegos +3 · victoria en el casino +1 · 5 tiradas de tragaperras +1 · misión cobrada +8 · retos de la semana +30 a +40 · superar a un amigo +10 · cromo repetido +2. Por jugar puedes ganar hasta ${PS_DAYCAP} ⭐ al día; misiones, retos y cromos no tienen límite.</p></div>`;
+  sfx('pop');setTimeout(()=>{const t=$('#psTrack'),c=t&&t.querySelector('.psl.cur,.psl.ready:not(.got)');if(c)t.scrollLeft=Math.max(0,c.offsetLeft-t.clientWidth/2+c.clientWidth/2)},50)}
+function psClaim(n,quiet){const s=psSt();if(s.got.includes(n)||n>psLvl(s))return[];s.got.push(n);const out=psRw(n,s.n).map(psGive);save();try{renderMe()}catch(_){}try{NET.lastP='';pushPlayer()}catch(_){}
+  if(!quiet){const big=n%10===0||n===25;sfx(big?'big':'win');confetti(big?220:70);(big?troll:toast)(big?'¡PREMIO DEL NIVEL '+n+'!':'Nivel '+n+' cobrado',out.join(' · '),'#ffd600',big?true:'⭐')}return out}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-psopen]')){sfx('click');psOpen();return}
+  const g=t.closest('[data-psget]');if(g){psClaim(+g.dataset.psget);psOpen();try{psCard()}catch(_){}return}
+  if(t.closest('[data-psall]')){const s=psSt(),L=psLvl(s),out=[];for(let n=1;n<=L;n++)if(!s.got.includes(n))out.push(...psClaim(n,true));if(out.length){sfx('big');confetti(220);troll('¡PREMIOS COBRADOS!',out.slice(0,8).join(' · ')+(out.length>8?' y más…':''),'#ffd600',true)}psOpen();try{psCard()}catch(_){}return}
+  const w=t.closest('[data-pswk]');if(w){const s=psWeek(),i=+w.dataset.pswk;if(s.wd.includes(i)||psWProg(s,i)<PS_WK[i][1])return;s.wd.push(i);save();sfx('win');psAdd(PS_WK[i][3],'Reto de la semana',true);psCard();return}
+  if(t.closest('[data-alopen]')){sfx('click');alOpen();return}
+  if(t.closest('[data-fcopen]')){sfx('click');fcOpen();return}
+  const f=t.closest('[data-fcplay]');if(f){try{closeModal()}catch(_){}try{S.diff=S.diff||{};S.diff[f.dataset.fcplay]=f.dataset.fcd||'n'}catch(_){}go('arcade',f.dataset.fcplay);return}});
+
+/* ---------- Álbum de cromos ---------- */
+const AL_PAGES=[
+  {id:'casino',n:'Casino',ico:'🎰',c:[['🎰','Tragaperras'],['🃏','Blackjack'],['🎡','Ruleta'],['🎲','Dados'],['🐉','Dragón y Tigre'],['🎟️','Rasca y gana'],['🚀','Cohete',1],['🗼','Torre',1],['💎','Bote gordo',2]]},
+  {id:'juegos',n:'Juegos',ico:'🕹️',c:[['🐍','Snake','snake'],['🐦','Pájaro Loco','pajaro'],['🎯','Diana Loca','diana'],['🧱','Ladrillos','ladrillos'],['🧠','Memoria','memoria'],['⚡','Reflejos','reflejos'],['⚽','Penaltis','penaltis',1],['💍','Anillos','anillos',1],['🎁','Lluvia de regalos','regalos',2]]},
+  {id:'navidad',n:'Navidad',ico:'🎄',c:[['🎅','Papá Noel'],['🦌','Reno'],['⛄','Muñeco de nieve'],['🍪','Galleta'],['🔔','Campana'],['🧦','Calcetín'],['🎄','Árbol',1],['🌟','Estrella',1],['🛷','Trineo dorado',2]]},
+  {id:'jefe',n:'Casinetori',ico:'⭐',c:[['🤑','Millonario'],['🐷','Hucha'],['🏭','Fábrica'],['🧲','Imán'],['🍀','Trébol'],['👔','El Jefe'],['🦄','Unicornio',1],['🦈','Tiburón',1],['👑','Corona',2]]}];
+AL_PAGES.forEach(p=>p.c=p.c.map(x=>{const o={e:x[0],n:x[1]};if(typeof x[2]==='string'){o.g=x[2];o.r=x[3]||0}else o.r=x[2]||0;return o}));
+const AL_ALL=[];AL_PAGES.forEach((p,pi)=>p.c.forEach((c,ci)=>{c.id=p.id+ci;c.p=pi;c.num=pi*9+ci+1;AL_ALL.push(c)}));
+const AL_RN=['Común','Rara','Épica'];
+for(const [i,p] of AL_PAGES.entries()){if(!COS.ti.some(y=>y[0]==='alb'+i))COS.ti.push(['alb'+i,'📒 Coleccionista: '+p.n,999,'','s'])}
+if(!COS.ti.some(y=>y[0]==='albAll'))COS.ti.push(['albAll','📒 Álbum completo',999,'','s']);
+/* que los títulos nuevos salgan en la lista de títulos (con su explicación) */
+try{for(let n=1;n<=36;n++){const I=psInfo(n);TI_SPEC.push(['ps'+n+'t25','⭐','Veterano del Pase T'+n,'e','Nivel 25 del Pase de temporada '+n+' ('+I.mes+')'],['ps'+n+'t50','🌟','Leyenda del Pase T'+n,'l','Nivel 50 del Pase de temporada '+n+' ('+I.mes+')'])}
+  AL_PAGES.forEach((p,i)=>TI_SPEC.push(['alb'+i,'📒','Coleccionista: '+p.n,'e','Completa la página «'+p.n+'» del Álbum de cromos']));TI_SPEC.push(['albAll','📒','Álbum completo','m','Completa todo el Álbum de cromos']);tiBuild()}catch(_){}
+function alSt(){const a=S.alb=S.alb||{own:{},pk:1,dd:'',pg:[],all:0};a.own=a.own||{};a.pg=a.pg||[];if(!(a.pk>=0))a.pk=0;return a}
+function alPull(){const q=Math.random(),r=q<.05?2:q<.30?1:0;const pool=AL_ALL.filter(c=>c.r===r);return pool[ri(0,pool.length-1)]}
+function alCheckPages(){const a=alSt(),out=[];AL_PAGES.forEach((p,i)=>{if(a.pg.includes(i))return;if(p.c.every(c=>a.own[c.id]>0)){a.pg.push(i);const v=psEur(.08);give(v);const key='ti:alb'+i;if(!(S.cosOwn||[]).includes(key))S.cosOwn=[...(S.cosOwn||[]),key];out.push('Página «'+p.n+'» completa: +'+short(v)+' € y título «📒 Coleccionista: '+p.n+'»')}});
+  if(!a.all&&a.pg.length===AL_PAGES.length){a.all=1;const v=psEur(.25);give(v);if(!(S.cosOwn||[]).includes('ti:albAll'))S.cosOwn=[...(S.cosOwn||[]),'ti:albAll'];out.push('¡ÁLBUM COMPLETO! +'+short(v)+' € y título «📒 Álbum completo»')}
+  return out}
+let alPage=0;
+function alCardH(c,own,cls){const art=c.g&&typeof COVERS!=='undefined'&&COVERS[c.g]?`<span class="alart">${COVERS[c.g]}</span>`:`<span class="ale emo">${c.e}</span>`;
+  return own?`<div class="alc r${c.r} ${cls||''}"><span class="alnum">${c.num}</span>${art}<b>${esc(c.n)}</b><small>${AL_RN[c.r]}</small>${own>1?`<span class="aldup">×${own}</span>`:''}</div>`
+   :`<div class="alc miss r${c.r}"><span class="alnum">${c.num}</span><span class="ale">?</span><b>???</b><small>${AL_RN[c.r]}</small></div>`}
+function alOpen(){const a=alSt(),d=dayKey(),free=a.dd!==d;$('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('notes');mb.classList.add('wide');mb.onclick=null;
+  const p=AL_PAGES[alPage],have=AL_ALL.filter(c=>a.own[c.id]>0).length;
+  mb.innerHTML=`<button class="x" data-close aria-label="Cerrar">✕</button><div class="alfull"><h2>📒 Álbum de cromos</h2>
+   <p class="muted">Tienes <b>${have} de ${AL_ALL.length}</b> cromos. Cada página completa da dinero y un título. Los repetidos se convierten en ⭐ para el pase.</p>
+   <div class="alpk"><span class="emo">📦</span><span><b>${a.pk}</b> sobre${a.pk===1?'':'s'} sin abrir</span>${a.pk?'<button class="btn mint" data-alpack>Abrir sobre</button>':''}${free?'<button class="btn coral" data-alfree>🎁 Sobre gratis de hoy</button>':'<small class="muted">Sobre gratis: vuelve mañana</small>'}</div>
+   <div class="altabs">${AL_PAGES.map((q,i)=>{const n=q.c.filter(c=>a.own[c.id]>0).length;return`<button class="${i===alPage?'on':''}" data-alpg="${i}">${q.ico} ${esc(q.n)} <small>${n}/9${a.pg.includes(i)?' ✔':''}</small></button>`}).join('')}</div>
+   <div class="algrid">${p.c.map(c=>alCardH(c,a.own[c.id]||0)).join('')}</div>
+   <p class="muted" style="font-size:13px">Sobres: 1 gratis cada día, y muchos más en los niveles del ⭐ pase de temporada. Cada sobre trae 3 cromos (Común, Rara o Épica).</p></div>`;sfx('pop')}
+function alOpenPack(){const a=alSt();if(a.pk<1)return;a.pk--;const got=[alPull(),alPull(),alPull()];let dups=0;const isNew=got.map(c=>{const n=!(a.own[c.id]>0);a.own[c.id]=(a.own[c.id]||0)+1;if(!n)dups++;return n});
+  const pages=alCheckPages();save();const mb=$('#mbox');
+  mb.innerHTML=`<button class="x" data-close aria-label="Cerrar">✕</button><div class="alfull"><h2>📦 ¡Sobre abierto!</h2><div class="alopen">${got.map((c,i)=>`<div class="alflip" style="animation-delay:${i*.35}s">${alCardH(c,a.own[c.id],isNew[i]?'new':'')}${isNew[i]?'<span class="alnew">¡NUEVO!</span>':'<span class="alrep">Repetido · +2 ⭐</span>'}</div>`).join('')}</div>
+   ${pages.length?`<div class="alpages">${pages.map(x=>'<b>🏆 '+esc(x)+'</b>').join('')}</div>`:''}
+   <div class="psbtns" style="justify-content:center">${a.pk?`<button class="btn mint" data-alpack>Abrir otro (${a.pk})</button>`:''}<button class="btn alt" data-alback>Ver el álbum</button></div></div>`;
+  sfx('pop');got.forEach((c,i)=>setTimeout(()=>{try{tone(520+c.r*200+i*60,.1,'triangle',.06);if(c.r===2){sfx('big');confetti(120)}}catch(_){}},400+i*350));
+  if(pages.length)setTimeout(()=>{try{sfx('big');confetti(260)}catch(_){}},1500);
+  if(dups)psAdd(dups*2,null,true);try{renderMe()}catch(_){}try{psCard()}catch(_){}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-alpack]')){alOpenPack();return}
+  if(t.closest('[data-alfree]')){const a=alSt(),d=dayKey();if(a.dd===d)return;a.dd=d;a.pk++;save();sfx('win');alOpen();return}
+  if(t.closest('[data-alback]')){alOpen();return}
+  const p=t.closest('[data-alpg]');if(p){alPage=+p.dataset.alpg;sfx('click');alOpen();return}});
+
+/* ---------- Retos de amigos: «te han superado, recupera tu puesto» ---------- */
+const FC_GN=id=>{const g=GLIST.find(x=>x[0]===id);return g?g[1]:id};
+const FC_DN=d=>{const x=DIFFS.find(y=>y[0]===d);return x?x[1]:d};
+const fcMin=id=>{try{return GAMES[id]&&GAMES[id].best==='min'}catch(_){return false}};
+const fcBetter=(id,a,b)=>b==null?a!=null:a!=null&&(fcMin(id)?a<b:a>b);
+function fcList(){const out=[];let fr=[];try{fr=chFriends()}catch(_){return out}
+  fr.forEach(fid=>{const p=chP(fid);if(!p||!p.best)return;Object.entries(p.best).forEach(([k,v])=>{const i=k.lastIndexOf('_'),gid=k.slice(0,i),d=k.slice(i+1);if(!GLIST.some(g=>g[0]===gid)||!(+v>0))return;
+    const mine=S.best?S.best[gid+'.'+d]:null;out.push({fid,name:p.name||'Amigo',gid,d,gn:FC_GN(gid),dn:FC_DN(d),theirs:+v,mine:mine==null?null:+mine,beaten:mine!=null&&fcBetter(gid,+v,+mine)})})});
+  out.sort((a,b)=>(b.beaten-a.beaten)||(a.mine==null)-(b.mine==null));return out}
+function fcOpen(){const L=fcList();$('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('notes');mb.classList.add('wide');mb.onclick=null;
+  const row=x=>`<div class="fcrow ${x.beaten?'bt':x.mine!=null?'win':''}"><span class="emo">${x.beaten?'😤':x.mine!=null?'😎':'🤔'}</span><span><b>${esc(x.name)}</b> · ${esc(x.gn)}${x.d!=='n'?' ('+esc(x.dn)+')':''}<small>${x.beaten?'Te ha superado: '+fmt(x.theirs)+' contra tus '+fmt(x.mine):x.mine!=null?'Vas ganando: '+fmt(x.mine)+' contra '+fmt(x.theirs):'Tiene '+fmt(x.theirs)+'. ¿Le ganas?'}</small></span>${x.beaten||x.mine==null?`<button class="btn ${x.beaten?'coral':'alt'} sm" data-fcplay="${x.gid}" data-fcd="${x.d}">${x.beaten?'Recuperar':'Jugar'}</button>`:''}</div>`;
+  mb.innerHTML=`<button class="x" data-close aria-label="Cerrar">✕</button><div class="fcfull"><h2>🤝 Retos de amigos</h2><p class="muted">Tus récords en los Juegos contra los de tus amigos. Cada vez que superas a un amigo que te había ganado te llevas <b>+10 ⭐</b> para el pase.</p>
+   ${L.length?`<div class="fclist">${L.slice(0,40).map(row).join('')}</div>`:'<p class="muted">Tus amigos aún no tienen récords en los Juegos. ¡Pásales el juego y picaos!</p>'}</div>`;sfx('pop')}
+/* aviso cuando un amigo te supera (una vez por récord, sin agobiar a los nuevos) */
+function fcScan(){if(!S.name||newbie()||(typeof running!=='undefined'&&running)||!$('#modal').hidden)return;const f=S.fc=S.fc||{seen:{},won:{}};const b=fcList().filter(x=>x.beaten);
+  for(const x of b){const k=x.fid+'|'+x.gid+'_'+x.d;if(f.seen[k]===x.theirs)continue;const first=f.seen[k]===undefined&&!f.init;f.seen[k]=x.theirs;save();if(first)continue;
+    toast('😤 '+x.name+' te ha superado','En '+x.gn+': '+fmt(x.theirs)+' contra tus '+fmt(x.mine)+'. ¡Recupera tu puesto!','#ff5f6d','🤝');break}
+  if(!f.init){f.init=1;save()}}
+setInterval(()=>{try{fcScan()}catch(_){}},60000);setTimeout(()=>{try{fcScan()}catch(_){}},25000);
+/* al acabar una partida: ¿has superado a algún amigo? */
+{const _geF=gEnd;gEnd=function(){const was=running,g=gid,d=(()=>{try{return curDiff()}catch(_){return'n'}})(),prev=S.best?S.best[g+'.'+d]:null;let rivals=[];
+  try{if(was)rivals=fcList().filter(x=>x.gid===g&&x.d===d&&(prev==null||fcBetter(g,x.theirs,prev)))}catch(_){}
+  const r=_geF.apply(this,arguments);
+  try{if(was&&rivals.length){const now=S.best[g+'.'+d],f=S.fc=S.fc||{seen:{},won:{}};f.won=f.won||{};const beat=rivals.filter(x=>fcBetter(g,now,x.theirs)&&f.won[x.fid+'|'+g+'_'+d]!==x.theirs);
+    if(beat.length){beat.forEach(x=>f.won[x.fid+'|'+g+'_'+d]=x.theirs);save();const n=Math.min(3,beat.length)*10;setTimeout(()=>{try{toast('¡Has superado a '+beat.map(x=>x.name).slice(0,3).join(', ')+'!','En '+FC_GN(g)+' · +'+n+' ⭐ para el pase','#14e08a','🏆');psAdd(n,null,true)}catch(_){}},1600)}}}catch(_){}
+  return r}}
+/* en Tu perfil: los premios del pase y del álbum solo salen si los tienes */
+{const _rpP=renderPerfil;renderPerfil=function(){const r=_rpP.apply(this,arguments);try{
+  $$('#pfBody [data-set]').forEach(b=>{const k=b.dataset.set,v=b.dataset.val||'';if(k==='av'){if(PS_FACES.includes(v)&&SE_FACES[v]&&SE_FACES[v].startsWith('ps')){const lk=b.querySelector('.lk');if(lk)lk.textContent='⭐ Pase'}return}
+    if(!/^(ps\d+|alb)/.test(v))return;const own=(S.cosOwn||[]).includes(k+':'+v);if(!own){b.remove();return}const lk=b.querySelector('.lk');const t=v.startsWith('alb')?'📒 Álbum':'⭐ Pase T'+(v.match(/^ps(\d+)/)||[])[1];if(lk){lk.textContent=t;lk.classList.add('xk','sek')}else b.insertAdjacentHTML('beforeend','<span class="lk xk sek">'+t+'</span>')})}catch(_){}return r}}
 })();
 </script>
 
