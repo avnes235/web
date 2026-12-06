@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-11-30-1800">
+<meta name="app-version" content="2026-12-06-1700">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3201,6 +3201,13 @@ body:not([data-v=inicio]) #evbar .evt small{display:none!important}
 body:not([data-v=inicio]) #evbar .evt b{font-size:clamp(16px,3.6vw,20px)!important}
 body:not([data-v=inicio]) #evbar .eve{font-size:22px!important}
 body:not([data-v=inicio]) #evbar .num{font-size:15px!important}
+/* 2026-12-06: lo que vuela por encima no se desplaza con el modo Ajustado */
+html[data-fit="s"] :is(#guTour,.jzf,.jzc,.fx-spark,#jzBig,#jzLvl,#xmAmb,.xmsleigh,.xmsnowball){zoom:1.13636}
+html[data-fit="x"] :is(#guTour,.jzf,.jzc,.fx-spark,#jzBig,#jzLvl,#xmAmb,.xmsleigh,.xmsnowball){zoom:1.31579}
+/* el regalo de Navidad sin «caramelo» verde */
+.hwpump.xmg{filter:drop-shadow(0 0 12px #ff4d63) drop-shadow(0 6px 10px #000a)}
+.hwpump.xmg em{background:#fff;color:#c8102e;border-color:#7a0010;box-shadow:0 2px 0 #7a0010}
+.hwpump.xmg.gold{filter:drop-shadow(0 0 18px #ffd600) drop-shadow(0 0 4px #fff)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14605,7 +14612,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-sego]')){sfx('c
   if(e.target.closest('[data-sex]')){const p=$('#seNudge');if(p){S.seNgX=p.dataset.k;save();p.remove()}}});
 setInterval(()=>{try{seNudgeDraw()}catch(e){}},3000);
 /* la primera vez: aviso grande de que hay evento (si aún no tiene caramelos) */
-setInterval(()=>{try{const e=seNow();if(!e||!S.name||S.seIntro===e.id||!$('#modal').hidden||(typeof running!=='undefined'&&running)||performance.now()<90000||view==='admin')return;
+setInterval(()=>{try{const e=seNow();if(!e||!S.name||S.seIntro===e.id||newbie()||!popOk()||!$('#modal').hidden||(typeof running!=='undefined'&&running)||performance.now()<90000||view==='admin')return;
   const s=seSt(e);if(s.tot>=40){S.seIntro=e.id;save();return}S.seIntro=e.id;save();$('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('wide','notes');mb.onclick=null;
   mb.innerHTML=`<h2 style="font-size:30px">🎃 ¡Hay evento de Halloween!</h2><p style="font-weight:700">Hasta el 1 de noviembre. Junta caramelos ${e.cur[0]} y desbloquea caras, marcos, fondos y títulos <b>que no volverán a salir nunca</b>.</p>
    <ul class="seil"><li>🍭 <b>Truco o trato</b>: caramelos gratis cada día</li><li>📋 <b>3 misiones</b> nuevas cada día</li><li>🎃 <b>Calabazas</b> que salen volando: tócalas</li><li>🎡 <b>Ruleta de Halloween</b> en el evento</li></ul>
@@ -16475,7 +16482,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='movQ'){MOV.q=e
 setInterval(()=>{try{if(NET.ok)NET.lastOk=Date.now()}catch(e){}},2000);
 {const _tnSt=tnHome;tnHome=function(){try{const c=$('#tnHome');if(c&&!NET.ok&&c._seen&&Date.now()-(NET.lastOk||0)<60000)return}catch(e){}return _tnSt.apply(this,arguments)}}
 try{i18nAdd([['🏆 Premios para el podio de Halloween','🏆 Prizes for the Halloween podium','🏆 Prix pour le podium d\'Halloween','🏆 Prémios para o pódio do Halloween'],['Podio de caramelos con premio','Candy podium with prizes','Podium des bonbons avec prix','Pódio de rebuçados com prémios'],['Al acabar Halloween (2 nov a las 00:00): 🥇 título «Rey Calabaza 2026», marco «Corona de calabazas» y el 50 % de tu dinero · 🥈 «Príncipe Calabaza 2026» y el 30 % · 🥉 «Duque Calabaza 2026» y el 15 % · del 4.º al 10.º, el 5 %. ¡Aún estás a tiempo!','When Halloween ends (2 Nov at 00:00): 🥇 «Pumpkin King 2026» title, «Pumpkin Crown» frame and 50% of your money · 🥈 «Pumpkin Prince 2026» and 30% · 🥉 «Pumpkin Duke 2026» and 15% · 4th to 10th, 5%. There\'s still time!','À la fin d\'Halloween (2 nov à 00:00) : 🥇 titre « Roi Citrouille 2026 », cadre « Couronne de citrouilles » et 50 % de ton argent · 🥈 « Prince Citrouille 2026 » et 30 % · 🥉 « Duc Citrouille 2026 » et 15 % · du 4e au 10e, 5 %. Il est encore temps !','Quando acabar o Halloween (2 nov às 00:00): 🥇 título «Rei Abóbora 2026», moldura «Coroa de abóboras» e 50 % do teu dinheiro · 🥈 «Príncipe Abóbora 2026» e 30 % · 🥉 «Duque Abóbora 2026» e 15 % · do 4.º ao 10.º, 5 %. Ainda vais a tempo!']])}catch(e){}
-try{if(!FAQ.some(x=>x[0]==='¿Qué gana el podio de Halloween?'))FAQ.unshift(['¿Qué gana el podio de Halloween?','1.º: título «👑 Rey Calabaza 2026», marco «Corona de calabazas» y el 50 % de tu dinero. 2.º: título «Príncipe Calabaza 2026» y el 30 %. 3.º: título «Duque Calabaza 2026» y el 15 %. Del 4.º al 10.º: el 5 %. Se cobra al entrar después del 2 de noviembre.'])}catch(e){}
+try{if((seNow()||{}).theme==='hw'&&!FAQ.some(x=>x[0]==='¿Qué gana el podio de Halloween?'))FAQ.unshift(['¿Qué gana el podio de Halloween?','1.º: título «👑 Rey Calabaza 2026», marco «Corona de calabazas» y el 50 % de tu dinero. 2.º: título «Príncipe Calabaza 2026» y el 30 %. 3.º: título «Duque Calabaza 2026» y el 15 %. Del 4.º al 10.º: el 5 %. Se cobra al entrar después del 2 de noviembre.'])}catch(e){}
 try{i18nAdd([['Varias pestañas abiertas','Several tabs open','Plusieurs onglets ouverts','Várias abas abertas'],['Abrir otra pestaña ya no te quita la partida','Opening another tab no longer steals your game','Ouvrir un autre onglet ne te vole plus ta partie','Abrir outra aba já não te tira o jogo'],['Si abres Casinetori en otra pestaña, la nueva se queda en pausa y te pregunta. Solo pasa a jugar ahí si pulsas «Jugar aquí».','If you open Casinetori in another tab, the new one stays paused and asks you. It only takes over if you press «Play here».','Si tu ouvres Casinetori dans un autre onglet, le nouveau reste en pause et te demande. Il ne prend le relais que si tu appuies sur «Jouer ici».','Se abrires o Casinetori noutra aba, a nova fica em pausa e pergunta-te. Só passa a jogar lá se carregares em «Jogar aqui».']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='Me sale «Tu partida está abierta en otro sitio»'))FAQ.unshift(['Me sale «Tu partida está abierta en otro sitio»','Tienes el juego abierto en otra pestaña, móvil u ordenador. Para no perder dinero, solo se juega en un sitio a la vez. Pulsa «Jugar aquí» para seguir en esta pantalla; la otra se quedará en pausa.'])}catch(e){}
 /* ===== 2026-10-31: Movimientos dice de quién te llega cada regalo y a quién se lo mandas tú ===== */
@@ -18235,6 +18242,20 @@ Object.assign(SFX,{
  win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.07,0,i*.08));tone(2093,.08,'sine',.03,0,.34)},
  coin:()=>{tone(988,.06,'square',.04);tone(1319,.16,'square',.04,0,.06);tone(2637,.05,'sine',.02,0,.1)}});
 try{i18nAdd([['¡GRAN PREMIO!','BIG WIN!','GROS GAIN !','GRANDE PRÉMIO!'],['¡PREMIO ÉPICO!','EPIC WIN!','GAIN ÉPIQUE !','PRÉMIO ÉPICO!'],['🏆 ¡NUEVO RÉCORD!','🏆 NEW RECORD!','🏆 NOUVEAU RECORD !','🏆 NOVO RECORDE!']])}catch(e){}
+/* ===================== 2026-12-06: arreglos (regalo de Navidad, avisos al entrar, guía y monedas) ===================== */
+/* regalo volador de Navidad: marca para su estilo propio */
+{const _hp=hwPumpkin;hwPumpkin=function(){const r=_hp.apply(this,arguments);try{if(seXM())document.querySelectorAll('.hwpump:not(.xmg)').forEach(b=>b.classList.add('xmg'))}catch(e){}return r}}
+/* la guía se recoloca sola si algo se mueve después de abrirla (cargas tardías, ventana pequeña) */
+setInterval(()=>{try{if(GU.on&&GU.root&&!GU.root.hidden)guPos()}catch(e){}},300);
+/* ---- calma para jugadores nuevos: un aviso cada vez y nada de carteles hasta jugar un poco ---- */
+{const _ev=ev;ev=function(k){try{if(k==='games'||k==='wins'||k==='spins'){S.acts=(S.acts||0)+1}}catch(e){}return _ev.apply(this,arguments)}}
+function newbie(){return (S.lvl||1)<3&&(S.acts||0)<5}
+let popLast=0;function popOk(){return performance.now()-popLast>25000}function popMark(){popLast=performance.now()}
+{const _nm=nwMaybe;nwMaybe=function(){try{if(S.name&&S.nwSeen!==NW_ID&&newbie()){S.nwSeen=NW_ID;save();return}if(!popOk())return}catch(e){}const had=!!$('#nwShow');const r=_nm.apply(this,arguments);if(!had&&$('#nwShow'))popMark();return r}}
+{const _sa=srcAsk;srcAsk=function(){if((S.acts||0)<8||!popOk())return;popMark();return _sa.apply(this,arguments)}}
+{const _rk=rkGateOpen;rkGateOpen=function(){if(newbie()||!popOk())return;const was=$('#modal').hidden;const r=_rk.apply(this,arguments);if(was&&!$('#modal').hidden)popMark();return r}}
+{const _nt=novTip;let tipT=0;novTip=function(k,e,t,force){if(!force&&performance.now()-tipT<150000)return false;const r=_nt.apply(this,arguments);if(r!==false)tipT=performance.now();return r}}
+{const _ga=guAuto;guAuto=function(){if(!popOk())return;const was=GU.on;const r=_ga.apply(this,arguments);if(!was&&GU.on)popMark();return r}}
 })();
 </script>
 
