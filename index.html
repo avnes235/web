@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-06-1700">
+<meta name="app-version" content="2026-12-06-1900">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3208,6 +3208,43 @@ html[data-fit="x"] :is(#guTour,.jzf,.jzc,.fx-spark,#jzBig,#jzLvl,#xmAmb,.xmsleig
 .hwpump.xmg{filter:drop-shadow(0 0 12px #ff4d63) drop-shadow(0 6px 10px #000a)}
 .hwpump.xmg em{background:#fff;color:#c8102e;border-color:#7a0010;box-shadow:0 2px 0 #7a0010}
 .hwpump.xmg.gold{filter:drop-shadow(0 0 18px #ffd600) drop-shadow(0 0 4px #fff)}
+/* ===== Navidad a tope ===== */
+.xmhatw{position:absolute;pointer-events:none;width:26px;height:21px;transform:translate(-30px,-14px) rotate(-18deg)}
+#meChip{position:relative}.xmhatw svg{width:100%;height:100%;display:block}
+html.xm-on #meChip .xmhatw{display:block}
+/* nieve acumulada encima de tarjetas y portadas */
+html.xm-on :is(.czcard,.gcard,.foldh.fold2,.secard){position:relative}
+html.xm-on :is(.czcard,.gcard)::before{content:'';position:absolute;left:6px;right:6px;top:-7px;height:14px;z-index:4;pointer-events:none;background:radial-gradient(circle at 10% 100%,#fff 0 9px,transparent 9.5px),radial-gradient(circle at 30% 100%,#fff 0 12px,transparent 12.5px),radial-gradient(circle at 55% 100%,#fff 0 10px,transparent 10.5px),radial-gradient(circle at 78% 100%,#fff 0 13px,transparent 13.5px),radial-gradient(circle at 95% 100%,#fff 0 8px,transparent 8.5px);filter:drop-shadow(0 2px 0 #bcd3ea)}
+/* luces de colores en el menú de abajo y el botón grande de jugar con rayas de bastón */
+html.xm-on #nav{box-shadow:inset 0 3px 0 #1d3a22}
+html.xm-on #nav::before{content:'';position:absolute;left:0;right:0;top:-4px;height:8px;pointer-events:none;background:radial-gradient(circle,#ff4d63 0 3px,transparent 3.5px) 0 0/40px 8px,radial-gradient(circle,#ffd600 0 3px,transparent 3.5px) 10px 0/40px 8px,radial-gradient(circle,#14e08a 0 3px,transparent 3.5px) 20px 0/40px 8px,radial-gradient(circle,#3f9bff 0 3px,transparent 3.5px) 30px 0/40px 8px;animation:xmTw 1.6s steps(2) infinite}
+@keyframes xmTw{50%{opacity:.45}}
+html.xm-on .c10-main{box-shadow:inset 0 -6px 0 0 #0002,0 4px 0 #000;background-image:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff2a 14px 22px)}
+html.xm-on .brand::after{content:'🎄';position:absolute;margin-left:4px;font-size:.5em;transform:translateY(-.2em)}
+/* calendario */
+.xmadv h3{margin:0 0 4px}.xmadv>p{opacity:.85;margin:0 0 12px}
+.xmgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.xmd{position:relative;aspect-ratio:1;border-radius:12px;border:3px solid #000;background:linear-gradient(160deg,#1f9d55,#0f6b3a);color:#fff;font:900 16px Anton,Impact,Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:default;box-shadow:0 3px 0 #000;transition:transform .2s}
+.xmd:nth-child(odd){background:linear-gradient(160deg,#e8333a,#a5141f)}
+.xmd i{font-style:normal;font-size:16px}.xmd .xmdn{line-height:1}
+.xmd.fut{opacity:.55;filter:grayscale(.4)}.xmd.got{background:linear-gradient(160deg,#ffd600,#ff9a1c);color:#141a2e}
+.xmd.big{outline:2px dashed #ffd600;outline-offset:-6px}
+.xmd.today{cursor:pointer;animation:xmGlow 1.2s ease-in-out infinite;box-shadow:0 0 0 3px #fff,0 4px 0 #000}
+.xmd.opening{animation:xmOpen .65s ease-in-out}
+@keyframes xmGlow{50%{transform:scale(1.07)}}
+@keyframes xmOpen{0%{transform:perspective(300px) rotateY(0)}50%{transform:perspective(300px) rotateY(90deg) scale(1.1)}100%{transform:perspective(300px) rotateY(0)}}
+.xmmsg{text-align:center;font-weight:800;margin:12px 0 0!important}
+@media (max-width:420px){.xmgrid{gap:5px}.xmd{font-size:13px;border-radius:9px}.xmd i{font-size:12px}}
+/* trineo */
+.xmsleigh{position:fixed;z-index:111;left:-240px;width:220px;height:80px;border:0;background:none;padding:0;cursor:pointer;animation:xmSl 12s linear forwards;filter:drop-shadow(0 6px 8px #0008)}
+.xmsleigh svg{width:100%;height:100%}
+.xmsleigh em{position:absolute;left:4px;top:-14px;font:900 12px Anton,Impact,Arial;font-style:normal;color:#141a2e;background:#ffd600;border:2px solid #000;border-radius:99px;padding:2px 8px;animation:xmBob .8s ease-in-out infinite}
+.xmsleigh.got{animation:xmGot .45s forwards}
+@keyframes xmSl{0%{left:-240px;transform:translateY(0)}25%{transform:translateY(-12px)}50%{transform:translateY(6px)}75%{transform:translateY(-8px)}100%{left:calc(100vw + 40px);transform:translateY(0)}}
+@keyframes xmBob{50%{transform:translateY(-3px)}}
+@keyframes xmGot{to{transform:scale(1.4);opacity:0}}
+.rgcv{display:block;width:min(360px,100%);height:auto;margin:0 auto;border-radius:14px;border:3px solid #000;touch-action:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.xmsleigh{animation-duration:16s}.xmd.today{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7500,6 +7537,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-06-a',t:'🎄 Navidad a tope',items:[['🎄','Calendario de Adviento de verdad','Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','new','#e8333a'],['🛷','Trineo y Lluvia de regalos','De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','new','#14e08a'],['🔧','Arreglos','El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','fix','#3f9bff']]},
  {v:'2026-11-30-a',t:'Premios que se sienten',items:[['💰','Ganar se nota','Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','imp','#ffd600'],['🎮','Minijuegos con más chispa','Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','imp','#ff5fa8']]},
  {v:'2026-11-29-d',t:'Más fácil de usar',items:[['📂','Lo plegado se abre en su sitio','Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','imp','#3f9bff'],['🚗','Tráfico de verdad y más efectos','En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','imp','#14e08a'],['✍️','Textos más claros','Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','fix','#ffd600']]},
  {v:'2026-11-29-c',t:'3 juegos nuevos',items:[['🚗','Adivina el vehículo (casino)','¿Qué sale del túnel? Coche x1,9, moto x3,8, camión x6,3, autobús x11,9… o algo raro (ambulancia, tractor o limusina) x47.','new','#3f9bff'],['🔮','Carrera de canicas (casino)','Seis canicas bajan por la pista: elige tu color y, si llega la primera, cobras x5,7.','new','#ff9a1c'],['⭕','Anillos (Juegos)','La bola sale hacia arriba: toca cuando el hueco del anillo pase por arriba para atravesarlo. Cada anillo estalla y el siguiente gira más rápido.','new','#ff5fa8']]},
@@ -16666,6 +16704,7 @@ try{i18nAdd([['3 juegos nuevos','3 new games','3 nouveaux jeux','3 jogos novos']
 try{if(!FAQ.some(x=>x[0]==='¿Cuánto devuelven Adivina el vehículo y la Carrera de canicas?'))FAQ.unshift(['¿Cuánto devuelven Adivina el vehículo y la Carrera de canicas?','Adivina el vehículo devuelve alrededor del 95 % (el coche sale la mitad de las veces y paga x1,9; lo raro sale un 2 % y paga x47). La Carrera de canicas devuelve el 95 %: cada canica tiene 1 de 6 de ganar y paga x5,7.'])}catch(e){}
 try{i18nAdd([['Más fácil de usar','Easier to use','Plus simple à utiliser','Mais fácil de usar'],['Lo plegado se abre en su sitio','Folded parts open in place','Les parties repliées s\'ouvrent sur place','As partes dobradas abrem no sítio'],['Al tocar una barra plegada, su contenido se abre justo debajo, unido a ella, y la barra no se mueve. Cambiar de sección tiene una transición corta y suave.','When you tap a folded bar, its content opens right below it and the bar stays put. Changing section has a short, smooth transition.','Quand tu touches une barre repliée, son contenu s\'ouvre juste en dessous et la barre ne bouge pas. Changer de section a une transition courte et douce.','Ao tocar numa barra dobrada, o conteúdo abre logo por baixo e a barra não se mexe. Mudar de secção tem uma transição curta e suave.'],['Tráfico de verdad y más efectos','Real traffic and more effects','Vrai trafic et plus d\'effets','Trânsito a sério e mais efeitos'],['En Adivina el vehículo ahora pasan coches sin parar: apuestas y el próximo que sale del túnel es el tuyo. Anillos tiene efecto al chocar y en Topos cada golpe suelta estrellas.','In Guess the vehicle, traffic never stops: bet and the next one out of the tunnel is yours. Rings has a crash effect and every hit in Moles throws stars.','Dans Devine le véhicule, la circulation ne s\'arrête plus : mise et le prochain qui sort du tunnel est le tien. Anneaux a un effet de choc et chaque coup dans Taupes lance des étoiles.','No Adivinha o veículo passam carros sem parar: apostas e o próximo a sair do túnel é o teu. Anéis tem efeito ao bater e em Toupeiras cada pancada solta estrelas.'],['Textos más claros','Clearer texts','Textes plus clairs','Textos mais claros'],['Revisados muchos textos de ayuda, preguntas y tutoriales para que no se contradigan y se entiendan mejor.','Many help, FAQ and tutorial texts reviewed so they don\'t contradict each other and read better.','Beaucoup de textes d\'aide, de questions et de tutoriels revus pour qu\'ils ne se contredisent plus et se comprennent mieux.','Revistos muitos textos de ajuda, perguntas e tutoriais para não se contradizerem e se perceberem melhor.']])}catch(e){}
 try{i18nAdd([['Premios que se sienten','Wins you can feel','Des gains qu\'on ressent','Prémios que se sentem'],['Ganar se nota','Winning feels like it','Gagner se voit','Ganhar nota-se'],['Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','Every casino win shows its «+€» and coins fly to your wallet. Wins of x10 or more show a BIG WIN banner with the amount counting up (x50: EPIC WIN).','Chaque gain du casino affiche son « +€ » et les pièces volent jusqu\'à ton portefeuille. Les gains de x10 ou plus affichent GROS GAIN avec le montant qui monte (x50 : GAIN ÉPIQUE).','Cada prémio do casino mostra o seu «+€» e as moedas voam até à carteira. Prémios de x10 ou mais mostram GRANDE PRÉMIO com o valor a subir (x50: PRÉMIO ÉPICO).'],['Minijuegos con más chispa','Minigames with more spark','Mini-jeux plus vivants','Minijogos com mais vida'],['Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','Points pop as they go up, quick chains make combos, a cheer every 10 points, a party when you beat your record and new sounds. Gentle vibration on mobile (can be turned off).','Les points sautent, les enchaînements rapides font des combos, une fête à chaque record battu et de nouveaux sons. Légère vibration sur mobile (désactivable).','Os pontos saltam ao subir, cadeias rápidas dão combos, festa quando bates o recorde e sons novos. Vibração suave no telemóvel (pode-se desligar).']])}catch(e){}
+try{i18nAdd([['🎄 Navidad a tope','🎄 Full Christmas','🎄 Noël à fond','🎄 Natal a fundo'],['Calendario de Adviento de verdad','A real advent calendar','Un vrai calendrier de l\'Avent','Um calendário do Advento a sério'],['Trineo y Lluvia de regalos','Sleigh and Gift rain','Traîneau et Pluie de cadeaux','Trenó e Chuva de presentes'],['Arreglos','Fixes','Corrections','Correções'],['Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','Now it\'s a calendar with every door of the month: open today\'s one each day with its animation. The 24th, 25th and 31st bring more snowflakes.','C\'est maintenant un calendrier avec toutes les cases du mois : chaque jour tu ouvres la tienne avec son animation. Le 24, le 25 et le 31 donnent plus de flocons.','Agora é um calendário com todas as casas do mês: cada dia abres a tua com animação. Os dias 24, 25 e 31 trazem mais flocos.'],['De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','Now and then Santa\'s sleigh flies by: tap it for snowflakes. New minigame «Gift rain»: catch gifts with the sack and avoid the coal (it also gives snowflakes at Christmas).','De temps en temps le traîneau du Père Noël passe : touche-le pour des flocons. Nouveau mini-jeu « Pluie de cadeaux » : attrape les cadeaux avec le sac et évite le charbon.','De vez em quando passa o trenó do Pai Natal: toca nele e ganhas flocos. Novo minijogo «Chuva de presentes»: apanha presentes com o saco e evita o carvão.'],['El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','The flying gift no longer has the Halloween «candy», new players see fewer popups at once, and the guide and coins point to the right place even in a small window.','Le cadeau volant n\'a plus le « bonbon » d\'Halloween, les nouveaux joueurs voient moins de fenêtres d\'un coup, et le guide et les pièces visent juste même en petite fenêtre.','O presente voador já não tem o «rebuçado» do Halloween, os jogadores novos veem menos avisos de uma vez, e o guia e as moedas apontam bem mesmo com a janela pequena.']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18256,6 +18295,74 @@ let popLast=0;function popOk(){return performance.now()-popLast>25000}function p
 {const _rk=rkGateOpen;rkGateOpen=function(){if(newbie()||!popOk())return;const was=$('#modal').hidden;const r=_rk.apply(this,arguments);if(was&&!$('#modal').hidden)popMark();return r}}
 {const _nt=novTip;let tipT=0;novTip=function(k,e,t,force){if(!force&&performance.now()-tipT<150000)return false;const r=_nt.apply(this,arguments);if(r!==false)tipT=performance.now();return r}}
 {const _ga=guAuto;guAuto=function(){if(!popOk())return;const was=GU.on;const r=_ga.apply(this,arguments);if(!was&&GU.on)popMark();return r}}
+/* ===================== 2026-12-06: Navidad a tope (calendario de Adviento, trineo, «Lluvia de regalos») ===================== */
+const XM2K='#141a2e';
+const XM_HAT=`<svg viewBox="0 0 60 48" class="xmhat" aria-hidden="true"><path d="M6 40C14 14 30 4 50 10c6 2 6 10 0 12C40 20 34 26 30 40z" fill="#e8333a" stroke="${XM2K}" stroke-width="3" stroke-linejoin="round"/><rect x="2" y="36" width="36" height="10" rx="5" fill="#fff" stroke="${XM2K}" stroke-width="3"/><circle cx="52" cy="17" r="6" fill="#fff" stroke="${XM2K}" stroke-width="3"/></svg>`;
+/* gorro de Papá Noel en tu cara de arriba */
+function xmDeco(){const on=!!seXM()&&cfg('seDeco')!==false;document.documentElement.classList.toggle('xm-on',on);const a=$('#meAv');if(a){const h=a.parentElement.querySelector('.xmhatw');if(on&&!h)a.insertAdjacentHTML('afterend','<span class="xmhatw">'+XM_HAT+'</span>');if(!on&&h)h.remove()}}
+setInterval(xmDeco,4000);setTimeout(xmDeco,300);
+/* ---------- calendario de Adviento visual (25 casillas) ---------- */
+function xmAdvDay(){const d=new Date(NOWS());return d.getMonth()===11?d.getDate():(d.getMonth()===0?24+d.getDate():0)}
+function xmAdvOpen(){const e=seXM();if(!e)return;const s=seSt(e);s.adv=s.adv||[];const today=xmAdvDay(),done=s.tt===dayKey();
+  $('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('wide','notes');mb.classList.add('wide');mb.onclick=null;
+  const cells=Array.from({length:31},(_,i)=>{const n=i+1,lab=n<=31?n:'';const got=s.adv.includes(n)||(n===today&&done),isT=n===today,fut=n>today,big=[24,25,31].includes(n);
+   return `<button class="xmd${got?' got':''}${isT&&!got?' today':''}${fut?' fut':''}${big?' big':''}" data-xmd="${n}" ${isT&&!got?'':'disabled'}><span class="xmdn">${lab}</span>${got?'<i>🎁</i>':isT?'<i>✨</i>':fut?'<i>🔒</i>':'<i>❄️</i>'}</button>`}).join('');
+  mb.innerHTML=`<button class="x" data-close aria-label="Cerrar">✕</button><div class="xmadv"><h3>🎄 Calendario de Adviento</h3><p>Una casilla cada día. El 24, el 25 y el 31 traen regalos más grandes (y también el 1 y el 6 de enero).</p><div class="xmgrid">${cells}</div><p class="xmmsg" id="xmMsg">${done?'Hoy ya has abierto tu casilla. ¡Vuelve mañana!':today?'Toca la casilla que brilla.':'El calendario va del 1 al 31 de diciembre.'}</p></div>`;
+  sfx('pop')}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-xmd]');if(!t||t.disabled)return;const e=seXM();if(!e)return;const s=seSt(e);
+  if(s.tt===dayKey())return;t.classList.add('opening');t.disabled=true;sfx('click');setTimeout(()=>{try{const b=document.querySelector('[data-sett]');const before=seSt(e).tot;
+    if(b){b.disabled=false;b.click()}else{s.tt=dayKey();seAdd(ri(10,30))}s.adv=s.adv||[];s.adv.push(+t.dataset.xmd);save();t.classList.remove('opening');t.classList.add('got');t.querySelector('i').textContent='🎁';
+    const m=$('#xmMsg');if(m)m.textContent='¡+'+(seSt(e).tot-before)+' copos! Vuelve mañana para la siguiente casilla.'}catch(_){}},650)},true);
+/* el botón del Adviento de la tarjeta abre el calendario */
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-sett]');if(!b||!seXM()||new Date(NOWS()).getMonth()!==11)return;if(ev.isTrusted){ev.stopImmediatePropagation();ev.preventDefault();xmAdvOpen()}},true);
+/* ---------- trineo de Papá Noel que cruza la pantalla ---------- */
+const XM_SLEIGH=`<svg viewBox="0 0 220 80" aria-hidden="true"><g stroke="${XM2K}" stroke-width="3" stroke-linejoin="round"><path d="M70 50l30-8M100 42l30-6" stroke="#8a5a2b" fill="none"/>
+ <g transform="translate(150 20)"><path d="M8 30q-4-14 10-18q14-2 26 6l12-2q6 2 2 8l-14 4q-2 10-12 12q-14 2-24-10z" fill="#a0652e"/><path d="M40 12l4-12M46 14l8-10" fill="none"/><circle cx="50" cy="18" r="3" fill="#ff4d63"/><path d="M14 36l-4 14M30 38l2 14" fill="none"/></g>
+ <g transform="translate(100 26)"><path d="M6 26q-4-12 8-16q12-2 22 4l10-2q5 2 2 7l-12 4q-2 8-10 10q-12 2-20-7z" fill="#a0652e"/><path d="M34 10l3-10M39 12l7-9" fill="none"/><path d="M10 30l-3 12M24 32l2 12" fill="none"/></g>
+ <path d="M6 54h64q10 0 10-10V36H20q-10 0-14 8z" fill="#e8333a"/><path d="M0 62h76q8 0 10-6" fill="none" stroke="#ffd600" stroke-width="4"/>
+ <circle cx="40" cy="22" r="10" fill="#ffd6b0"/><path d="M28 18q12-18 26-2l-4 4q-10-6-18 2z" fill="#e8333a"/><circle cx="56" cy="14" r="4" fill="#fff"/><path d="M30 26q10 12 20 0" fill="#fff"/><rect x="28" y="30" width="24" height="10" fill="#e8333a"/>
+ <rect x="8" y="26" width="16" height="14" rx="2" fill="#14e08a"/><rect x="14" y="26" width="4" height="14" fill="#ffd600" stroke="none"/></g></svg>`;
+let xmSlT=performance.now()+90000;
+function xmSleigh(){const e=seXM();if(!e||document.hidden||cfg('seDeco')===false||cfg('lite')||(typeof running!=='undefined'&&running)||$('.xmsleigh'))return;
+  const b=document.createElement('button');b.className='xmsleigh';b.setAttribute('aria-label','Trineo de Papá Noel');b.innerHTML=XM_SLEIGH+'<em>¡Tócame!</em>';b.style.top=(70+Math.random()*120)+'px';document.body.appendChild(b);
+  b.addEventListener('click',()=>{if(b.dataset.got)return;b.dataset.got=1;const n=ri(12,30);seAdd(n,'Trineo de Papá Noel');sfx('big');try{const r=b.getBoundingClientRect();confetti(90,r.left+r.width/2,r.top+r.height/2)}catch(_){}b.classList.add('got');setTimeout(()=>b.remove(),500)});
+  setTimeout(()=>b.remove(),12500)}
+setInterval(()=>{if(performance.now()>xmSlT){xmSlT=performance.now()+240000+Math.random()*180000;try{xmSleigh()}catch(e){}}},5000);
+/* ---------- «Lluvia de regalos»: minijuego de Navidad ---------- */
+GAMES.regalos={low:[10,'¡AL SACO!','mueve el saco debajo de los regalos'],name:'Lluvia de regalos',dom:true,unit:'Regalos',best:'max',hint:'Mueve el saco (dedo, ratón o flechas) para atrapar los regalos. Los dorados valen 3. ¡Evita el carbón! Tres trozos de carbón y se acaba.',
+ reward:s=>s*9,
+ mount(el){this.el=el;el.innerHTML='<canvas class="rgcv" width="360" height="460"></canvas>';this.cv=el.querySelector('canvas');this.g=this.cv.getContext('2d');
+  const mv=e=>{const r=this.cv.getBoundingClientRect();this.tx=(e.clientX-r.left)/r.width*360};this.cv.addEventListener('pointermove',mv);this.cv.addEventListener('pointerdown',e=>{e.preventDefault();mv(e)});this.reset();this.draw()},
+ reset(){this.x=180;this.tx=180;this.items=[];this.t=0;this.coal=0;this.parts=[];this.sp={f:.8,n:1,d:1.2,h:1.45,x:1.7}[curDiff()];this.flash=0;this.snow=Array.from({length:40},()=>({x:Math.random()*360,y:Math.random()*460,v:20+Math.random()*30}))},
+ start(){this.reset();setScore(0);cancelAnimationFrame(this.raf);let l=performance.now();const loop=t=>{const dt=Math.min(.033,(t-l)/1000);l=t;this.upd(dt);this.draw();this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop)},
+ stop(){cancelAnimationFrame(this.raf)},
+ key(k){if(k==='left')this.tx=Math.max(30,this.x-60);if(k==='right')this.tx=Math.min(330,this.x+60)},
+ upd(dt){this.snow.forEach(s=>{s.y+=s.v*dt;if(s.y>460){s.y=-5;s.x=Math.random()*360}});this.flash=Math.max(0,this.flash-dt*2.5);
+  this.parts.forEach(p=>{p.vy+=400*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt});this.parts=this.parts.filter(p=>p.l>0);if(!running)return;
+  this.x+=(this.tx-this.x)*Math.min(1,dt*12);this.t+=dt;const rate=(1.1+this.t*.03)*this.sp;
+  if(A7R()<rate*dt){const r=A7R(),k=r<.16?'coal':r<.24?'gold':'gift';this.items.push({x:24+A7R()*312,y:-30,k,v:(120+A7R()*60+this.t*3)*this.sp,c:['#e8333a','#3f9bff','#14e08a','#a35cff'][Math.floor(A7R()*4)],rot:A7R()*.6-.3})}
+  for(const it of this.items){it.y+=it.v*dt;if(!it.done&&it.y>392&&it.y<428&&Math.abs(it.x-this.x)<44){it.done=1;
+    if(it.k==='coal'){this.coal++;this.flash=-1;sfx('hit');for(let i=0;i<14;i++)this.parts.push({x:it.x,y:it.y,vx:(A7R()-.5)*260,vy:-A7R()*200,l:.7,c:'#333'});if(this.coal>=3){running&&setTimeout(()=>gEnd(),400)}}
+    else{const n=it.k==='gold'?3:1;addScore(n);sfx(it.k==='gold'?'big':'coin');this.flash=1;for(let i=0;i<12;i++)this.parts.push({x:it.x,y:it.y,vx:(A7R()-.5)*240,vy:-80-A7R()*200,l:.8,c:it.k==='gold'?'#ffd600':it.c})}}}
+  this.items=this.items.filter(it=>!it.done&&it.y<500)},
+ gift(g,x,y,c,gold,rot){g.save();g.translate(x,y);g.rotate(rot);g.lineWidth=3;g.strokeStyle=XM2K;g.fillStyle=gold?'#ffd600':c;g.fillRect(-16,-14,32,28);g.strokeRect(-16,-14,32,28);g.fillStyle=gold?'#fff6c4':'#ffd600';g.fillRect(-3,-14,6,28);g.fillRect(-16,-3,32,6);
+  g.beginPath();g.ellipse(-6,-18,7,5,-.5,0,7);g.ellipse(6,-18,7,5,.5,0,7);g.fill();g.stroke();g.restore()},
+ coal(g,x,y){g.save();g.translate(x,y);g.fillStyle='#2b2b33';g.strokeStyle='#000';g.lineWidth=3;g.beginPath();g.moveTo(-14,4);g.lineTo(-8,-12);g.lineTo(8,-14);g.lineTo(15,0);g.lineTo(6,13);g.lineTo(-10,12);g.closePath();g.fill();g.stroke();g.fillStyle='#55555f';g.fillRect(-4,-6,5,4);g.restore()},
+ draw(){const g=this.g;if(!g)return;const sk=g.createLinearGradient(0,0,0,460);sk.addColorStop(0,'#0d1b3d');sk.addColorStop(1,'#25467a');g.fillStyle=sk;g.fillRect(0,0,360,460);
+  g.fillStyle='#fff';this.snow.forEach(s=>{g.globalAlpha=.7;g.fillRect(s.x,s.y,2.5,2.5)});g.globalAlpha=1;
+  g.fillStyle='#eef6ff';g.beginPath();g.moveTo(0,440);for(let x=0;x<=360;x+=30)g.quadraticCurveTo(x+15,428,x+30,440);g.lineTo(360,460);g.lineTo(0,460);g.fill();
+  if(this.flash>0){g.fillStyle=`rgba(255,214,0,${this.flash*.15})`;g.fillRect(0,0,360,460)}if(this.flash<0){g.fillStyle='rgba(255,40,60,.25)';g.fillRect(0,0,360,460);this.flash=0}
+  this.items.forEach(it=>{if(it.k==='coal')this.coal(g,it.x,it.y);else this.gift(g,it.x,it.y,it.c,it.k==='gold',it.rot)});
+  this.parts.forEach(p=>{g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x-3,p.y-3,6,6)});g.globalAlpha=1;
+  const x=this.x,y=414;g.lineWidth=3;g.strokeStyle=XM2K;g.fillStyle='#8a2b1c';g.beginPath();g.moveTo(x-40,y-18);g.quadraticCurveTo(x-46,y+18,x,y+20);g.quadraticCurveTo(x+46,y+18,x+40,y-18);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#ffd600';g.fillRect(x-42,y-22,84,8);g.strokeRect(x-42,y-22,84,8);
+  g.font='900 13px Anton,Impact,Arial';g.textAlign='center';g.fillStyle='#fff';for(let i=0;i<3;i++){g.globalAlpha=i<3-this.coal?1:.2;g.fillText('❤',300+i*18,26)}g.globalAlpha=1;
+  g.font='900 40px Anton,Impact,Arial';g.fillText(String(score||0),180,60);g.textAlign='left'}};
+if(!GLIST.find(x=>x[0]==='regalos'))GLIST.push(['regalos','Lluvia de regalos','#e8333a']);
+try{COVERS.regalos=`<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#16305f"/>${[[20,20],[60,50],[150,14],[180,60],[110,30],[40,90],[170,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}<path d="M0 108q25-10 50 0t50 0 50 0 50 0v12H0z" fill="#eef6ff"/>${[['#e8333a',56,40,-.3],['#ffd600',112,24,.25],['#14e08a',150,58,-.2]].map(([c,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r*57})"><rect x="-14" y="-12" width="28" height="24" fill="${c}" stroke="${XM2K}" stroke-width="3"/><rect x="-3" y="-12" width="6" height="24" fill="#fff6c4"/><rect x="-14" y="-3" width="28" height="6" fill="#fff6c4"/></g>`).join('')}<g transform="translate(100 96)"><path d="M-34-14q-6 26 34 28q40-2 34-28z" fill="#8a2b1c" stroke="${XM2K}" stroke-width="3"/><rect x="-36" y="-20" width="72" height="8" fill="#ffd600" stroke="${XM2K}" stroke-width="3"/></g><g transform="translate(26 66)"><path d="M-12 4l6-14 12-2 8 10-4 12-14 2z" fill="#2b2b33" stroke="#000" stroke-width="2.5"/></g>${XM_HAT.replace('class="xmhat"','x="150" y="70" width="44" height="36"')}</svg>`}catch(e){}
+/* en Navidad, los regalos atrapados también dan copos */
+{const _ge=gEnd;gEnd=function(){const was=running&&gid==='regalos',sc=score;const r=_ge.apply(this,arguments);try{if(was&&seXM()&&sc>0){const n=Math.min(25,Math.max(1,Math.floor(sc/4)));seAdd(n,'Lluvia de regalos')}}catch(e){}return r}}
+try{i18nAdd([['Lluvia de regalos','Gift rain','Pluie de cadeaux','Chuva de presentes'],['🎄 Calendario de Adviento','🎄 Advent calendar','🎄 Calendrier de l\'Avent','🎄 Calendário do Advento'],['Toca la casilla que brilla.','Tap the shining door.','Touche la case qui brille.','Toca a casa que brilha.'],['¡Tócame!','Tap me!','Touche-moi !','Toca-me!'],['Trineo de Papá Noel','Santa\'s sleigh','Traîneau du Père Noël','Trenó do Pai Natal']])}catch(e){}
 })();
 </script>
 
