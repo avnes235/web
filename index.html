@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0130">
+<meta name="app-version" content="2026-12-13-0140">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -18870,7 +18870,7 @@ function mb3SetTheme(th){MB3.theme=th;if(!MB3.scenes[th.id])MB3.scenes[th.id]=mb
 function mb3Hud(){const el=MB3.el&&MB3.el.querySelector('.mb3pos');if(!el)return;const ord=mbIdx().sort((a,b)=>MB3.p[b]-MB3.p[a]);
   el.innerHTML=ord.map((i,k)=>`<span class="${i===MB.pick?'me':''}"><b>${k+1}º</b><i style="background:${MB_C[i][1]}"></i>${MB_C[i][0]}</span>`).join('')}
 /* ---------- bucle de dibujo (solo cuando se ve el juego) ---------- */
-function mb3Loop(){cancelAnimationFrame(MB3.raf);const f=t=>{MB3.raf=requestAnimationFrame(f);if(!MB3.ok||!MB3.el||!MB3.el.offsetParent||document.hidden)return;
+function mb3Loop(){cancelAnimationFrame(MB3.raf);const f=t=>{MB3.raf=requestAnimationFrame(f);if(!MB3.ok||!MB3.el||MB3.el.getClientRects().length===0||document.hidden)return;
   const dt=Math.min(.05,(t-(MB3.last||t))/1000);MB3.last=t;const busy=!!(MB3.run||MB3.replay);if(!busy&&t-(MB3.idleT||0)<33)return;MB3.idleT=t;
   const sc=MB3.cur,time=(t-MB3.t0)/1000;sc.fx.forEach(fn=>{try{fn(time,dt)}catch(_){}});
   let lead=0;if(MB3.run){MB3.run.step(t);}else if(MB3.replay){MB3.replay.step(t)}
