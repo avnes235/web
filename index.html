@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0140">
+<meta name="app-version" content="2026-12-13-0200">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3379,6 +3379,114 @@ body[data-v=inicio] #evbar:not(.evnext) .evt small{white-space:normal;line-heigh
 @media (max-width:560px){.seg.bigtabs button{gap:4px!important;padding:9px 2px!important;font-size:10.5px!important;letter-spacing:0!important;line-height:1.1}
  .seg.bigtabs button .bt{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .seg.bigtabs button .emo{font-size:20px}}
+/* ===== 2026-12-13: ventana de premio con imagen ===== */
+.rwpop{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:16px}
+.rwpop[hidden]{display:none}
+.rwbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#0008,#000c);opacity:0;transition:opacity .25s}
+.rwpop.on .rwbg{opacity:1}
+.rwcard{position:relative;width:min(380px,100%);max-height:calc(100vh - 32px);overflow:hidden;border:4px solid #000;border-radius:26px;background:linear-gradient(170deg,#2a2150,#3b2a78 55%,#5a2f8f);color:#fff;text-align:center;padding:22px 16px 18px;box-shadow:0 0 0 3px var(--rc),0 10px 0 #000,0 0 60px color-mix(in srgb,var(--rc) 60%,transparent);transform:scale(.5) translateY(30px);opacity:0}
+.rwpop.on .rwcard{animation:rwIn .55s cubic-bezier(.2,1.6,.4,1) forwards}
+.rwpop.out .rwcard{animation:rwOut .2s ease-in forwards}
+@keyframes rwIn{to{transform:none;opacity:1}}@keyframes rwOut{from{transform:none;opacity:1}to{transform:scale(.85);opacity:0}}
+.rwrays{position:absolute;left:50%;top:44%;width:620px;height:620px;margin:-310px 0 0 -310px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 35%,transparent) 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:rwSpin 14s linear infinite;pointer-events:none}
+@keyframes rwSpin{to{transform:rotate(360deg)}}
+.rwcard>*:not(.rwrays):not(.rwspark){position:relative;z-index:1}
+.rwspark{position:absolute;inset:0;pointer-events:none}
+.rwspark i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--rc);opacity:0;animation:rwTw 1.8s ease-in-out infinite}
+.rwspark i:nth-child(1){left:10%;top:18%}.rwspark i:nth-child(2){left:85%;top:14%;animation-delay:.3s}.rwspark i:nth-child(3){left:18%;top:62%;animation-delay:.6s}.rwspark i:nth-child(4){left:90%;top:55%;animation-delay:.9s}.rwspark i:nth-child(5){left:50%;top:8%;animation-delay:1.2s}
+.rwspark i:nth-child(6){left:6%;top:85%;animation-delay:.45s}.rwspark i:nth-child(7){left:75%;top:88%;animation-delay:.75s}.rwspark i:nth-child(8){left:35%;top:30%;animation-delay:1.05s}.rwspark i:nth-child(9){left:66%;top:36%;animation-delay:1.35s}.rwspark i:nth-child(10){left:28%;top:92%;animation-delay:1.5s}
+@keyframes rwTw{50%{opacity:1;transform:scale(1.6)}}
+.rwkick{display:inline-block;font:900 12px var(--f-b,Arial);letter-spacing:.06em;text-transform:uppercase;background:var(--rc);color:#141a2e;border:2px solid #000;border-radius:99px;padding:3px 12px}
+.rwcard h3{margin:10px 0 12px;font:900 clamp(22px,6.5vw,30px)/1.05 Anton,Impact,Arial;letter-spacing:.01em;color:#fff;text-shadow:0 3px 0 #000}
+.rwitems{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.rwit{flex:0 1 150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(18px) scale(.6)}
+.rwpop.on .rwit{animation:rwItem .5s cubic-bezier(.2,1.5,.4,1) var(--d) forwards}
+@keyframes rwItem{to{opacity:1;transform:none}}
+.rwitems.n3 .rwit,.rwitems.n4 .rwit,.rwitems.n5 .rwit,.rwitems.n6 .rwit{flex-basis:96px}
+.rwit b{font-size:14px;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
+.rwsub{margin:10px 0 0;opacity:.85;font-size:13px}
+.rwok{margin-top:14px;min-width:150px}
+.rwcard.big h3{color:#ffe14d}
+/* dibujos de premio (también en el pase) */
+.rwi{width:104px;height:104px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 0 #0006)}
+.rwpop.on .rwi{animation:rwBob 2.4s ease-in-out infinite}
+@keyframes rwBob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.rwi.sm{width:72px;height:72px}.rwi.xs{width:48px;height:48px}
+.rwi svg{width:100%;height:100%;display:block}
+.rworb{width:84%;height:84%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--rs,104px)*.46);background:radial-gradient(circle at 35% 30%,#fff,#ffe8a8 30%,#ff9ad5 70%,#9b4dff);border:3px solid #000;box-shadow:inset 0 -6px 0 #0003}
+.rworb.ice{background:radial-gradient(circle at 35% 30%,#fff,#bfe9ff 40%,#4aa8ff)}
+.rwi{--rs:104px}.rwi.sm{--rs:72px}.rwi.xs{--rs:48px}
+.rwname{width:auto;min-width:var(--rs)}
+.rwname .nm{font:900 calc(var(--rs)*.55) Anton,Impact,Arial;line-height:1;-webkit-text-stroke:2px #0008}
+.rwav{width:78%;height:78%;border-radius:50%;background:#262b3d;display:flex;align-items:center;justify-content:center;font-size:calc(var(--rs)*.42);overflow:hidden}
+.rwav .avimg{width:100%;height:100%;object-fit:cover}
+.rwbgs{display:block;width:92%;height:70%;border-radius:12px;border:3px solid #000}
+.rwrib{position:relative;max-width:150px;padding:8px 18px;background:linear-gradient(180deg,#ffe14d,#ff9a1c);color:#141a2e;border:3px solid #000;font:900 calc(var(--rs)*.12 + 4px)/1.15 var(--f-b,Arial);text-align:center;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);overflow-wrap:normal;word-break:normal;hyphens:none}.rwrib small{display:block;font-size:.62em;letter-spacing:.08em;opacity:.75}.rwi.sm .rwrib{padding:6px 12px;font-size:12px}
+@media (prefers-reduced-motion:reduce){.rwrays,.rwspark i,.rwpop.on .rwi{animation:none}.rwpop.on .rwcard,.rwpop.on .rwit{animation-duration:.01s}}
+body.lite .rwrays{animation:none}
+/* ===== 2026-12-13: Pase de temporada (menú propio) ===== */
+#v-pase{--psg:#ffd600}
+.pshero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;border:4px solid #000;border-radius:24px;box-shadow:0 6px 0 #000;padding:20px;color:#fff;overflow:hidden;margin-bottom:16px}
+.pshero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0009,#0003 60%,transparent);pointer-events:none}
+.pshero>*{position:relative}
+.pshring{flex:none;width:128px;height:128px;border-radius:50%;padding:10px;border:4px solid #000;box-shadow:0 0 30px #ffd60066}
+.pshring>div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6a8,#ffd600 45%,#ff9a1c);border:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141a2e;line-height:1}
+.pshring b{font:900 46px Anton,Impact,Arial}.pshring small{font-weight:900;font-size:12px}
+.pshtxt{flex:1 1 260px;min-width:0}
+.pshkick{display:inline-block;background:#000a;border:2px solid #ffd600;color:#ffd600;border-radius:99px;padding:2px 10px;font-weight:900;font-size:12px}
+.pshtxt h2{margin:6px 0 2px;font:900 clamp(30px,7vw,44px)/1 Anton,Impact,Arial;color:#fff;text-shadow:0 3px 0 #000}
+.pshtxt p{margin:0 0 4px;font-weight:700}
+.pshst{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:700;opacity:.95}
+.pshall{flex:1 1 100%;font-size:17px;padding:12px}
+@media (min-width:900px){.pshall{flex:0 0 auto;align-self:center}}
+.psbar.mini{height:10px;margin:6px 0 0;border-width:2px}
+.psbox{margin:0 0 16px}
+.pshd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+.pshd h3{margin:0}.pshd small{opacity:.75}
+.psnav{display:flex;gap:6px}
+.psshow{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.psx{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 8px;border:3px solid #000;border-radius:16px;background:linear-gradient(170deg,#2b1d5c,#4b2a8c);color:#fff;box-shadow:0 4px 0 #000;min-width:0}
+.psx b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}.psx small{font-size:12px;opacity:.85}
+.psx.ready{box-shadow:0 0 0 3px #14e08a,0 4px 0 #000}.psx.got{background:linear-gradient(170deg,#0f4d33,#178a57)}
+.psx:not(.got):not(.ready) .psxi{filter:saturate(.55) brightness(.8)}
+.pslock{position:absolute;top:6px;right:8px;font-style:normal}
+.psroad{overflow-x:auto;padding:12px 4px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.psrow{position:relative;display:flex;gap:12px;width:max-content;padding:0 8px}
+.psline{position:absolute;left:68px;right:68px;top:70px;height:10px;border-radius:99px;background:#ffffff1c;border:2px solid #000}
+.psline i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#ffd600,#ff9a1c)}
+.pn{position:relative;flex:none;width:120px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:8px 6px 10px;border:3px solid #000;border-radius:16px;background:var(--card2,#262b3d);box-shadow:0 4px 0 #000}
+.pnl{font:900 17px Anton,Impact,Arial;background:#ffd600;color:#141a2e;border:2px solid #000;border-radius:99px;padding:0 10px}
+.pni{background:#00000030;border-radius:50%;padding:2px}
+.pn small{font-size:11px;line-height:1.25;min-height:28px;overflow-wrap:anywhere}
+.pn em{font-style:normal;font-weight:900}
+.pn:not(.ready):not(.got) .pni{filter:saturate(.5) brightness(.85)}
+.pn.big{background:linear-gradient(170deg,#5a3aa8,#8a3ab0);color:#fff}.pn.big .pnl{background:#fff}
+.pn.ready{box-shadow:0 0 0 3px #14e08a,0 4px 0 #000}
+.pn.ready .pni{animation:psPulse 1.3s ease-in-out infinite}
+.pn.got .pnl{background:#14e08a}
+.pn.cur{outline:3px dashed #ffd600;outline-offset:3px}
+.pshint{font-size:13px;margin:4px 0 0}
+.psgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}
+.pswks{display:grid;gap:8px}
+.pswk2{display:flex;align-items:center;gap:10px;padding:10px;border:3px solid #000;border-radius:14px;background:var(--card2,#262b3d)}
+.pswk2>.emo{font-size:26px;flex:none}
+.pswt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pswt b{font-size:14px}.pswt small{opacity:.8;font-size:12px}
+.pswb{height:8px;border-radius:99px;background:#0005;overflow:hidden}.pswb i{display:block;height:100%;background:linear-gradient(90deg,#ffd600,#ff9a1c)}
+.pswk2 em{font-style:normal;font-weight:900;color:#ffd600;white-space:nowrap}
+.pswk2.ok{border-color:#14e08a}.pswk2.dn{opacity:.6}
+.psearn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.psearn>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border:2px solid #0006;border-radius:12px;background:var(--card2,#262b3d);font-size:13px;min-width:0}
+.psearn .emo{font-size:24px}.psearn b{color:#ffd600}
+.psmore{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.psmore>.btn{flex:1 1 180px}
+.psnext2{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:14px;opacity:.9}.psnext2 .emo{font-size:30px}
+.psnone{text-align:center}.psnone .emo{font-size:54px}
+#psCard .pstit{min-width:150px}#psCard .pshead>.btn{margin-left:auto}@media (max-width:520px){#psCard .pshead>.btn{flex:1 1 100%;margin:0}}
+@media (max-width:520px){.pshero{padding:14px;gap:12px}.pshring{width:96px;height:96px;padding:7px}.pshring b{font-size:34px}.pn{width:104px}.psline{left:60px;right:60px}.psearn{grid-template-columns:1fr 1fr}.psshow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2026-12-13: textos largos en botones de Renacer */
+.rngo,[data-rn="go"]{white-space:normal!important;overflow-wrap:anywhere;line-height:1.15;height:auto;min-height:48px;font-size:clamp(13px,4.2vw,18px)}
+/* 2026-12-13: el aviso de copos ya no sale naranja (era de Halloween) */
+.cdpop.xm{background:repeating-linear-gradient(-45deg,#c8102e 0 12px,#e8333a 12px 24px);border-color:#0b3d22;box-shadow:0 0 0 3px #fff,0 0 0 6px #1f9d55,0 10px 30px #000a}
+.cdpop.xm small{color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}.cdpop.xm b{-webkit-text-stroke:2px #5a0010}.cdpop.xm .cdl{animation:rbSpin 3s linear infinite}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5458,6 +5566,7 @@ html{scrollbar-gutter:stable}
 <noscript><div style="max-width:640px;margin:24px auto;padding:20px;font:16px/1.5 system-ui,sans-serif;color:#f4f6ff;background:#1d2742;border-radius:12px"><h1 style="margin:0 0 8px;font-size:26px">Casinetori</h1><p style="margin:0">Minijuegos, ligas semanales y retos para competir con tus amigos. Todo con dinero de mentira: gratis y sin apuestas reales. Activa JavaScript para jugar.</p><p><a href="casino.html" style="color:#ffd600">Casino virtual</a> · <a href="trading.html" style="color:#ffd600">Simulador de trading</a> · <a href="ranking.html" style="color:#ffd600">Clasificación</a> · <a href="amigos.html" style="color:#ffd600">Jugar con amigos</a> · <a href="preguntas.html" style="color:#ffd600">Preguntas frecuentes</a> · <a href="guias/" style="color:#ffd600">Guías de cada juego</a></p></div></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
   <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V10l6 3.5V10l6 3.5V5h5v15z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
@@ -5491,6 +5600,7 @@ html{scrollbar-gutter:stable}
   <nav class="nav" id="nav" aria-label="Salas">
     <div class="brand">Casi<b>netori</b></div>
     <button class="nb" data-v="inicio" style="--c:#ffd600"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Inicio</button>
+    <button class="nb" data-v="pase" style="--c:#ff7ad9"><span class="ico"><svg class="ic"><use href="#i-star"/></svg></span>Pase</button>
     <div class="navg">Jugar</div>
     <button class="nb" data-v="casino" style="--c:#ff4d63"><span class="ico"><svg class="ic"><use href="#i-dice"/></svg></span>Casino</button>
     <button class="nb" data-v="arcade" style="--c:#4aa8ff"><span class="ico"><svg class="ic"><use href="#i-pad"/></svg></span>Juegos</button>
@@ -5887,6 +5997,7 @@ html{scrollbar-gutter:stable}
     </section>
 
     <!-- ============ TRADING ============ -->
+    <section class="view" id="v-pase" hidden><div id="psRoot"></div></section>
     <section class="view" id="v-trading" hidden><div id="trRoot"></div></section>
 
     <!-- ============ BOLSA DE JUGADORES ============ -->
@@ -6121,7 +6232,7 @@ while(S.mis.length<3)S.mis.push(newMis());
 function misTick(k,n){let ch=false;S.mis.forEach(m=>{if(m.done||!MIS[m.i]||MIS[m.i][0]!==k)return;m.p=Math.min(MIS[m.i][1],m.p+n);ch=true;if(m.p>=MIS[m.i][1]){m.done=true;toast('Misión completada','Ve a Inicio a cobrarla','var(--mint)','✅');sfx('win')}});if(ch&&view==='inicio')renderMis()}
 function renderMis(){$('#misList').innerHTML=S.mis.map((m,j)=>{if(!MIS[m.i])return'';const[,goal,txt]=MIS[m.i];return`<div class="mis"><b>${txt}</b><div class="rw">${m.done?`<button class="btn mint sm" data-claim="${j}">Cobrar</button>`:`<span class="num">${fmt(m.p)}/${fmt(goal)}</span>`}<span>+${short(misReward())}</span></div><div class="pb"><i style="width:${m.p/goal*100}%"></i></div></div>`}).join('')}
 $('#misList').addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;const j=+b.dataset.claim;if(!S.mis[j]||!S.mis[j].done)return;
-  const r=misReward();give(r);xp(40);ev('missions');sfx('buy');confetti(60);toast('Premio cobrado','+'+short(r)+' €','var(--mint)','🎁');S.mis[j]=newMis();renderMis();save()});
+  const r=misReward();give(r);xp(40);ev('missions');sfx('buy');rwPop({k:'✅ Misión',t:'¡Misión cobrada!',its:[{k:'eur',v:r}],c:'#14e08a'});S.mis[j]=newMis();renderMis();save()});
 
 
 /* Premio diario */
@@ -7671,6 +7782,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-13-c',t:'⭐ El Pase, en su propio menú',items:[['⭐','El Pase de temporada tiene su menú','Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','new','#ff7ad9'],['🎁','Premios con dibujo','Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','new','#ffd600'],['🔮','Canicas un poco más rápidas','Cada carrera dura unos 15 segundos.','imp','#3f9bff'],['🔧','Arreglos','Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','fix','#14e08a']]},
  {v:'2026-12-13-b',t:'📷 Canicas: más lentas y siempre ves la tuya',items:[['📷','La cámara sigue a tu canica','Carreras más lentas y más cortas para ver bien los choques. La cámara sigue a tu canica (con un aro de su color) o al líder con el botón 📷. El aviso de caída dura más y la repetición se ve desde la meta.','imp','#3f9bff']]},
  {v:'2026-12-13-a',t:'🔨 Obstáculos en las canicas',items:[['🔨','Turbos, rampas, agujeros, pinchos y martillos','Cada carrera trae obstáculos distintos. Si una canica se cae, reaparece a los pocos segundos un poco más atrás; si es la tuya, te sale una cuenta atrás. Ya no gana siempre la que va primera.','new','#ff6a00']]},
  {v:'2026-12-12-c',t:'💥 Canicas con física real · Locura x320',items:[['⚙️','Física de verdad','Cada carrera se simula de verdad: gravedad, rozamiento, curvas, rebotes y choques entre canicas. Nada está preparado: gana la que llega primero. El orden de salida se sortea para que sea justo.','new','#14e08a'],['💥','4 apuestas: hasta x320','Ganadora x7,6, Podio (entre las 3 primeras) x2,5, Exacta (1ª y 2ª en orden) x53 y Locura (1ª, 2ª y 3ª en orden) x320.','new','#ff3b4f']]},
@@ -8858,11 +8970,11 @@ $('#wheelBtn').addEventListener('click',()=>{if(wBusy||Date.now()-S.wheelAt<WAIT
   setTimeout(()=>{if(!wResolve(false))wBusy=false},4300)});
 function wResolve(late){const P_=S.wPend;if(!P_)return false;delete S.wPend;if(+P_.at<=(+S.wDone||0))return false;S.wDone=+P_.at;const p=P_.p,W_={t:P_.t,id:P_.id};xp(10);
     if(late)toast('Tu tirada de antes','Recargaste mientras giraba: aquí tienes lo que te tocó','var(--sun)','🎡');
-    if(p.k==='eur'){give(p.v);sfx(p.big?'big':'win');if(p.big){confetti(320);troll('¡¡'+short(p.v).toUpperCase()+' €!!','te ha tocado el hueco bueno','#ffd600',true);try{jpWin(p.v,W_.id)}catch(e){}}else troll('+'+short(p.v)+' €','🎡 '+W_.t,'#ffd600',true)}
+    if(p.k==='eur'){give(p.v);sfx(p.big?'big':'win');if(p.big){confetti(320);troll('¡¡'+short(p.v).toUpperCase()+' €!!','te ha tocado el hueco bueno','#ffd600',true);try{jpWin(p.v,W_.id)}catch(e){}}else rwPop({k:'🎡 '+W_.t,t:'¡Te ha tocado!',its:[{k:'eur',v:p.v}]})}
     else if(p.k==='lose'){let t=Math.min(Math.floor(S.coins),p.v);S.coins-=t;const rest=p.v-t;if(rest>0&&(+S.safe||0)>0){const f=Math.min(Math.floor(S.safe),rest);S.safe-=f;t+=f}sfx('lose');troll('−'+short(t)+' €','la del todo o nada no perdona','#ff3b4f',true)}
-    else if(p.k==='xp'){xp(p.v);sfx('win');toast(W_.t,'+'+p.v+' XP','var(--grape)','⭐')}
-    else if(p.k==='face'){S.avWon=S.avWon||[];if(S.avWon.includes(p.v)){const v=1500*wMult();give(v);toast('Esa cara ya la tenías','Te la cambio por '+short(v)+' €','var(--sun)',p.v)}else{S.avWon.push(p.v);sfx('big');confetti(120);toast('¡Cara nueva!','Póntela en tu perfil: '+p.v,'var(--pink)',p.v)}}
-    else if(p.k==='box'){const [e,txt]=boxPrize();sfx('big');confetti(90);troll(e+' '+txt,'dentro de la caja sorpresa','#ff2e88',true)}
+    else if(p.k==='xp'){xp(p.v);rwPop({k:'🎡 '+W_.t,t:'¡Experiencia!',its:[{k:'xp',v:p.v}],c:'#9a6bff'})}
+    else if(p.k==='face'){S.avWon=S.avWon||[];if(S.avWon.includes(p.v)){const v=1500*wMult();give(v);toast('Esa cara ya la tenías','Te la cambio por '+short(v)+' €','var(--sun)',p.v)}else{S.avWon.push(p.v);rwPop({k:'🎡 '+W_.t,t:'¡Cara nueva!',its:[{k:'face',e:p.v,txt:'Póntela en tu perfil'}],c:'#ff5fa8',big:true})}}
+    else if(p.k==='box'){const [e,txt]=boxPrize();rwPop({k:'🎁 Caja sorpresa',t:'¡Abres la caja!',its:[{k:'emo',e,txt}],c:'#ff2e88'})}
     else if(p.k==='mult'){const old=S.casMult&&+S.casMult.until>Date.now()?+S.casMult.v:0;const k=setCasMult(p.v,Date.now()+300000);sfx('big');const xs=v=>'x'+String(v).replace('.',',');toast(k==='keep'?'Te quedas con tu '+xs(old):k==='ext'?'Casino '+xs(p.v)+' · +tiempo':k==='up'?'¡Mejorado a '+xs(p.v)+'!':'Casino '+xs(p.v),k==='keep'?'Ya tenías un multiplicador mejor: no se cambia':k==='ext'?'Mismo multiplicador: el reloj vuelve a 5 minutos':k==='up'?'Sustituye a tu '+xs(old)+' durante 5 minutos':'Durante 5 minutos, lo que ganes en el casino se multiplica','var(--sun)','🔥')}
     save();try{cloudSave(true)}catch(e){}wBusy=true;setTimeout(()=>{wheelNext();wBusy=false;wheelInfo();$('#wheelSkip').disabled=false},late?300:1600);return true}
 $('#wheelSkip').addEventListener('click',()=>{if(wBusy)return;if(Math.floor(S.coins)<1000){toast('No te llega','Saltar la ruleta cuesta 1.000 €','var(--coral)','💸');sfx('lose');return}S.coins-=1000;sfx('coin');toast('Ruleta saltada','−1.000 €','var(--sun)','⏭️');wheelNext();wheelInfo();save()});
@@ -13860,8 +13972,9 @@ function seGrant(k,id,lab,e){if(k==='eur'){const v=niceN(Math.max(1e5,wR()*.015)
 function seAdd(n,why){const e=seNow();if(!e||n<=0)return;const s=seSt(e);s.c+=n;s.tot+=n;const nw=[];
   e.tiers.forEach((t,i)=>{if(s.tot>=t[0]&&!s.got.includes(i)){s.got.push(i);t[1].forEach(r=>nw.push(seGrant(r[0],r[1],r[2],e)))}});
   save();NET.lastP='';try{seRender()}catch(_){}
-  if(nw.length){sfx('big');confetti(220);troll('¡RECOMPENSA DE '+e.name.toUpperCase()+'!',nw.join(' · '),'#ff7a00',true);try{renderMe()}catch(_){}}
-  else if(why)toast('+'+n+' '+e.cur[0]+' '+e.cur[1],why,'#ff7a00',e.cur[0])}
+  const ec=e.theme==='xm'?'#e8333a':'#ff7a00';
+  if(nw.length){try{rwPop({k:'🎁 '+e.name,t:'¡Recompensa del evento!',its:nw.map(t=>({k:'emo',e:e.theme==='xm'?'🎁':'🎃',txt:String(t)})),c:ec,big:true})}catch(_){sfx('big');troll('¡RECOMPENSA DE '+e.name.toUpperCase()+'!',nw.join(' · '),ec,true)}try{renderMe()}catch(_){}}
+  else if(why)toast('+'+n+' '+e.cur[0]+' '+e.cur[1],why,ec,e.cur[0])}
 /* misiones del evento: 3 al día, se miden con tus estadísticas */
 function seDay(e){const s=seSt(e),d=dayKey();if(s.day===d)return s;const pool=e.mis.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,3);s.day=d;s.mis=pool;s.done=[];s.base={};pool.forEach(i=>{const k=e.mis[i][0];s.base[k]=k==='hwpump'?(s.pump||0):st(k)});save();return s}
 function seProg(e,i){const s=seSt(e),[k,goal]=e.mis[i],cur=k==='hwpump'?(s.pump||0):st(k);return Math.min(goal,Math.max(0,cur-(+s.base[k]||0)))}
@@ -16848,7 +16961,7 @@ try{i18nAdd([['Más fácil de usar','Easier to use','Plus simple à utiliser','M
 try{i18nAdd([['Premios que se sienten','Wins you can feel','Des gains qu\'on ressent','Prémios que se sentem'],['Ganar se nota','Winning feels like it','Gagner se voit','Ganhar nota-se'],['Cada premio del casino suelta su «+€» y las monedas vuelan hasta tu cartera. Los premios de x10 o más sacan un cartel de GRAN PREMIO con la cifra subiendo (y de x50, PREMIO ÉPICO).','Every casino win shows its «+€» and coins fly to your wallet. Wins of x10 or more show a BIG WIN banner with the amount counting up (x50: EPIC WIN).','Chaque gain du casino affiche son « +€ » et les pièces volent jusqu\'à ton portefeuille. Les gains de x10 ou plus affichent GROS GAIN avec le montant qui monte (x50 : GAIN ÉPIQUE).','Cada prémio do casino mostra o seu «+€» e as moedas voam até à carteira. Prémios de x10 ou mais mostram GRANDE PRÉMIO com o valor a subir (x50: PRÉMIO ÉPICO).'],['Minijuegos con más chispa','Minigames with more spark','Mini-jeux plus vivants','Minijogos com mais vida'],['Los puntos saltan al subir, hay combos si encadenas rápido, aviso cada 10 puntos, fiesta cuando baten tu récord y sonidos nuevos. En el móvil, vibración suave en los premios (se quita en Ajustes).','Points pop as they go up, quick chains make combos, a cheer every 10 points, a party when you beat your record and new sounds. Gentle vibration on mobile (can be turned off).','Les points sautent, les enchaînements rapides font des combos, une fête à chaque record battu et de nouveaux sons. Légère vibration sur mobile (désactivable).','Os pontos saltam ao subir, cadeias rápidas dão combos, festa quando bates o recorde e sons novos. Vibração suave no telemóvel (pode-se desligar).']])}catch(e){}
 try{i18nAdd([['🎄 Navidad a tope','🎄 Full Christmas','🎄 Noël à fond','🎄 Natal a fundo'],['Calendario de Adviento de verdad','A real advent calendar','Un vrai calendrier de l\'Avent','Um calendário do Advento a sério'],['Trineo y Lluvia de regalos','Sleigh and Gift rain','Traîneau et Pluie de cadeaux','Trenó e Chuva de presentes'],['Arreglos','Fixes','Corrections','Correções'],['Ahora es un calendario con todas las casillas del mes: cada día abres la tuya con su animación. El 24, el 25 y el 31 traen más copos.','Now it\'s a calendar with every door of the month: open today\'s one each day with its animation. The 24th, 25th and 31st bring more snowflakes.','C\'est maintenant un calendrier avec toutes les cases du mois : chaque jour tu ouvres la tienne avec son animation. Le 24, le 25 et le 31 donnent plus de flocons.','Agora é um calendário com todas as casas do mês: cada dia abres a tua com animação. Os dias 24, 25 e 31 trazem mais flocos.'],['De vez en cuando cruza el trineo de Papá Noel: tócalo y te da copos. Nuevo minijuego «Lluvia de regalos»: atrapa regalos con el saco y evita el carbón (en Navidad también da copos).','Now and then Santa\'s sleigh flies by: tap it for snowflakes. New minigame «Gift rain»: catch gifts with the sack and avoid the coal (it also gives snowflakes at Christmas).','De temps en temps le traîneau du Père Noël passe : touche-le pour des flocons. Nouveau mini-jeu « Pluie de cadeaux » : attrape les cadeaux avec le sac et évite le charbon.','De vez em quando passa o trenó do Pai Natal: toca nele e ganhas flocos. Novo minijogo «Chuva de presentes»: apanha presentes com o saco e evita o carvão.'],['El regalo volador ya no lleva el «caramelo» de Halloween, los jugadores nuevos ven menos carteles de golpe, y la guía y las monedas apuntan bien aunque la ventana sea pequeña.','The flying gift no longer has the Halloween «candy», new players see fewer popups at once, and the guide and coins point to the right place even in a small window.','Le cadeau volant n\'a plus le « bonbon » d\'Halloween, les nouveaux joueurs voient moins de fenêtres d\'un coup, et le guide et les pièces visent juste même en petite fenêtre.','O presente voador já não tem o «rebuçado» do Halloween, os jogadores novos veem menos avisos de uma vez, e o guia e as moedas apontam bem mesmo com a janela pequena.']])}catch(e){}
 try{i18nAdd([['⭐ Pase de temporada, Álbum y Retos','⭐ Season pass, Album and Challenges','⭐ Passe de saison, Album et Défis','⭐ Passe de temporada, Álbum e Desafios'],['Pase de temporada gratis (50 niveles)','Free season pass (50 levels)','Passe de saison gratuit (50 niveaux)','Passe de temporada grátis (50 níveis)'],['Álbum de cromos','Card album','Album de cartes','Álbum de cromos'],['Retos de amigos','Friend challenges','Défis entre amis','Desafios de amigos'],['En Inicio tienes el Pase de temporada: ganas ⭐ jugando partidas, ganando en el casino, cobrando misiones y con 3 retos cada semana. Cada nivel tiene premio (dinero o sobres de cromos) y los niveles 10, 20, 25, 30, 40 y 50 dan cosméticos que solo salen esta temporada. Cada mes empieza una temporada nueva.','On Home you now have the Season pass: earn ⭐ by playing games, winning at the casino, claiming missions and with 3 weekly challenges. Every level has a reward (money or card packs) and levels 10, 20, 25, 30, 40 and 50 give cosmetics only available this season. A new season starts every month.','Dans Accueil tu as le Passe de saison : gagne des ⭐ en jouant, en gagnant au casino, en encaissant des missions et avec 3 défis par semaine. Chaque niveau a sa récompense (argent ou paquets de cartes) et les niveaux 10, 20, 25, 30, 40 et 50 donnent des cosmétiques uniquement de cette saison. Une nouvelle saison commence chaque mois.','No Início tens o Passe de temporada: ganhas ⭐ a jogar, a ganhar no casino, a cobrar missões e com 3 desafios por semana. Cada nível tem prémio (dinheiro ou pacotes de cromos) e os níveis 10, 20, 25, 30, 40 e 50 dão cosméticos que só saem nesta temporada. Todos os meses começa uma temporada nova.'],['36 cromos en 4 páginas (Casino, Juegos, Navidad y Casinetori), comunes, raros y épicos. Abre un sobre gratis cada día y muchos más con el pase. Cada página completa da dinero y un título; los repetidos se convierten en ⭐.','36 cards on 4 pages (Casino, Games, Christmas and Casinetori): common, rare and epic. Open a free pack every day and many more with the pass. Each full page gives money and a title; duplicates turn into ⭐.','36 cartes sur 4 pages (Casino, Jeux, Noël et Casinetori) : communes, rares et épiques. Ouvre un paquet gratuit chaque jour et beaucoup plus avec le passe. Chaque page complète donne de l\'argent et un titre ; les doublons deviennent des ⭐.','36 cromos em 4 páginas (Casino, Jogos, Natal e Casinetori): comuns, raros e épicos. Abre um pacote grátis por dia e muitos mais com o passe. Cada página completa dá dinheiro e um título; os repetidos viram ⭐.'],['Si un amigo supera tu récord en un minijuego, te avisamos y puedes ir directo a recuperar tu puesto. Cada vez que le vuelves a ganar, +10 ⭐ para el pase.','If a friend beats your record in a minigame, we let you know and you can jump straight in to take your spot back. Every time you beat them again, +10 ⭐ for the pass.','Si un ami bat ton record dans un mini-jeu, on te prévient et tu peux aller directement reprendre ta place. Chaque fois que tu le dépasses à nouveau, +10 ⭐ pour le passe.','Se um amigo bater o teu recorde num minijogo, avisamos-te e podes ir logo recuperar o teu lugar. Sempre que o voltares a superar, +10 ⭐ para o passe.']])}catch(e){}
-try{if(!FAQ.some(x=>x[0]==='¿Qué es el Pase de temporada?'))FAQ.unshift(['¿Qué es el Pase de temporada?','Es gratis y está en Inicio. Ganas ⭐ jugando partidas (+3), ganando en el casino (+1), cobrando misiones (+8), con los 3 retos de la semana (+30 a +40), superando a amigos (+10) y con cromos repetidos (+2). Cada 20 ⭐ subes un nivel y lo cobras. Por jugar puedes ganar hasta 200 ⭐ al día. Cada mes empieza una temporada nueva, y si se te olvida cobrar algo te lo damos al empezar la siguiente.'])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Qué es el Pase de temporada?'))FAQ.unshift(['¿Qué es el Pase de temporada?','Es gratis y tiene su propio menú (⭐ Pase, al lado de Inicio). Ganas ⭐ jugando partidas (+3), ganando en el casino (+1), cobrando misiones (+8), con los 3 retos de la semana (+30 a +40), superando a amigos (+10) y con cromos repetidos (+2). Cada 20 ⭐ subes un nivel y lo cobras. Por jugar puedes ganar hasta 200 ⭐ al día. Cada mes empieza una temporada nueva, y si se te olvida cobrar algo te lo damos al empezar la siguiente.'])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Cómo funciona el Álbum de cromos?'))FAQ.unshift(['¿Cómo funciona el Álbum de cromos?','Hay 36 cromos en 4 páginas. Cada sobre trae 3 (comunes, raros o épicos). Tienes un sobre gratis cada día y más en los niveles del pase. Completar una página da dinero y un título, y el álbum entero da un título especial. Los repetidos se convierten en ⭐ para el pase.'])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Qué son los Retos de amigos?'))FAQ.unshift(['¿Qué son los Retos de amigos?','Comparan tus récords de los Juegos con los de tus amigos. Si uno te supera te avisamos, y si le vuelves a ganar te llevas +10 ⭐ para el pase. Lo encuentras en la tarjeta del pase, en Inicio.'])}catch(e){}
 try{i18nAdd([['🔧 Arreglo en Lluvia de regalos','🔧 Gift rain fix','🔧 Correction de Pluie de cadeaux','🔧 Correção na Chuva de presentes'],['Lluvia de regalos ya no se congela','Gift rain no longer freezes','Pluie de cadeaux ne se fige plus','A Chuva de presentes já não congela'],['Cuando caía el primer trozo de carbón la partida se quedaba parada. Ya está arreglado: ahora el carbón cae y se puede esquivar.','When the first piece of coal fell, the game froze. It\'s fixed: now coal falls and you can dodge it.','Quand le premier morceau de charbon tombait, la partie se figeait. C\'est corrigé : le charbon tombe et on peut l\'esquiver.','Quando caía o primeiro pedaço de carvão o jogo ficava parado. Já está corrigido: agora o carvão cai e dá para fugir dele.']])}catch(e){}
@@ -16859,6 +16972,8 @@ try{i18nAdd([['🔮 Canicas: 8 colores y x7,6','🔮 Marbles: 8 colours, x7.6','
 try{i18nAdd([['💥 Canicas con física real · Locura x320','💥 Real-physics marbles · Madness x320','💥 Billes avec vraie physique · Folie x320','💥 Berlindes com física real · Loucura x320'],['Física de verdad','Real physics','Vraie physique','Física a sério'],['4 apuestas: hasta x320','4 bets: up to x320','4 paris : jusqu\'à x320','4 apostas: até x320'],['Cada carrera se simula de verdad: gravedad, rozamiento, curvas, rebotes y choques entre canicas. Nada está preparado: gana la que llega primero. El orden de salida se sortea para que sea justo.','Every race is truly simulated: gravity, friction, curves, bounces and marble collisions. Nothing is scripted: the first to arrive wins. The starting order is drawn so it\'s fair.','Chaque course est vraiment simulée : gravité, frottement, virages, rebonds et chocs entre billes. Rien n\'est préparé : la première arrivée gagne. L\'ordre de départ est tiré au sort pour que ce soit juste.','Cada corrida é mesmo simulada: gravidade, atrito, curvas, ressaltos e choques entre berlindes. Nada está preparado: ganha o primeiro a chegar. A ordem de partida é sorteada para ser justo.'],['Ganadora x7,6, Podio (entre las 3 primeras) x2,5, Exacta (1ª y 2ª en orden) x53 y Locura (1ª, 2ª y 3ª en orden) x320.','Winner x7.6, Podium (top 3) x2.5, Exacta (1st and 2nd in order) x53 and Madness (1st, 2nd and 3rd in order) x320.','Gagnante x7,6, Podium (top 3) x2,5, Exacte (1re et 2e dans l\'ordre) x53 et Folie (1re, 2e et 3e dans l\'ordre) x320.','Vencedor x7,6, Pódio (top 3) x2,5, Exata (1º e 2º por ordem) x53 e Loucura (1º, 2º e 3º por ordem) x320.']])}catch(e){}
 try{i18nAdd([['🔨 Obstáculos en las canicas','🔨 Obstacles in the marble race','🔨 Obstacles dans les billes','🔨 Obstáculos nos berlindes'],['Turbos, rampas, agujeros, pinchos y martillos','Boosts, ramps, holes, spikes and hammers','Turbos, tremplins, trous, piques et marteaux','Turbos, rampas, buracos, picos e martelos'],['Cada carrera trae obstáculos distintos. Si una canica se cae, reaparece a los pocos segundos un poco más atrás; si es la tuya, te sale una cuenta atrás. Ya no gana siempre la que va primera.','Every race brings different obstacles. If a marble falls, it comes back a few seconds later a bit further back; if it\'s yours, you get a countdown. The leader no longer always wins.','Chaque course a des obstacles différents. Si une bille tombe, elle revient quelques secondes après un peu plus loin derrière ; si c\'est la tienne, un compte à rebours s\'affiche. Celle qui mène ne gagne plus toujours.','Cada corrida tem obstáculos diferentes. Se um berlinde cai, volta passados uns segundos um pouco mais atrás; se for o teu, aparece uma contagem decrescente. Quem vai à frente já não ganha sempre.']])}catch(e){}
 try{i18nAdd([['📷 Canicas: más lentas y siempre ves la tuya','📷 Marbles: slower and you always see yours','📷 Billes : plus lentes et tu vois toujours la tienne','📷 Berlindes: mais lentos e vês sempre o teu'],['La cámara sigue a tu canica','The camera follows your marble','La caméra suit ta bille','A câmara segue o teu berlinde'],['Carreras más lentas y más cortas para ver bien los choques. La cámara sigue a tu canica (con un aro de su color) o al líder con el botón 📷. El aviso de caída dura más y la repetición se ve desde la meta.','Slower, shorter races so you can see the crashes. The camera follows your marble (with a ring in its colour) or the leader with the 📷 button. The fall warning lasts longer and the replay is shown from the finish line.','Courses plus lentes et plus courtes pour bien voir les chocs. La caméra suit ta bille (avec un anneau de sa couleur) ou la première avec le bouton 📷. L\'avis de chute dure plus et le ralenti se voit depuis l\'arrivée.','Corridas mais lentas e mais curtas para ver bem os choques. A câmara segue o teu berlinde (com um aro da cor dele) ou o líder com o botão 📷. O aviso de queda dura mais e a repetição vê-se a partir da meta.']])}catch(e){}
+try{i18nAdd([['⭐ El Pase, en su propio menú','⭐ The Pass gets its own menu','⭐ Le Passe a son propre menu','⭐ O Passe no seu próprio menu'],['El Pase de temporada tiene su menú','The Season pass has its own menu','Le Passe de saison a son menu','O Passe de temporada tem o seu menu'],['Premios con dibujo','Rewards with pictures','Récompenses illustrées','Prémios com desenho'],['Canicas un poco más rápidas','Slightly faster marbles','Billes un peu plus rapides','Berlindes um pouco mais rápidos'],['Arreglos','Fixes','Corrections','Correções'],['Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','It\'s now in the menu next to Home: your level ring, this month\'s exclusive rewards, the 50 levels on a path, weekly challenges and how to earn stars.','Il est maintenant dans le menu à côté d\'Accueil : ton niveau en anneau, les récompenses exclusives du mois, les 50 niveaux sur un chemin, les défis de la semaine et comment gagner des étoiles.','Agora está no menu, ao lado de Início: o teu nível num anel, os prémios exclusivos do mês, os 50 níveis num caminho, os desafios da semana e como ganhar estrelas.'],['Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','When you claim something (pass, missions, wheels, Advent, challenges) a window shows a picture of what you get: coins, packs, stars, frames, colours or titles.','Quand tu récupères quelque chose (passe, missions, roues, Avent, défis), une fenêtre montre le dessin de ce que tu gagnes : pièces, paquets, étoiles, cadres, couleurs ou titres.','Ao receber algo (passe, missões, roletas, Advento, desafios) aparece uma janela com o desenho do que ganhas: moedas, saquetas, estrelas, molduras, cores ou títulos.'],['Cada carrera dura unos 15 segundos.','Each race lasts about 15 seconds.','Chaque course dure environ 15 secondes.','Cada corrida dura uns 15 segundos.'],['Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','Gifts flying across the screen no longer use Halloween colours and long Rebirth buttons no longer overflow.','Les cadeaux qui traversent l\'écran n\'ont plus les couleurs d\'Halloween et les longs boutons de Renaissance ne débordent plus.','Os presentes que atravessam o ecrã já não têm cor de Halloween e os botões longos de Renascer já não saem fora.']])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Dónde está el Pase de temporada?'))FAQ.unshift(['¿Dónde está el Pase de temporada?','Tiene su propio menú: el botón ⭐ Pase, justo al lado de Inicio. Ahí ves tu nivel, los premios exclusivos del mes, los 50 niveles, los retos de la semana y cómo ganar estrellas. Cuando tienes premios por cobrar sale un aviso amarillo en el botón.'])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18207,15 +18322,15 @@ function xmText(root){if(!root)return;const w=document.createTreeWalker(root,Nod
 const XM_BIG={'12-24':60,'12-25':80,'12-31':60,'1-1':50,'1-6':80};
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-sett]');const e=seXM();if(!b||!e)return;ev.stopPropagation();ev.preventDefault();
   const s=seSt(e);if(s.tt===dayKey())return;s.tt=dayKey();save();const d=new Date(NOWS()),k=(d.getMonth()+1)+'-'+d.getDate(),n=XM_BIG[k]||ri(10,30);
-  sfx('big');try{confetti(XM_BIG[k]?260:120)}catch(_){}troll(XM_BIG[k]?'🎁 ¡REGALO ESPECIAL!':'🎁 ¡REGALO DE ADVIENTO!','+'+n+' '+e.cur[0]+' '+e.cur[1],'#e8333a',true);seAdd(n);seRender()},true);
+  rwPop({k:'🎄 Calendario de Adviento',t:XM_BIG[k]?'¡Regalo especial!':'¡Regalo de hoy!',its:[{k:'snow',v:n}],c:'#e8333a',big:!!XM_BIG[k]});seAdd(n);seRender()},true);
 /* ruleta de Navidad */
 if(seXM()){WHEELS.push({id:'xm',t:'🎄 Ruleta de Navidad',d:'Copos de nieve para el evento… o un regalo de dinero. Solo hasta el 6 de enero.',segs:()=>[
   {lab:'❄️5',emo:1,col:'#e8333a',k:'snow',v:5},{lab:'❄️10',emo:1,col:'#1f9d55',k:'snow',v:10},{lab:'🎁',emo:1,col:'#ffd600',k:'gift'},{lab:'❄️15',emo:1,col:'#3f9bff',k:'snow',v:15},
   {lab:'❄️8',emo:1,col:'#b3122e',k:'snow',v:8},{lab:'❄️30',emo:1,col:'#f4f7ff',k:'snow',v:30,big:1},{lab:'❄️6',emo:1,col:'#0f6b3a',k:'snow',v:6},{lab:'❄️50',emo:1,col:'#ffd600',k:'snow',v:50,big:1}]})}
 {const _ww=wWeigh;wWeigh=function(id,segs){if(id!=='xm')return _ww.apply(this,arguments);const ws=[20,14,9,10,16,5,18,2],tot=ws.reduce((a,b)=>a+b,0);let acc=0;return segs.map((s_,i)=>{const p=(ws[i]||5)/tot,o={...s_,p,a0:acc};acc+=p;return o})}}
 {const _wr=wResolve;wResolve=function(late){const P_=S.wPend;try{if(P_&&P_.p&&!(+P_.at<=(+S.wDone||0))){const p=P_.p;
-  if(p.k==='snow'){if(p.big){confetti(200);sfx('big')}else sfx('win');seAdd(+p.v||1,'Ruleta de Navidad')}
-  if(p.k==='gift'){let w=0;try{w=wR()}catch(_){w=+S.coins||0}const v=niceN(Math.max(5e4,w*.01));give(v);sfx('big');toast('🎁 ¡Regalo!','+'+short(v)+' € de la Ruleta de Navidad','#e8333a','🎁')}}}catch(_){}return _wr.apply(this,arguments)}}
+  if(p.k==='snow'){rwPop({k:'🎄 Ruleta de Navidad',t:p.big?'¡Premio gordo!':'¡Copos de nieve!',its:[{k:'snow',v:+p.v||1}],c:'#3f9bff',big:!!p.big});seAdd(+p.v||1)}
+  if(p.k==='gift'){let w=0;try{w=wR()}catch(_){w=+S.coins||0}const v=niceN(Math.max(5e4,w*.01));give(v);rwPop({k:'🎄 Ruleta de Navidad',t:'¡Regalo!',its:[{k:'eur',v}],c:'#e8333a'})}}}catch(_){}return _wr.apply(this,arguments)}}
 function xmWheelGo(){const i=WHEELS.findIndex(w=>w.id==='xm');if(i<0)return;if(wBusy)return;S.wheelIdx=i;save();const c=$('#wheel');if(c){try{c.getAnimations().forEach(a=>a.cancel())}catch(_){}c.style.transition='none';wRot=0;c.style.transform='rotate(0deg)'}
   drawWheel();wheelInfo();go('inicio');const b=$('#hoTabs [data-ho="ruletas"]');if(b)b.click();setTimeout(()=>{const w=$('#wheel');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},250)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-xmwheel]')){sfx('click');xmWheelGo()}});
@@ -18572,7 +18687,7 @@ function psAdd(n,why,free){if(!(n>0))return;const s=psSt(),d=dayKey();if(s.day!=
   s.fr=(s.fr||0)+n;const whole=Math.floor(s.fr);if(whole<1)return;s.fr-=whole;
   const before=psLvl(s);s.xp+=whole;const after=psLvl(s);save();
   if(after>before){try{sfx('level')}catch(_){try{sfx('big')}catch(__){}}const rs=psRw(after,s.n);
-    toast('¡Nivel '+after+' del pase!','Premio listo: '+rs.map(psRwTxt).join(' + ')+'. Cóbralo en Inicio.','#ffd600','⭐')}
+    toast('¡Nivel '+after+' del pase!','Premio listo: '+rs.map(psRwTxt).join(' + ')+'. Cóbralo en el menú ⭐ Pase.','#ffd600','⭐')}
   else if(why)toast('+'+whole+' ⭐',why,'#ffd600','⭐');
   try{psCard()}catch(_){}}
 const PS_EV={games:3,wins:1,spins:.2,missions:8,races:2,raceWins:2,duelWins:3,scratch:.5,bj:.5,tnWins:3,pranks:1};
@@ -18709,7 +18824,7 @@ function calmMark(){calmLast=performance.now();try{popMark()}catch(_){}}
 {const _hp=hwPumpkin;hwPumpkin=function(){const r=_hp.apply(this,arguments);try{hwPumpT=Date.now()+(200+Math.random()*120)*1000}catch(_){}return r}}
 {const _xs=xmSleigh;xmSleigh=function(){const r=_xs.apply(this,arguments);try{xmSlT=performance.now()+(540+Math.random()*240)*1000}catch(_){}return r}}
 /* el aviso de copos ganados: con dibujos de Navidad, no de Halloween */
-{const _cp=cdPop;cdPop=function(){const r=_cp.apply(this,arguments);try{if(seXM()){const d=[...document.querySelectorAll('.cdpop')].pop();if(d)xmText(d)}}catch(_){}return r}}
+{const _cp=cdPop;cdPop=function(){const r=_cp.apply(this,arguments);try{if(seXM()){const d=[...document.querySelectorAll('.cdpop')].pop();if(d){xmText(d);d.classList.add('xm');const l=d.querySelector('.cdl'),r_=d.querySelector('.cdr');if(l)l.textContent='❄️';if(r_)r_.textContent='🎁'}}}catch(_){}return r}}
 /* entre dos carteles grandes, al menos minuto y medio */
 popOk=function(){return performance.now()-popLast>90000};
 /* los retos de la semana se ven dentro del pase (en Inicio solo salen cuando hay uno para cobrar) */
@@ -19035,7 +19150,7 @@ async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk(
   if(three){mb3SetTheme(MB3.next||MB3.theme);MB3.next=null}
   const pf=mbProfile(three?MB3.cur:null),obs=mbObsLayout(pf.L,pf),sim=mbSim(pf,obs),F=sim.frames,lead=sim.order[0],tWin=sim.fin[lead]>0?sim.fin[lead]:F.length*sim.REC;
   if(three)try{mb3ObsBuild(MB3.cur,obs,pf.L)}catch(e){console.warn(e)}
-  const speed=Math.max(1,Math.min(1.9,tWin/19)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
+  const speed=Math.max(1.15,Math.min(2.5,tWin/15.5)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
   MB3.z=Array(MB_N).fill(0);MB3.dead=Array(MB_N).fill(0);
   const pose=st=>{MB3.simT=st;const fi=Math.min(F.length-1,st/sim.REC),a=Math.floor(fi),b=Math.min(F.length-1,a+1),w=fi-a;for(let i=0;i<MB_N;i++){const da=F[a][3][i],db=F[b][3][i];const jump=Math.abs(F[b][0][i]-F[a][0][i])>2;const ww=jump?0:w;
       const ss=F[a][0][i]*(1-ww)+F[b][0][i]*ww,xx=F[a][1][i]*(1-ww)+F[b][1][i]*ww;const wasDead=MB3.dead[i]>0;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L);MB3.z[i]=F[a][2][i]*(1-w)+F[b][2][i]*w;MB3.dead[i]=da>0?da-w/30:0;MB3.dc=MB3.dc||[];MB3.dc[i]=F[a][4]?F[a][4][i]:1;
@@ -19142,6 +19257,119 @@ const mbAud={on:false,start(){if(S.muted)return;const a=ac();if(!a)return;try{if
   fall(c,mine){if(S.muted)return;const vol=cfg('vol');if(c===2){/* pinchos: estallido */const a=ac();if(!a)return;try{const t=a.currentTime,n=a.sampleRate*.25,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=900;s.buffer=buf;g.gain.value=.25*vol;s.connect(f).connect(g).connect(a.destination);s.start(t)}catch(_){}tone(900,.12,'triangle',.05,-600)}
     else if(c===1){tone(900,.7,'sine',.05,-780)}else{tone(140,.18,'sine',.12,-60);tone(700,.4,'triangle',.04,-500,.05)}
     if(mine)setTimeout(()=>{try{sfx('lose')}catch(_){}},250)}};
+/* ===================== 2026-12-13: premios con imagen (ventana de premio) ===================== */
+const RW_SVG={
+ eur:`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rwgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffc91c"/><stop offset="1" stop-color="#c77400"/></linearGradient><linearGradient id="rwgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dffb4"/><stop offset="1" stop-color="#16a35a"/></linearGradient></defs>
+  <g transform="rotate(-14 50 40)"><rect x="18" y="16" width="64" height="36" rx="5" fill="url(#rwgB)" stroke="#000" stroke-width="3"/><circle cx="50" cy="34" r="10" fill="#0d7a40" stroke="#000" stroke-width="2"/><text x="50" y="39" text-anchor="middle" font-size="14" font-weight="900" fill="#c9ffe0" font-family="Arial">€</text></g>
+  ${[0,1,2,3].map(i=>`<g transform="translate(${i%2?4:0} ${-i*9})"><rect x="22" y="76" width="48" height="10" fill="#b36a00" stroke="#000" stroke-width="2.5"/><ellipse cx="46" cy="86" rx="24" ry="7" fill="#a35d00" stroke="#000" stroke-width="2.5"/><ellipse cx="46" cy="76" rx="24" ry="7" fill="url(#rwgC)" stroke="#000" stroke-width="2.5"/></g>`).join('')}
+  <text x="49" y="54" text-anchor="middle" font-size="11" font-weight="900" fill="#7a4300" font-family="Arial">€</text>
+  <circle cx="80" cy="72" r="13" fill="url(#rwgC)" stroke="#000" stroke-width="2.5"/><text x="80" y="77" text-anchor="middle" font-size="14" font-weight="900" fill="#7a4300" font-family="Arial">€</text></svg>`,
+ pk:`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rwgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#9b4dff"/><stop offset="1" stop-color="#3a6bff"/></linearGradient><linearGradient id="rwgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g transform="rotate(8 50 50)"><path d="M26 14l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4v66l-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4z" fill="url(#rwgP)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="26" y="40" width="48" height="20" fill="url(#rwgS)" opacity=".8"/><path d="M50 26l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#ffe14d" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="31" y="64" width="38" height="12" rx="3" fill="#000" opacity=".55"/><text x="50" y="73.5" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial">CROMOS</text></g></svg>`,
+ star:`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="rwgT" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd600"/><stop offset="1" stop-color="#ff8a00"/></radialGradient></defs><path d="M50 8l12.4 25.2 27.8 4-20.1 19.6 4.7 27.7L50 71.4 25.2 84.5l4.7-27.7L9.8 37.2l27.8-4z" fill="url(#rwgT)" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M38 34l6-1 6-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`
+};
+function rwImg(it,sz){sz=sz||'';const k=it.k;
+  if(k==='eur'||k==='pk'||k==='star'||k==='xp')return`<span class="rwi ${sz}">${RW_SVG[k==='xp'?'star':k]}</span>`;
+  if(k==='c')return`<span class="rwi ${sz} rwname"><span class="nm ${esc(it.cls||'')}">Aa</span></span>`;
+  if(k==='f')return`<span class="rwi ${sz}"><span class="rwav emo ${esc(it.cls||'')}">${(()=>{try{return avH({av:S.av,img:S.img},'😎')}catch(_){return'😎'}})()}</span></span>`;
+  if(k==='bg')return`<span class="rwi ${sz}"><span class="rwbgs" style="background:${it.bg||'#333'}"></span></span>`;
+  if(k==='ti'){const lb=String(it.lab||'Título').replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+\s*/,'').replace(/ del Pase.*$/,'');return`<span class="rwi ${sz}"><span class="rwrib"><small>TÍTULO</small>${esc(lb)}</span></span>`}
+  if(k==='snow')return`<span class="rwi ${sz}"><span class="rworb ice emo">❄️</span></span>`;
+  return`<span class="rwi ${sz}"><span class="rworb emo">${esc(it.e||'🎁')}</span></span>`}
+function rwTxt(it){if(it.txt)return it.txt;const k=it.k;
+  if(k==='eur')return'+'+short(it.v)+' €';if(k==='pk')return'+'+it.v+' sobre'+(it.v>1?'s':'')+' de cromos';if(k==='star')return'+'+fmt(it.v)+' ⭐';if(k==='xp')return'+'+fmt(it.v)+' XP';if(k==='snow')return'+'+fmt(it.v)+' copos ❄️';return''}
+/* convierte un premio del pase a dibujo */
+function rwPs(x,n){const k=x[0];
+  if(k==='eur')return{k:'eur',v:psEur(x[1])};if(k==='pk')return{k:'pk',v:x[1]};if(k==='av')return{k:'face',e:x[1],txt:'Cara '+x[1]};
+  if(k==='c')return{k:'c',cls:'nc-ps'+n,txt:x[2]};if(k==='f')return{k:'f',cls:'fr-ps'+n,txt:x[2]};if(k==='bg')return{k:'bg',bg:BGSW[x[1]],txt:x[2]};
+  if(k==='ti'){const t=(COS.ti.find(y=>y[0]===x[1])||[])[1]||x[2];return{k:'ti',lab:t,txt:x[2]}}return{k:'emo',e:'🎁',txt:x[2]}}
+/* junta premios iguales (Cobrar todo) */
+function rwMerge(its){const out=[];let eur=0,pk=0,star=0;its.forEach(i=>{if(i.k==='eur')eur+=+i.v||0;else if(i.k==='pk')pk+=+i.v||0;else if(i.k==='star')star+=+i.v||0;else out.push(i)});
+  const r=[];if(eur)r.push({k:'eur',v:eur});if(pk)r.push({k:'pk',v:pk});if(star)r.push({k:'star',v:star});return r.concat(out)}
+const RWQ=[];let rwOpen=false,rwT=0;
+function rwSound(big){try{if(S.muted)return;const n=big?[523,659,784,1047,1319]:[659,784,1047];n.forEach((f,i)=>{tone(f,.22,'triangle',.05,0,i*.075);tone(f*2,.12,'sine',.018,0,i*.075+.02)});
+  if(big)[0,1,2,3,4,5].forEach(i=>tone(1800+i*260,.05,'sine',.012,0,.42+i*.05))}catch(_){}}
+function rwPop(o){if(!o||!o.its||!o.its.length)return;RWQ.push(o);if(!rwOpen)rwNext()}
+function rwNext(){const o=RWQ.shift();if(!o){rwOpen=false;return}rwOpen=true;let el=$('#rwPop');
+  if(!el){el=document.createElement('div');el.id='rwPop';el.className='rwpop';el.setAttribute('role','dialog');el.setAttribute('aria-live','polite');document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target.closest('.rwcard')&&!e.target.closest('.rwok'))return;rwClose()})}
+  const its=o.its.slice(0,6),more=o.its.length-its.length,big=!!o.big;
+  el.innerHTML=`<div class="rwbg"></div><div class="rwcard${big?' big':''}" style="--rc:${o.c||'#ffd600'}"><div class="rwrays"></div><div class="rwspark">${'<i></i>'.repeat(10)}</div>
+    <div class="rwkick">${esc(o.k||'¡PREMIO!')}</div><h3>${esc(o.t||'¡Premio cobrado!')}</h3>
+    <div class="rwitems n${its.length}">${its.map((it,i)=>`<div class="rwit" style="--d:${.12+i*.09}s">${rwImg(it,its.length>2?'sm':'')}<b>${esc(rwTxt(it))}</b></div>`).join('')}</div>
+    ${more>0?`<p class="rwsub">y ${more} premio${more>1?'s':''} más</p>`:o.sub?`<p class="rwsub">${esc(o.sub)}</p>`:''}
+    <button class="btn mint rwok">¡Genial!</button></div>`;
+  el.hidden=false;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');rwSound(big);
+  try{if(big)confetti(200);else confetti(60)}catch(_){}
+  clearTimeout(rwT);rwT=setTimeout(rwClose,big?6500:4800)}
+function rwClose(){const el=$('#rwPop');clearTimeout(rwT);if(!el||el.hidden){rwOpen=false;return}el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('on','out');rwNext()},220)}
+addEventListener('keydown',e=>{if(rwOpen&&(e.key==='Escape'||e.key==='Enter'))rwClose()});
+/* ===================== 2026-12-13: el Pase de temporada en su propio menú ===================== */
+TITLES.pase='Pase de temporada';
+const PS_SHOW=[[10,'c','Color de nombre'],[20,'f','Marco'],[25,'ti25','Título'],[30,'bg','Fondo'],[40,'av','Cara'],[50,'ti50','Título leyenda']];
+function psMain(rs){return rs.find(x=>!['eur','pk'].includes(x[0]))||rs.find(x=>x[0]==='pk')||rs[0]}
+function psClaimV(n){const s=psSt();if(s.got.includes(n)||n>psLvl(s))return[];s.got.push(n);const rs=psRw(n,s.n),its=rs.map(x=>rwPs(x,s.n));rs.forEach(psGive);save();
+  try{renderMe()}catch(_){}try{NET.lastP='';pushPlayer()}catch(_){}return its}
+function psEarnRows(){return[['🕹️','Partida en Juegos','+3'],['🎰','Victoria en el casino','+1'],['🍒','5 tiradas de tragaperras','+1'],['✅','Misión cobrada','+8'],['📅','Retos de la semana','+30 a +40'],['🤝','Superar a un amigo','+10'],['📒','Cromo repetido','+2'],['🏁','Carrera o duelo ganado','+2 / +3']]}
+function renderPase(){const root=$('#psRoot');if(!root)return;
+  if(!S.name){const h0='<div class="panel psnone"><span class="emo">⭐</span><h3>Pase de temporada</h3><p>Crea tu perfil en Inicio para empezar a ganar estrellas y premios.</p><button class="btn" data-go="inicio">Ir a Inicio</button></div>';if(root._h!==h0){root._h=h0;root.innerHTML=h0}return}
+  const s=psWeek(),n=s.n,I=psInfo(n),L=psLvl(s),pend=psPend(s),into=s.xp-L*PS_STEP,full=L>=PS_LV,pct=full?100:into/PS_STEP*100,
+    nx=Math.min(PS_LV,L+1),nxt=psInfo(n+1),day=Math.min(PS_DAYCAP,s.dx||0);
+  const ring=`conic-gradient(#ffd600 ${pct*3.6}deg,#ffffff22 0)`;
+  const show=PS_SHOW.map(([lv,k,lab])=>{const rs=psRw(lv,n),x=rs.find(y=>!['eur','pk'].includes(y[0])),it=rwPs(x,n),got=s.got.includes(lv),ok=lv<=L;
+    return`<div class="psx${got?' got':ok?' ready':''}"><div class="psxi">${rwImg(it)}</div><b>${esc(it.txt||lab)}</b><small>${got?'✔ Es tuyo':ok?'¡Listo para cobrar!':'Nivel '+lv}</small>${!got&&ok?`<button class="btn mint sm" data-psget="${lv}">Cobrar</button>`:''}${!ok?'<i class="pslock">🔒</i>':''}</div>`}).join('');
+  const nodes=Array.from({length:PS_LV},(_,i)=>{const lv=i+1,rs=psRw(lv,n),got=s.got.includes(lv),ok=lv<=L,big=lv%10===0||lv===25,m=psMain(rs),it=rwPs(m,n);
+    return`<div class="pn${got?' got':ok?' ready':''}${big?' big':''}${lv===nx&&!full?' cur':''}" data-psl="${lv}"><span class="pnl">${lv}</span><div class="pni">${rwImg(it,'sm')}</div><small>${rs.map(psRwTxt).join('<br>')}</small>${got?'<em>✔</em>':ok?`<button class="btn mint sm" data-psget="${lv}">Cobrar</button>`:'<em>🔒</em>'}</div>`}).join('');
+  const wk=s.wi.map(i=>{const w=PS_WK[i],p=psWProg(s,i),ok=p>=w[1],dn=s.wd.includes(i);
+    return`<div class="pswk2 ${dn?'dn':ok?'ok':''}"><span class="emo">${dn?'✅':ok?'🎁':'🎯'}</span><span class="pswt"><b>${esc(w[2])}</b><span class="pswb"><i style="width:${p/w[1]*100}%"></i></span><small>${fmt(p)} / ${fmt(w[1])}</small></span>${dn?'<em>Hecho</em>':ok?`<button class="btn mint sm" data-pswk="${i}">+${w[3]} ⭐</button>`:`<em>+${w[3]} ⭐</em>`}</div>`}).join('');
+  const nxtFace=PS_FACE(n+1);
+  const h=`<div class="pshero" style="background:${BGSW['ps'+n+'bg']}">
+     <div class="pshring" style="background:${ring}"><div><b>${L}</b><small>de ${PS_LV}</small></div></div>
+     <div class="pshtxt"><span class="pshkick">⭐ Pase de temporada · gratis</span><h2>${esc(I.name)}</h2><p>${esc(I.mes)} · termina en <b>${leftTxt(I.to)}</b></p>
+       <div class="psbar"><i style="width:${pct}%"></i><span>${full?'¡Pase completo!':'⭐ '+into+' / '+PS_STEP+' para el nivel '+nx}</span></div>
+       <div class="pshst"><span>⭐ <b>${fmt(s.xp)}</b> en total</span><span>Hoy <b>${fmt(day)}</b> / ${PS_DAYCAP} por jugar</span></div></div>
+     ${pend?`<button class="btn mint psclaim pshall" data-psall>🎁 Cobrar ${pend} premio${pend>1?'s':''}</button>`:''}</div>
+   <div class="panel psbox"><div class="pshd"><h3>🏆 Premios exclusivos de esta temporada</h3><small>Solo salen en ${esc(I.mes)}. El mes que viene, otros.</small></div><div class="psshow">${show}</div></div>
+   <div class="panel psbox"><div class="pshd"><h3>🛤️ Los 50 niveles</h3><span class="psnav"><button class="btn sm alt" data-psscroll="-1" aria-label="Atrás">◀</button><button class="btn sm alt" data-psscroll="0">Mi nivel</button><button class="btn sm alt" data-psscroll="1" aria-label="Adelante">▶</button></span></div>
+     <div class="psroad" id="psRoad"><div class="psrow"><div class="psline"><i style="width:${Math.min(100,(L-.5)/(PS_LV-1)*100)}%"></i></div>${nodes}</div></div>
+     <p class="muted pshint">Cada ${PS_STEP} ⭐ subes un nivel. Los niveles grandes (10, 20, 25, 30, 40 y 50) traen cosméticos exclusivos.</p></div>
+   <div class="psgrid2">
+     <div class="panel psbox"><div class="pshd"><h3>📅 Retos de la semana</h3><small>Se renuevan cada lunes</small></div><div class="pswks">${wk}</div></div>
+     <div class="panel psbox"><div class="pshd"><h3>✨ Cómo ganar ⭐</h3><small>Hasta ${PS_DAYCAP} ⭐ al día por jugar; misiones y retos sin límite</small></div><div class="psearn">${psEarnRows().map(r=>`<div><span class="emo">${r[0]}</span><span>${r[1]}</span><b>${r[2]} ⭐</b></div>`).join('')}</div></div></div>
+   <div class="panel psbox psmore"><button class="btn alt" data-alopen>📒 Álbum de cromos${alSt().pk?` <span class="pspk">${alSt().pk}</span>`:''}</button>${chFriendsSafe().length?'<button class="btn alt" data-fcopen>🤝 Retos de amigos</button>':''}
+     <div class="psnext2"><span class="emo">${nxtFace}</span><span>Próxima: <b>${esc(nxt.name)}</b> · empieza el 1 de ${esc(nxt.mes)}. Lo que no cobres se te da solo al acabar.</span></div></div>`;
+  if(root._h===h)return;const rd=$('#psRoad'),sl=rd?rd.scrollLeft:null;root._h=h;root.innerHTML=h;
+  const r2=$('#psRoad');if(r2){if(sl!==null)r2.scrollLeft=sl;else psScrollTo(0,true)}}
+function psScrollTo(d,inst){const r=$('#psRoad');if(!r)return;if(d){r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'});return}
+  const c=r.querySelector('.pn.ready:not(.got)')||r.querySelector('.pn.cur')||r.querySelector('.pn:last-child');if(c)r.scrollTo({left:Math.max(0,c.offsetLeft-r.clientWidth/2+c.clientWidth/2),behavior:inst?'auto':'smooth'})}
+/* menú: el modal antiguo ahora lleva al menú */
+psOpen=function(){try{closeModal()}catch(_){}go('pase')};
+{const _goPs=go;go=function(v){const r=_goPs.apply(this,arguments);try{if(view==='pase'){const rt=$('#psRoot');if(rt)rt._h='';renderPase();psScrollTo(0,true)}}catch(_){}return r}}
+setInterval(()=>{try{if(view==='pase'&&!document.hidden)renderPase()}catch(_){}},3000);
+/* cobrar con ventana de premio (va antes que los avisos antiguos) */
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const g=t.closest('[data-psget]');if(g){e.stopImmediatePropagation();const lv=+g.dataset.psget,its=psClaimV(lv);if(its.length){const big=lv%10===0||lv===25;rwPop({k:'⭐ Pase · nivel '+lv,t:big?'¡Premio gordo del nivel '+lv+'!':'¡Nivel '+lv+' cobrado!',its,big,c:'#ffd600'})}renderPase();try{psCard()}catch(_){}return}
+  if(t.closest('[data-psall]')){e.stopImmediatePropagation();const s=psSt(),L=psLvl(s),all=[];let bg=false;for(let lv=1;lv<=L;lv++)if(!s.got.includes(lv)){if(lv%10===0||lv===25)bg=true;all.push(...psClaimV(lv))}
+    if(all.length)rwPop({k:'⭐ Pase de temporada',t:'¡Premios cobrados!',its:rwMerge(all),big:bg||all.length>4,c:'#ffd600'});renderPase();try{psCard()}catch(_){}return}
+  const w=t.closest('[data-pswk]');if(w){e.stopImmediatePropagation();const s=psWeek(),i=+w.dataset.pswk;if(s.wd.includes(i)||psWProg(s,i)<PS_WK[i][1])return;s.wd.push(i);save();
+    rwPop({k:'📅 Reto de la semana',t:'¡Reto cumplido!',its:[{k:'star',v:PS_WK[i][3]}],c:'#ffd600'});psAdd(PS_WK[i][3],'',true);renderPase();try{psCard()}catch(_){}return}
+  const sc=t.closest('[data-psscroll]');if(sc){sfx('click');psScrollTo(+sc.dataset.psscroll);return}},true);
+/* en Inicio queda una tarjeta corta que lleva al menú */
+psCard=function(){const home=$('#v-inicio');if(!home)return;let c=$('#psCard');
+  if(!c){c=document.createElement('div');c.id='psCard';c.className='panel pscard';const fr=home.querySelector('.funrow');if(fr)fr.parentNode.insertBefore(c,fr);else home.appendChild(c)}
+  const s=psWeek(),I=psInfo(s.n),L=psLvl(s),pend=psPend(s),into=s.xp-L*PS_STEP,full=L>=PS_LV,fcs=fcList().filter(x=>x.beaten).slice(0,2);
+  const h=`<div class="pshead"><div class="psbadge"><b>${L}</b><small>de ${PS_LV}</small></div><div class="pstit"><h3>⭐ Pase de temporada</h3><small>${I.name} · termina en <b>${leftTxt(I.to)}</b></small>
+    <div class="psbar mini"><i style="width:${full?100:into/PS_STEP*100}%"></i></div></div>
+    <button class="btn ${pend?'mint psclaim':''} sm" data-go="pase">${pend?'🎁 Cobrar '+pend:'Abrir el pase ▶'}</button></div>
+   ${fcs.length?`<div class="psfc">${fcs.map(x=>`<div class="fcrow"><span class="emo">😤</span><span><b>${esc(x.name)}</b> te ha superado en <b>${esc(x.gn)}</b>${x.d!=='n'?' ('+esc(x.dn)+')':''}: ${fmt(x.theirs)} contra tus ${fmt(x.mine)}</span><button class="btn coral sm" data-fcplay="${x.gid}" data-fcd="${x.d}">Recuperar puesto</button></div>`).join('')}</div>`:''}`;
+  if(c._h!==h){c._h=h;c.innerHTML=h}};
+/* aviso amarillo en el menú cuando hay premios del pase */
+{const _plPs=pendList;pendList=function(){const L=_plPs.apply(this,arguments);try{if(S.name){const p=psPend();if(p)L.push({id:'ps',view:'pase',tab:null,chip:null,n:p})}}catch(_){}return L}}
+try{i18nAdd([['Pase de temporada','Season pass','Passe de saison','Passe de temporada'],['Pase','Pass','Passe','Passe'],['🏆 Premios exclusivos de esta temporada','🏆 Exclusive rewards this season','🏆 Récompenses exclusives de la saison','🏆 Prémios exclusivos desta temporada'],['🛤️ Los 50 niveles','🛤️ The 50 levels','🛤️ Les 50 niveaux','🛤️ Os 50 níveis'],['📅 Retos de la semana','📅 Weekly challenges','📅 Défis de la semaine','📅 Desafios da semana'],['Se renuevan cada lunes','New ones every Monday','Renouvelés chaque lundi','Renovam-se à segunda-feira'],['✨ Cómo ganar ⭐','✨ How to earn ⭐','✨ Comment gagner des ⭐','✨ Como ganhar ⭐'],['Mi nivel','My level','Mon niveau','O meu nível'],['Cobrar','Claim','Récupérer','Receber'],['¡Genial!','Great!','Génial !','Fixe!'],['¡Premios cobrados!','Rewards claimed!','Récompenses récupérées !','Prémios recebidos!'],['¡Reto cumplido!','Challenge done!','Défi réussi !','Desafio cumprido!'],['¡Misión cobrada!','Mission claimed!','Mission récupérée !','Missão recebida!'],['Abrir el pase ▶','Open the pass ▶','Ouvrir le passe ▶','Abrir o passe ▶'],['Partida en Juegos','Game in Games','Partie dans Jeux','Partida em Jogos'],['Victoria en el casino','Casino win','Victoire au casino','Vitória no casino'],['Misión cobrada','Mission claimed','Mission récupérée','Missão recebida'],['Superar a un amigo','Beat a friend','Battre un ami','Superar um amigo'],['Cromo repetido','Duplicate sticker','Vignette en double','Cromo repetido']])}catch(_){}
+/* en el resto del juego: los premios se ven con su dibujo */
+{const _psAddR=psAdd;psAdd=function(n,why,free){const s=psSt(),b=psLvl(s);const r=_psAddR.apply(this,arguments);try{const a=psLvl(psSt());if(view==='pase')renderPase()}catch(_){}return r}}
 })();
 </script>
 
