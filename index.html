@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0045">
+<meta name="app-version" content="2026-12-13-0100">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3367,6 +3367,7 @@ html.xm-on #nav .se-dot::after{content:'🎁'}
 .mb3cd span{background:#000c;color:#fff;border:2px solid var(--c);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap;animation:mb3Pulse .6s ease-in-out infinite alternate}
 .mb3cd b{font:900 20px Anton,Impact,Arial;color:#ffd600}
 @keyframes mb3Pulse{to{transform:scale(1.06)}}
+.czart>img.czimg{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19063,7 +19064,7 @@ window.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const 
 {const _hud=mb3Hud;mb3Hud=function(){if(mbNeed()>1&&MB.sel.length)MB.pick=MB.sel[0];return _hud.apply(this,arguments)}}
 try{CZ.mb.d='Ocho canicas con física real en 5 circuitos 3D. Acierta la ganadora, el podio… o el orden exacto y cobra hasta x320.';CZ.mb.tag='hasta x320';
   CZ.mb.steps=['Elige la apuesta: Ganadora x7,6, Podio x2,5, Exacta x53 o Locura x320.','Elige tu canica (o tu combinación en orden) y pulsa «¡Salida!».','La carrera es de verdad: gana la que llega primero.'];
-  czMaxF.mb=()=>320;C10SHOW.mb=C10UPD.mb=mbUI;czRenderHub()}catch(e){}
+  czMaxF.mb=()=>320;C10SHOW.mb=C10UPD.mb=mbUI;CZ_COV.mb='<img class="czimg" src="img/covers/canicas.webp" alt="Carrera de canicas en 3D" loading="lazy" decoding="async">';czRenderHub()}catch(e){}
 /* que el 3D se monte una sola vez aunque lo pidan dos sitios a la vez */
 {const _en=mb3Ensure;let busyP=null;mb3Ensure=function(){if(MB3.el)return Promise.resolve(MB3.ok);if(busyP)return busyP;busyP=_en.apply(this,arguments).finally(()=>{busyP=null});return busyP}}
 /* ---------- obstáculos en 3D ---------- */
