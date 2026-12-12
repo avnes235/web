@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0115">
+<meta name="app-version" content="2026-12-13-0130">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3370,6 +3370,15 @@ html.xm-on #nav .se-dot::after{content:'🎁'}
 .czart>img.czimg{width:100%;height:100%;object-fit:cover;display:block}
 .mb3cam{position:absolute;right:8px;top:40px;background:#000b;color:#fff;border:2px solid #ffffff55;border-radius:99px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer;pointer-events:auto;z-index:2}
 .mb3cam:hover{border-color:#ffd600}
+/* ===== márgenes: arreglos (13 dic) ===== */
+/* barra del evento en Inicio: con título y explicación no cabía en 46 px y se cortaba por arriba */
+body[data-v=inicio] #evbar:not(.evnext){height:auto!important;min-height:46px;padding:9px 14px!important;overflow:visible}
+body[data-v=inicio] #evbar:not(.evnext) .evt b{white-space:normal;line-height:1.15}
+body[data-v=inicio] #evbar:not(.evnext) .evt small{white-space:normal;line-height:1.25}
+/* pestañas grandes (Tienda, Mis cosas, Bóveda, Cosméticos): en el móvil se montaban el dibujo y el texto */
+@media (max-width:560px){.seg.bigtabs button{gap:4px!important;padding:9px 2px!important;font-size:10.5px!important;letter-spacing:0!important;line-height:1.1}
+ .seg.bigtabs button .bt{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .seg.bigtabs button .emo{font-size:20px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18964,31 +18973,31 @@ function mbObsLayout(L,pf){const HW=MB3_HW,O=[];let s=18;const kapAt=ss=>pf?pf.k
 function mbSim(pf,obs){obs=obs||[];const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.8*.714,DT=1/120,REC=1/30,RESP=4;
   const slots=mbIdx();for(let i=N-1;i>0;i--){const j=c10I(i+1);[slots[i],slots[j]]=[slots[j],slots[i]]}
   const s=new Float64Array(N),x=new Float64Array(N),vs=new Float64Array(N),vx=new Float64Array(N),fin=new Float64Array(N).fill(-1),stuck=new Float64Array(N),z=new Float64Array(N),vz=new Float64Array(N),dead=new Float64Array(N),immune=new Float64Array(N),dS=new Float64Array(N),falls=new Int32Array(N);
-  const rx=new Float64Array(N),kick=new Float64Array(N);const kill=(i,xs)=>{if(immune[i]>0||dead[i]>0)return;dead[i]=RESP;dS[i]=s[i];rx[i]=xs||0;falls[i]++;vs[i]=0;vx[i]=0;z[i]=0;vz[i]=0};
+  const rx=new Float64Array(N),kick=new Float64Array(N),dc=new Float64Array(N),dX=new Float64Array(N);const kill=(i,xs,c)=>{if(immune[i]>0||dead[i]>0)return;dead[i]=RESP;dS[i]=s[i];dX[i]=x[i];dc[i]=c||3;rx[i]=xs||0;falls[i]++;vs[i]=0;vx[i]=0;z[i]=0;vz[i]=0};
   for(let i=0;i<N;i++){const k=slots[i];x[i]=(k%4-1.5)*1.02+(c10R()-.5)*.08;s[i]=1.4-Math.floor(k/4)*1.05+(c10R()-.5)*.06;vs[i]=.4+c10R()*.3;vx[i]=(c10R()-.5)*.3}
   /* pista con pequeños baches distintos en cada carrera */
   const B=[0,1,2,3].map(()=>({f:.15+c10R()*.5,p:c10R()*6.3,a:.6+c10R()*1.4}));
   /* cada canica es un poco distinta (peso, rozamiento) y la pista tiene zonas más rápidas y más lentas según el carril */
-  const CR=mbIdx().map(()=>.12*(.6+c10R()*.8)),CD=mbIdx().map(()=>.034*(.8+c10R()*.4)),P1=c10R()*6.3,P2=c10R()*6.3,P3=c10R()*6.3;
+  const CR=mbIdx().map(()=>.12*(.6+c10R()*.8)),CD=mbIdx().map(()=>.021*(.8+c10R()*.4)),P1=c10R()*6.3,P2=c10R()*6.3,P3=c10R()*6.3;
   const fast=(ss,xx)=>(Math.sin(ss*.9+xx*2.1+P1)*1.1+Math.sin(ss*.37-xx*1.3+P2)*.9+Math.sin(ss*.13+xx*.7+P3)*.7)*.6;const bump=ss=>B.reduce((a,b)=>a+Math.sin(ss*b.f+b.p)*b.a,0);
   const frames=[],order=[];let t=0,nextRec=0;const at=(arr,ss)=>arr[Math.max(0,Math.min(pf.NS,Math.round(ss/pf.L*pf.NS)))];
   while(t<120){
     for(let i=0;i<N;i++){if(fin[i]>=0){vs[i]*=.985;s[i]+=vs[i]*DT;continue}
-      if(dead[i]>0){dead[i]-=DT;if(dead[i]<=0){dead[i]=0;s[i]=Math.max(1,dS[i]-3);x[i]=rx[i]+(c10R()-.5)*.4;vs[i]=2.6;vx[i]=0;immune[i]=2}continue}
+      if(dead[i]>0){dead[i]-=DT;if(dead[i]<=0){dead[i]=0;s[i]=Math.max(1,dS[i]-3);x[i]=rx[i]+(c10R()-.5)*.4;vs[i]=3.3;vx[i]=0;immune[i]=2}continue}
       if(immune[i]>0)immune[i]-=DT;if(kick[i]>0)kick[i]-=DT;
       const sl=at(pf.slope,s[i]),kp=at(pf.kap,s[i]);const air=z[i]>0||vz[i]>0;
       const as=G*sl-CD[i]*vs[i]*Math.abs(vs[i])-CR[i]*Math.sign(vs[i])+fast(s[i],x[i]);
       const ax=-G*(2*MB3_DEP*x[i]/(HW*HW))*1.6-kp*vs[i]*vs[i]*.92-.55*vx[i]+bump(s[i])*Math.min(1,Math.abs(vs[i])*.12);
       if(air){vx[i]*=1-.3*DT;vz[i]-=9.8*DT;z[i]+=vz[i]*DT;if(z[i]<=0){z[i]=0;vz[i]=0;vs[i]*=.96}}else{vs[i]+=as*DT;vx[i]+=ax*DT}
-      if(vs[i]<2.6){vs[i]+=(2.6-vs[i])*Math.min(1,DT*3)}
+      if(vs[i]<3.3){vs[i]+=(3.3-vs[i])*Math.min(1,DT*3)}
       if(vs[i]<0&&s[i]<1)vs[i]=.2;
       const sPrev=s[i];s[i]+=vs[i]*DT;x[i]+=vx[i]*DT;
-      if(Math.abs(x[i])>XW){if(kick[i]>0&&Math.abs(vx[i])>8.5){kill(i,0);continue}x[i]=Math.sign(x[i])*XW;vx[i]=-vx[i]*.45;vs[i]*=.985}
+      if(Math.abs(x[i])>XW){if(kick[i]>0&&Math.abs(vx[i])>8.5){kill(i,0,3);continue}x[i]=Math.sign(x[i])*XW;vx[i]=-vx[i]*.45;vs[i]*=.985}
       /* obstáculos */
       for(const o of obs){const ds0=s[i]-o.s0;if(ds0<-1.5||ds0>4)continue;
         if(o.t==='turbo'){if(ds0>=0&&ds0<=o.len&&x[i]>=o.x0&&x[i]<=o.x1&&!air)vs[i]+=11*DT}
-        else if(o.t==='spikes'){if(ds0>=0&&ds0<=o.len&&x[i]>=o.x0-R*.5&&x[i]<=o.x1+R*.5&&z[i]<.35)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6)}
-        else if(o.t==='hole'){if(ds0>=.3&&ds0<=o.len-.3&&x[i]>=o.x0+R*.3&&x[i]<=o.x1-R*.3&&z[i]<.05)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6)}
+        else if(o.t==='spikes'){if(ds0>=0&&ds0<=o.len&&x[i]>=o.x0-R*.5&&x[i]<=o.x1+R*.5&&z[i]<.35)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6,2)}
+        else if(o.t==='hole'){if(ds0>=.3&&ds0<=o.len-.3&&x[i]>=o.x0+R*.3&&x[i]<=o.x1-R*.3&&z[i]<.05)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6,1)}
         else if(o.t==='ramp'){if(sPrev<o.s0+o.len&&s[i]>=o.s0+o.len&&!air){vz[i]=2.2+vs[i]*.22;z[i]=.01}}
         else if(o.t==='hammer'){const xh=HW*.92*Math.sin(o.w*t+o.ph);if(Math.abs(ds0)<.75&&Math.abs(x[i]-xh)<.8&&z[i]<.9&&immune[i]<=0){const vh=Math.cos(o.w*t+o.ph);const dir=Math.sign(x[i]-xh)||Math.sign(vh)||1;vx[i]=dir*(6+c10R()*6);vs[i]*=.55;x[i]=xh+dir*.85;kick[i]=.7;immune[i]=.25}}
         else if(o.t==='bump'){const dsb=s[i]-o.s0,dxb=x[i]-o.x0,d=Math.hypot(dsb,dxb);if(d<R+.45&&d>0){const ns=dsb/d,nx=dxb/d;s[i]=o.s0+ns*(R+.45);x[i]=o.x0+nx*(R+.45);const vr=vs[i]*ns+vx[i]*nx;if(vr<0){vs[i]-=2.1*vr*ns;vx[i]-=2.1*vr*nx}}}}
@@ -18998,7 +19007,7 @@ function mbSim(pf,obs){obs=obs||[];const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.
     for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){if(dead[a]>0||dead[b]>0||Math.abs(z[a]-z[b])>.6)continue;const ds_=s[a]-s[b],dx=x[a]-x[b],d=Math.hypot(ds_,dx);if(d>0&&d<2*R){const ns=ds_/d,nx=dx/d,ov=(2*R-d)/2;
         if(fin[a]<0){s[a]+=ns*ov;x[a]+=nx*ov}if(fin[b]<0){s[b]-=ns*ov;x[b]-=nx*ov}
         const vr=(vs[a]-vs[b])*ns+(vx[a]-vx[b])*nx;if(vr<0){const im=-(1+.82)/2*vr;vs[a]+=im*ns;vx[a]+=im*nx;vs[b]-=im*ns;vx[b]-=im*nx}}}
-    if(t>=nextRec){frames.push([Float32Array.from(s),Float32Array.from(x),Float32Array.from(z),Float32Array.from(dead)]);nextRec+=REC}
+    if(t>=nextRec){frames.push([Float32Array.from(s),Float32Array.from(x),Float32Array.from(z),Float32Array.from(dead),Float32Array.from(dc)]);nextRec+=REC}
     t+=DT;if(order.length===N&&t>fin[order[N-1]]+.5)break}
   const fallsTot=Array.from(falls);
   for(let i=0;i<N;i++)if(fin[i]<0){order.push(i)}
@@ -19009,7 +19018,7 @@ function mbSim(pf,obs){obs=obs||[];const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.
 mb3Place=function(sc,p,lat,dt,spin){const out=[];for(let i=0;i<MB_N;i++){const pp=Math.max(-.03,Math.min(1.02,p[i]));out.push({u:Math.max(.0005,Math.min(.9995,MB3_U0+(MB3_U1-MB3_U0)*pp)),lat:lat[i]})}
   out.forEach((o,i)=>{o.lat=Math.max(-MB3_HW*.98,Math.min(MB3_HW*.98,o.lat));const f=mb3Frame(sc.curve,o.u),m=sc.marbles[i];const h=mb3H(o.lat/MB3_HW);
     const zz=(MB3.z&&MB3.z[i])||0,dd=(MB3.dead&&MB3.dead[i])||0;const q=f.p.clone().addScaledVector(f.side,o.lat).addScaledVector(f.up,h+MB3_R+zz);
-    if(dd>0){const e=4-dd;q.y-=Math.min(30,e*e*9);m.visible=e<1.1;if(m.visible)m.scale.setScalar(Math.max(.3,1-e*.5))}else{m.visible=true;m.scale.setScalar(1)}
+    if(dd>0){const e=4-dd,c=(MB3.dc&&MB3.dc[i])||1;if(c===2){m.visible=e<.35;m.scale.setScalar(1+e*2.5);q.addScaledVector(f.up,e*.6)}else if(c===3){q.addScaledVector(f.side,Math.sign(o.lat||1)*e*7).addScaledVector(f.up,e*2.5-e*e*6);m.visible=e<1.2}else{q.addScaledVector(f.up,-Math.min(25,e*e*7));m.visible=e<1.1}if(!m.visible)m.scale.setScalar(1);else if(c!==2)m.scale.setScalar(1)}else{m.visible=true;m.scale.setScalar(1)}
     const prev=m.position.clone();m.position.copy(q);
     if(spin){const d=prev.distanceTo(q);if(d>0&&d<3)m.rotateOnWorldAxis(f.side,-d/MB3_R)}o.f=f;o.q=q});return out};
 /* parrilla de salida (antes de la carrera) */
@@ -19026,21 +19035,21 @@ async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk(
   if(three){mb3SetTheme(MB3.next||MB3.theme);MB3.next=null}
   const pf=mbProfile(three?MB3.cur:null),obs=mbObsLayout(pf.L,pf),sim=mbSim(pf,obs),F=sim.frames,lead=sim.order[0],tWin=sim.fin[lead]>0?sim.fin[lead]:F.length*sim.REC;
   if(three)try{mb3ObsBuild(MB3.cur,obs,pf.L)}catch(e){console.warn(e)}
-  const speed=Math.max(1,Math.min(1.5,tWin/24)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
+  const speed=Math.max(1,Math.min(1.9,tWin/19)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
   MB3.z=Array(MB_N).fill(0);MB3.dead=Array(MB_N).fill(0);
   const pose=st=>{MB3.simT=st;const fi=Math.min(F.length-1,st/sim.REC),a=Math.floor(fi),b=Math.min(F.length-1,a+1),w=fi-a;for(let i=0;i<MB_N;i++){const da=F[a][3][i],db=F[b][3][i];const jump=Math.abs(F[b][0][i]-F[a][0][i])>2;const ww=jump?0:w;
-      const ss=F[a][0][i]*(1-ww)+F[b][0][i]*ww,xx=F[a][1][i]*(1-ww)+F[b][1][i]*ww;const wasDead=MB3.dead[i]>0;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L);MB3.z[i]=F[a][2][i]*(1-w)+F[b][2][i]*w;MB3.dead[i]=da>0?da-w/30:0;
-      if(!wasDead&&MB3.dead[i]>0&&!MB3.replay){try{sfx(mbMine().includes(i)?'lose':'hit')}catch(_){}}}};
-  msg.textContent='¡Preparados…!';sfx('click');const INTRO=three?1400:300;
+      const ss=F[a][0][i]*(1-ww)+F[b][0][i]*ww,xx=F[a][1][i]*(1-ww)+F[b][1][i]*ww;const wasDead=MB3.dead[i]>0;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L);MB3.z[i]=F[a][2][i]*(1-w)+F[b][2][i]*w;MB3.dead[i]=da>0?da-w/30:0;MB3.dc=MB3.dc||[];MB3.dc[i]=F[a][4]?F[a][4][i]:1;
+      if(!wasDead&&MB3.dead[i]>0&&!MB3.replay){try{mbAud.fall(MB3.dc[i],mbMine().includes(i))}catch(_){}}}};
+  msg.textContent='¡Preparados…!';sfx('click');const INTRO=three?1400:300;MB3._pp=null;mbAud.start();
   await new Promise(res=>{const t0=performance.now();let lastTk=0,said=0,goSaid=0;const step=t=>{const e=t-t0;
       if(e<INTRO){if(three){MB3.run.intro=true;MB3.run.introK=e/INTRO;if(!said){said=1;mb3Big(MB3.theme.n,'trk')}}return false}
       if(!goSaid){goSaid=1;if(MB3.run)MB3.run.intro=false;if(three)mb3Big('¡YA!','go');msg.textContent='¡Allá van!';try{sfx('big')}catch(_){}}
       const st=(e-INTRO)/1000*speed;pose(st);
-      const vmax=Math.max(...mbIdx().map(i=>MB3.p[i]));if(t-lastTk>230-Math.min(150,speed*40)){lastTk=t;try{sfx('tick')}catch(_){}}
+      try{const now=MB3.p.slice();if(MB3._pp){let sum=0;for(let i=0;i<MB_N;i++)sum+=Math.abs(now[i]-MB3._pp[i]);const vel=sum/MB_N*sim.L/Math.max(.001,(t-(MB3._pt||t))/1000);mbAud.update(Math.min(30,vel))}MB3._pp=now;MB3._pt=t;mbAud.clacks()}catch(_){}
       return st>=tEnd};
     if(three){MB3.run={intro:true,introK:0,step(t){if(step(t)){MB3.run=null;res()}}}}
     else{const f=t=>{const d=step(t);mbDraw();if(d)res();else requestAnimationFrame(f)};requestAnimationFrame(f)}});
-  const ord=sim.order;MB.hist.unshift(ord[0]);MB3.dead=Array(MB_N).fill(0);const win=mbWon(ord),pay=win?Math.floor(bet*mult):0;c10Settle('mb',bet,pay);
+  mbAud.stop();const ord=sim.order;MB.hist.unshift(ord[0]);MB3.dead=Array(MB_N).fill(0);const win=mbWon(ord),pay=win?Math.floor(bet*mult):0;c10Settle('mb',bet,pay);
   const podTxt=ord.slice(0,3).map((i,k)=>`${k+1}º ${MB_C[i][0]}`).join(' · ');
   if(three)mb3Confetti();
   if(win){msg.innerHTML=`¡Acertaste! ${podTxt}. Cobras ${c10E(pay)}`;c10Cheer(mult,three?MB3.el:$('#mbCv'));if(three)mb3Big(mult>=50?'¡LOCURA! '+mbXT(mult):'¡HAS GANADO!','win')}
@@ -19120,6 +19129,19 @@ MB3.camMode=MB3.camMode||'mia';
 function mb3CamBtn(){if(!MB3.el)return;let b=MB3.el.querySelector('.mb3cam');if(!b){b=document.createElement('button');b.className='mb3cam';MB3.el.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();MB3.camMode=MB3.camMode==='lider'?'mia':'lider';try{sfx('click')}catch(_){}mb3CamBtn()})}
   const mi=mbMine()[0]??MB.pick;b.innerHTML=MB3.camMode==='lider'?'📷 Siguiendo al <b>líder</b>':`📷 Siguiendo a <b style="color:${MB_C[mi][1]}">tu ${MB_C[mi][0]}</b>`}
 {const _h2=mb3Hud;mb3Hud=function(){const r=_h2.apply(this,arguments);try{mb3CamBtn()}catch(_){}return r}}
+
+/* ---------- sonido de las canicas: rodar de verdad, choques de cristal y caídas ---------- */
+const mbAud={on:false,start(){if(S.muted)return;const a=ac();if(!a)return;try{if(this.on)this.stop(true);const n=a.sampleRate*2,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<n;i++){last=(last+(Math.random()*2-1)*.06)*.985;d[i]=last*3+(Math.random()*2-1)*.08}
+    const src=a.createBufferSource();src.buffer=buf;src.loop=true;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=320;bp.Q.value=.9;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g=a.createGain();g.gain.value=0;
+    const o=a.createOscillator();o.type='sine';o.frequency.value=55;const og=a.createGain();og.gain.value=0;o.connect(og).connect(g);
+    src.connect(bp).connect(lp).connect(g).connect(a.destination);src.start();o.start();Object.assign(this,{on:true,src,bp,lp,g,o,og,last:0})}catch(_){}},
+  update(v){if(!this.on)return;const a=ac(),t=a.currentTime,vol=cfg('vol');const k=Math.min(1,v/9);this.g.gain.setTargetAtTime((.05+k*.11)*vol,t,.12);this.bp.frequency.setTargetAtTime(220+k*520,t,.15);this.og.gain.setTargetAtTime(.25*k,t,.2);this.o.frequency.setTargetAtTime(45+k*35,t,.2)},
+  stop(now){if(!this.on)return;const a=ac();try{const t=a.currentTime;this.g.gain.setTargetAtTime(0,t,.25);const {src,o}=this;setTimeout(()=>{try{src.stop();o.stop()}catch(_){}},now?0:900)}catch(_){}this.on=false},
+  clack(v){if(S.muted)return;const a=ac();if(!a)return;const vol=cfg('vol')*Math.min(1,.35+v);try{const t=a.currentTime;[2600+Math.random()*900,4100+Math.random()*700].forEach((f,k)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.06*vol/(k+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+.07+k*.03);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.12)})}catch(_){}},
+  clacks(){const now=performance.now();if(now-(this.lc||0)<70||!MB3.cur)return;const L=(MB3_U1-MB3_U0)*MB3.cur.len;for(let a=0;a<MB_N;a++)for(let b=a+1;b<MB_N;b++){if((MB3.dead&&(MB3.dead[a]>0||MB3.dead[b]>0)))continue;const ds=(MB3.p[a]-MB3.p[b])*L,dx=MB3.lat[a]-MB3.lat[b],d=Math.hypot(ds,dx);const key=a*8+b;const was=(this.near||(this.near={}))[key];this.near[key]=d<MB3_R*2.15;if(this.near[key]&&!was){this.lc=now;this.clack(.6);return}}},
+  fall(c,mine){if(S.muted)return;const vol=cfg('vol');if(c===2){/* pinchos: estallido */const a=ac();if(!a)return;try{const t=a.currentTime,n=a.sampleRate*.25,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=900;s.buffer=buf;g.gain.value=.25*vol;s.connect(f).connect(g).connect(a.destination);s.start(t)}catch(_){}tone(900,.12,'triangle',.05,-600)}
+    else if(c===1){tone(900,.7,'sine',.05,-780)}else{tone(140,.18,'sine',.12,-60);tone(700,.4,'triangle',.04,-500,.05)}
+    if(mine)setTimeout(()=>{try{sfx('lose')}catch(_){}},250)}};
 })();
 </script>
 
