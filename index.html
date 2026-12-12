@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0010">
+<meta name="app-version" content="2026-12-13-0045">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3361,6 +3361,12 @@ html.xm-on #nav .se-dot::after{content:'🎁'}
 .mbcols button{position:relative;padding:8px 2px;font-size:12px}
 .mbcols button .mbord{position:absolute;top:-7px;right:-5px;background:#ffd600;color:#000;border:2px solid #000;border-radius:99px;font:900 11px Anton,Impact,Arial;padding:0 5px;font-style:normal}
 @media (max-width:520px){.mbcols{grid-template-columns:repeat(4,1fr)}.mbcols button{font-size:11px}}
+.mb3dd{font-style:normal;color:#ff6a6a;margin-left:2px}
+.mb3cd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;flex-direction:column;gap:4px;pointer-events:none}
+.mb3cd.on{display:flex}
+.mb3cd span{background:#000c;color:#fff;border:2px solid var(--c);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap;animation:mb3Pulse .6s ease-in-out infinite alternate}
+.mb3cd b{font:900 20px Anton,Impact,Arial;color:#ffd600}
+@keyframes mb3Pulse{to{transform:scale(1.06)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7653,6 +7659,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-13-a',t:'🔨 Obstáculos en las canicas',items:[['🔨','Turbos, rampas, agujeros, pinchos y martillos','Cada carrera trae obstáculos distintos. Si una canica se cae, reaparece a los pocos segundos un poco más atrás; si es la tuya, te sale una cuenta atrás. Ya no gana siempre la que va primera.','new','#ff6a00']]},
  {v:'2026-12-12-c',t:'💥 Canicas con física real · Locura x320',items:[['⚙️','Física de verdad','Cada carrera se simula de verdad: gravedad, rozamiento, curvas, rebotes y choques entre canicas. Nada está preparado: gana la que llega primero. El orden de salida se sortea para que sea justo.','new','#14e08a'],['💥','4 apuestas: hasta x320','Ganadora x7,6, Podio (entre las 3 primeras) x2,5, Exacta (1ª y 2ª en orden) x53 y Locura (1ª, 2ª y 3ª en orden) x320.','new','#ff3b4f']]},
  {v:'2026-12-12-b',t:'🔮 Canicas: 8 colores y x7,6',items:[['🔮','Canicas más vivas, más lentas y con más premio','Ahora corren 8 canicas con colores muy distintos (nuevas: Rosa y Turquesa) y acertar paga x7,6. La carrera es más lenta y con física: aceleran en las bajadas, frenan en las subidas y se abren en las curvas. Sigue devolviendo el 95 %.','imp','#ff3dc8']]},
  {v:'2026-12-12-a',t:'🔮 Canicas en 3D',items:[['🔮','Carrera de canicas en 3D','La Carrera de canicas ahora es en 3D, con 5 circuitos distintos que salen al azar: Castillo, Hielo, Volcán, Caramelo y Ciudad de neón. Tiene cámara de carrera, clasificación en directo, confeti en la meta y repetición del final. Los pagos y las probabilidades son los mismos de siempre.','new','#ff9a1c']]},
@@ -16834,9 +16841,10 @@ try{if(!FAQ.some(x=>x[0]==='¿Qué son los Retos de amigos?'))FAQ.unshift(['¿Qu
 try{i18nAdd([['🔧 Arreglo en Lluvia de regalos','🔧 Gift rain fix','🔧 Correction de Pluie de cadeaux','🔧 Correção na Chuva de presentes'],['Lluvia de regalos ya no se congela','Gift rain no longer freezes','Pluie de cadeaux ne se fige plus','A Chuva de presentes já não congela'],['Cuando caía el primer trozo de carbón la partida se quedaba parada. Ya está arreglado: ahora el carbón cae y se puede esquivar.','When the first piece of coal fell, the game froze. It\'s fixed: now coal falls and you can dodge it.','Quand le premier morceau de charbon tombait, la partie se figeait. C\'est corrigé : le charbon tombe et on peut l\'esquiver.','Quando caía o primeiro pedaço de carvão o jogo ficava parado. Já está corrigido: agora o carvão cai e dá para fugir dele.']])}catch(e){}
 try{i18nAdd([['🧘 Menos carteles','🧘 Fewer popups','🧘 Moins de fenêtres','🧘 Menos avisos'],['Menos carteles por medio','Fewer popups in the way','Moins de fenêtres gênantes','Menos avisos pelo meio'],['Inicio y Casino más limpios','Cleaner Home and Casino','Accueil et Casino plus clairs','Início e Casino mais limpos'],['Arreglos de Navidad','Christmas fixes','Corrections de Noël','Correções de Natal'],['Los consejos y avisos que no son importantes salen como mucho uno cada 4 minutos (y nunca mientras juegas). El aviso del regalo de Adviento sale una vez al día y se va solo. Los regalos voladores y el trineo pasan menos a menudo.','Tips and minor notices now appear at most once every 4 minutes (never while you play). The advent gift reminder shows once a day and hides by itself. Flying gifts and the sleigh appear less often.','Les conseils et avis secondaires apparaissent au plus une fois toutes les 4 minutes (jamais pendant que tu joues). Le rappel du cadeau de l\'Avent apparaît une fois par jour et disparaît seul. Les cadeaux volants et le traîneau passent moins souvent.','As dicas e avisos menos importantes aparecem no máximo um a cada 4 minutos (nunca enquanto jogas). O aviso do presente do Advento aparece uma vez por dia e some sozinho. Os presentes voadores e o trenó passam menos vezes.'],['La tarjeta de la Torre, los reyes del casino, el evento y el pase ocupan mucho menos. Los retos de la semana están dentro del pase (en Inicio solo sale el que ya puedes cobrar).','The Tower card, the casino kings, the event and the pass take much less space. Weekly challenges are inside the pass (Home only shows the one you can claim).','La carte de la Tour, les rois du casino, l\'événement et le passe prennent beaucoup moins de place. Les défis de la semaine sont dans le passe (l\'Accueil ne montre que celui à encaisser).','O cartão da Torre, os reis do casino, o evento e o passe ocupam muito menos. Os desafios da semana estão dentro do passe (no Início só aparece o que já podes cobrar).'],['En el ordenador, el árbol del menú tapaba el cartel «Abierto 24 h»; y el botón de Inicio ya no lleva una calabaza de Halloween, sino un regalo.','On computers the menu tree covered the «Open 24 h» sign; and the Home button no longer shows a Halloween pumpkin, but a gift.','Sur ordinateur, le sapin du menu cachait l\'étiquette « Ouvert 24 h » ; et le bouton Accueil n\'a plus de citrouille d\'Halloween, mais un cadeau.','No computador a árvore do menu tapava o letreiro «Aberto 24 h»; e o botão Início já não tem uma abóbora do Halloween, mas um presente.']])}catch(e){}
 try{i18nAdd([['🔮 Canicas en 3D','🔮 3D marbles','🔮 Billes en 3D','🔮 Berlindes em 3D'],['Carrera de canicas en 3D','3D marble race','Course de billes en 3D','Corrida de berlindes em 3D'],['La Carrera de canicas ahora es en 3D, con 5 circuitos distintos que salen al azar: Castillo, Hielo, Volcán, Caramelo y Ciudad de neón. Tiene cámara de carrera, clasificación en directo, confeti en la meta y repetición del final. Los pagos y las probabilidades son los mismos de siempre.','The Marble race is now in 3D, with 5 different random tracks: Castle, Ice, Volcano, Candy and Neon City. It has a race camera, live standings, confetti at the finish and a replay of the ending. Payouts and odds are the same as always.','La course de billes est maintenant en 3D, avec 5 circuits différents au hasard : Château, Glace, Volcan, Bonbons et Ville néon. Caméra de course, classement en direct, confettis à l\'arrivée et ralenti final. Les gains et les probabilités ne changent pas.','A Corrida de berlindes agora é em 3D, com 5 circuitos diferentes ao acaso: Castelo, Gelo, Vulcão, Doces e Cidade de néon. Tem câmara de corrida, classificação ao vivo, confetes na meta e repetição do final. Os pagamentos e as probabilidades são os mesmos de sempre.']])}catch(e){}
-try{if(!FAQ.some(x=>x[0]==='¿La Carrera de canicas está amañada?'))FAQ.unshift(['¿La Carrera de canicas está amañada?','La carrera es de verdad: las canicas se mueven con física (gravedad, rozamiento, curvas y choques) y gana la que llega primero. El orden de salida de los colores se sortea en cada carrera, así que todas tienen las mismas opciones: 1 de 8 para ganar. Ganadora paga x7,6, Podio x2,5, Exacta x53 y Locura x320; todas devuelven alrededor del 95 %. El circuito sale al azar y solo cambia cómo se ve. Si tu móvil va lento, en Ajustes › Modo ahorro se juega en la versión sencilla.'])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿La Carrera de canicas está amañada?'))FAQ.unshift(['¿La Carrera de canicas está amañada?','La carrera es de verdad: las canicas se mueven con física (gravedad, rozamiento, curvas, choques y obstáculos como turbos, rampas, agujeros, pinchos y martillos) y gana la que llega primero. El orden de salida de los colores se sortea en cada carrera, así que todas tienen las mismas opciones: 1 de 8 para ganar. Ganadora paga x7,6, Podio x2,5, Exacta x53 y Locura x320; todas devuelven alrededor del 95 %. El circuito sale al azar y solo cambia cómo se ve. Si tu móvil va lento, en Ajustes › Modo ahorro se juega en la versión sencilla.'])}catch(e){}
 try{i18nAdd([['🔮 Canicas: 8 colores y x7,6','🔮 Marbles: 8 colours, x7.6','🔮 Billes : 8 couleurs, x7,6','🔮 Berlindes: 8 cores, x7,6'],['Canicas más vivas, más lentas y con más premio','Brighter, slower marbles with bigger prizes','Billes plus vives, plus lentes et mieux payées','Berlindes mais vivos, mais lentos e com mais prémio'],['Ahora corren 8 canicas con colores muy distintos (nuevas: Rosa y Turquesa) y acertar paga x7,6. La carrera es más lenta y con física: aceleran en las bajadas, frenan en las subidas y se abren en las curvas. Sigue devolviendo el 95 %.','Now 8 marbles race with very different colours (new: Pink and Turquoise) and a correct pick pays x7.6. The race is slower and has physics: they speed up downhill, slow down uphill and drift outwards in curves. It still returns 95%.','8 billes aux couleurs bien différentes (nouvelles : Rose et Turquoise) et un bon choix paie x7,6. La course est plus lente avec de la physique : elles accélèrent en descente, freinent en montée et s\'écartent dans les virages. Toujours 95 % de retour.','Agora correm 8 berlindes com cores bem diferentes (novos: Rosa e Turquesa) e acertar paga x7,6. A corrida é mais lenta e com física: aceleram nas descidas, travam nas subidas e abrem nas curvas. Continua a devolver 95 %.']])}catch(e){}
 try{i18nAdd([['💥 Canicas con física real · Locura x320','💥 Real-physics marbles · Madness x320','💥 Billes avec vraie physique · Folie x320','💥 Berlindes com física real · Loucura x320'],['Física de verdad','Real physics','Vraie physique','Física a sério'],['4 apuestas: hasta x320','4 bets: up to x320','4 paris : jusqu\'à x320','4 apostas: até x320'],['Cada carrera se simula de verdad: gravedad, rozamiento, curvas, rebotes y choques entre canicas. Nada está preparado: gana la que llega primero. El orden de salida se sortea para que sea justo.','Every race is truly simulated: gravity, friction, curves, bounces and marble collisions. Nothing is scripted: the first to arrive wins. The starting order is drawn so it\'s fair.','Chaque course est vraiment simulée : gravité, frottement, virages, rebonds et chocs entre billes. Rien n\'est préparé : la première arrivée gagne. L\'ordre de départ est tiré au sort pour que ce soit juste.','Cada corrida é mesmo simulada: gravidade, atrito, curvas, ressaltos e choques entre berlindes. Nada está preparado: ganha o primeiro a chegar. A ordem de partida é sorteada para ser justo.'],['Ganadora x7,6, Podio (entre las 3 primeras) x2,5, Exacta (1ª y 2ª en orden) x53 y Locura (1ª, 2ª y 3ª en orden) x320.','Winner x7.6, Podium (top 3) x2.5, Exacta (1st and 2nd in order) x53 and Madness (1st, 2nd and 3rd in order) x320.','Gagnante x7,6, Podium (top 3) x2,5, Exacte (1re et 2e dans l\'ordre) x53 et Folie (1re, 2e et 3e dans l\'ordre) x320.','Vencedor x7,6, Pódio (top 3) x2,5, Exata (1º e 2º por ordem) x53 e Loucura (1º, 2º e 3º por ordem) x320.']])}catch(e){}
+try{i18nAdd([['🔨 Obstáculos en las canicas','🔨 Obstacles in the marble race','🔨 Obstacles dans les billes','🔨 Obstáculos nos berlindes'],['Turbos, rampas, agujeros, pinchos y martillos','Boosts, ramps, holes, spikes and hammers','Turbos, tremplins, trous, piques et marteaux','Turbos, rampas, buracos, picos e martelos'],['Cada carrera trae obstáculos distintos. Si una canica se cae, reaparece a los pocos segundos un poco más atrás; si es la tuya, te sale una cuenta atrás. Ya no gana siempre la que va primera.','Every race brings different obstacles. If a marble falls, it comes back a few seconds later a bit further back; if it\'s yours, you get a countdown. The leader no longer always wins.','Chaque course a des obstacles différents. Si une bille tombe, elle revient quelques secondes après un peu plus loin derrière ; si c\'est la tienne, un compte à rebours s\'affiche. Celle qui mène ne gagne plus toujours.','Cada corrida tem obstáculos diferentes. Se um berlinde cai, volta passados uns segundos um pouco mais atrás; se for o teu, aparece uma contagem decrescente. Quem vai à frente já não ganha sempre.']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -18932,9 +18940,23 @@ function mbProfile(sc){const NS=600,slope=new Float32Array(NS+1),kap=new Float32
   else{L=190;for(let k=0;k<=NS;k++){slope[k]=.17+.09*Math.sin(k*.045);kap[k]=.07*Math.sin(k*.028)}}
   return{L,NS,slope,kap}}
 /* la simulación: se hace entera al salir (tarda milisegundos) y luego se enseña a velocidad normal */
-function mbSim(pf){const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.8*.714,DT=1/120,REC=1/30;
+/* obstáculos: se colocan al azar en cada carrera */
+function mbObsLayout(L,pf){const HW=MB3_HW,O=[];let s=18;const kapAt=ss=>pf?pf.kap[Math.max(0,Math.min(pf.NS,Math.round(ss/pf.L*pf.NS)))]:0;const T=['turbo','turbo','hammer','hammer','spikes','hole','hole','ramp','ramp','bump'];let prev='';
+  while(s<L-16){let t=T[c10I(T.length)];if(t===prev)t=T[c10I(T.length)];prev=t;let side=c10R()<.5?-1:1;
+    /* agujeros y pinchos casi siempre en el lado de dentro de la curva (si no, se caerían todas a la vez) */
+    const kq=kapAt(s+1);if((t==='hole'||t==='spikes')&&Math.abs(kq)>.004&&c10R()<.8)side=kq>0?1:-1;
+    if(t==='turbo'){const w=HW*(.8+c10R()*.5);O.push({t,s0:s,len:3.2,x0:side<0?-HW:HW-w,x1:side<0?-HW+w:HW})}
+    else if(t==='spikes'){const w=HW*(.5+c10R()*.35);O.push({t,s0:s,len:1.8,x0:side<0?-HW:HW-w,x1:side<0?-HW+w:HW})}
+    else if(t==='hole'){const w=HW*(.5+c10R()*.3);O.push({t,s0:s,len:2.6,x0:side<0?-HW:HW-w,x1:side<0?-HW+w:HW});if(c10R()<.6)O.push({t:'ramp',s0:s-5,len:1.6})}
+    else if(t==='ramp')O.push({t,s0:s,len:1.6});
+    else if(t==='hammer')O.push({t,s0:s,w:1.5+c10R()*1.3,ph:c10R()*6.3});
+    else{const n=2+c10I(2);for(let k=0;k<n;k++)O.push({t:'bump',s0:s+k*2.2+c10R(),x0:(c10R()-.5)*HW*1.3})}
+    s+=17+c10R()*13}
+  return O}
+function mbSim(pf,obs){obs=obs||[];const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.8*.714,DT=1/120,REC=1/30,RESP=2.6;
   const slots=mbIdx();for(let i=N-1;i>0;i--){const j=c10I(i+1);[slots[i],slots[j]]=[slots[j],slots[i]]}
-  const s=new Float64Array(N),x=new Float64Array(N),vs=new Float64Array(N),vx=new Float64Array(N),fin=new Float64Array(N).fill(-1),stuck=new Float64Array(N);
+  const s=new Float64Array(N),x=new Float64Array(N),vs=new Float64Array(N),vx=new Float64Array(N),fin=new Float64Array(N).fill(-1),stuck=new Float64Array(N),z=new Float64Array(N),vz=new Float64Array(N),dead=new Float64Array(N),immune=new Float64Array(N),dS=new Float64Array(N),falls=new Int32Array(N);
+  const rx=new Float64Array(N),kick=new Float64Array(N);const kill=(i,xs)=>{if(immune[i]>0||dead[i]>0)return;dead[i]=RESP;dS[i]=s[i];rx[i]=xs||0;falls[i]++;vs[i]=0;vx[i]=0;z[i]=0;vz[i]=0};
   for(let i=0;i<N;i++){const k=slots[i];x[i]=(k%4-1.5)*1.02+(c10R()-.5)*.08;s[i]=1.4-Math.floor(k/4)*1.05+(c10R()-.5)*.06;vs[i]=.4+c10R()*.3;vx[i]=(c10R()-.5)*.3}
   /* pista con pequeños baches distintos en cada carrera */
   const B=[0,1,2,3].map(()=>({f:.15+c10R()*.5,p:c10R()*6.3,a:.6+c10R()*1.4}));
@@ -18944,29 +18966,43 @@ function mbSim(pf){const N=MB_N,R=MB3_R,HW=MB3_HW,XW=HW*.93,G=9.8*.714,DT=1/120,
   const frames=[],order=[];let t=0,nextRec=0;const at=(arr,ss)=>arr[Math.max(0,Math.min(pf.NS,Math.round(ss/pf.L*pf.NS)))];
   while(t<120){
     for(let i=0;i<N;i++){if(fin[i]>=0){vs[i]*=.985;s[i]+=vs[i]*DT;continue}
-      const sl=at(pf.slope,s[i]),kp=at(pf.kap,s[i]);
+      if(dead[i]>0){dead[i]-=DT;if(dead[i]<=0){dead[i]=0;s[i]=Math.max(1,dS[i]-3);x[i]=rx[i]+(c10R()-.5)*.4;vs[i]=3.2;vx[i]=0;immune[i]=2}continue}
+      if(immune[i]>0)immune[i]-=DT;if(kick[i]>0)kick[i]-=DT;
+      const sl=at(pf.slope,s[i]),kp=at(pf.kap,s[i]);const air=z[i]>0||vz[i]>0;
       const as=G*sl-CD[i]*vs[i]*Math.abs(vs[i])-CR[i]*Math.sign(vs[i])+fast(s[i],x[i]);
       const ax=-G*(2*MB3_DEP*x[i]/(HW*HW))*1.6-kp*vs[i]*vs[i]*.92-.55*vx[i]+bump(s[i])*Math.min(1,Math.abs(vs[i])*.12);
-      vs[i]+=as*DT;vx[i]+=ax*DT;
+      if(air){vx[i]*=1-.3*DT;vz[i]-=9.8*DT;z[i]+=vz[i]*DT;if(z[i]<=0){z[i]=0;vz[i]=0;vs[i]*=.96}}else{vs[i]+=as*DT;vx[i]+=ax*DT}
       if(vs[i]<3.2){vs[i]+=(3.2-vs[i])*Math.min(1,DT*3)}
       if(vs[i]<0&&s[i]<1)vs[i]=.2;
-      s[i]+=vs[i]*DT;x[i]+=vx[i]*DT;
-      if(Math.abs(x[i])>XW){x[i]=Math.sign(x[i])*XW;vx[i]=-vx[i]*.45;vs[i]*=.985}
+      const sPrev=s[i];s[i]+=vs[i]*DT;x[i]+=vx[i]*DT;
+      if(Math.abs(x[i])>XW){if(kick[i]>0&&Math.abs(vx[i])>8.5){kill(i,0);continue}x[i]=Math.sign(x[i])*XW;vx[i]=-vx[i]*.45;vs[i]*=.985}
+      /* obstáculos */
+      for(const o of obs){const ds0=s[i]-o.s0;if(ds0<-1.5||ds0>4)continue;
+        if(o.t==='turbo'){if(ds0>=0&&ds0<=o.len&&x[i]>=o.x0&&x[i]<=o.x1&&!air)vs[i]+=16*DT}
+        else if(o.t==='spikes'){if(ds0>=0&&ds0<=o.len&&x[i]>=o.x0-R*.5&&x[i]<=o.x1+R*.5&&z[i]<.35)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6)}
+        else if(o.t==='hole'){if(ds0>=.3&&ds0<=o.len-.3&&x[i]>=o.x0+R*.3&&x[i]<=o.x1-R*.3&&z[i]<.05)kill(i,(o.x0+o.x1)/2<0?HW*.6:-HW*.6)}
+        else if(o.t==='ramp'){if(sPrev<o.s0+o.len&&s[i]>=o.s0+o.len&&!air){vz[i]=2.2+vs[i]*.22;z[i]=.01}}
+        else if(o.t==='hammer'){const xh=HW*.92*Math.sin(o.w*t+o.ph);if(Math.abs(ds0)<.75&&Math.abs(x[i]-xh)<.8&&z[i]<.9&&immune[i]<=0){const vh=Math.cos(o.w*t+o.ph);const dir=Math.sign(x[i]-xh)||Math.sign(vh)||1;vx[i]=dir*(6+c10R()*6);vs[i]*=.55;x[i]=xh+dir*.85;kick[i]=.7;immune[i]=.25}}
+        else if(o.t==='bump'){const dsb=s[i]-o.s0,dxb=x[i]-o.x0,d=Math.hypot(dsb,dxb);if(d<R+.45&&d>0){const ns=dsb/d,nx=dxb/d;s[i]=o.s0+ns*(R+.45);x[i]=o.x0+nx*(R+.45);const vr=vs[i]*ns+vx[i]*nx;if(vr<0){vs[i]-=2.1*vr*ns;vx[i]-=2.1*vr*nx}}}}
+      if(dead[i]>0)continue;
       if(s[i]>=pf.L){fin[i]=t;order.push(i)}}
     /* choques entre canicas */
-    for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){const ds_=s[a]-s[b],dx=x[a]-x[b],d=Math.hypot(ds_,dx);if(d>0&&d<2*R){const ns=ds_/d,nx=dx/d,ov=(2*R-d)/2;
+    for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){if(dead[a]>0||dead[b]>0||Math.abs(z[a]-z[b])>.6)continue;const ds_=s[a]-s[b],dx=x[a]-x[b],d=Math.hypot(ds_,dx);if(d>0&&d<2*R){const ns=ds_/d,nx=dx/d,ov=(2*R-d)/2;
         if(fin[a]<0){s[a]+=ns*ov;x[a]+=nx*ov}if(fin[b]<0){s[b]-=ns*ov;x[b]-=nx*ov}
         const vr=(vs[a]-vs[b])*ns+(vx[a]-vx[b])*nx;if(vr<0){const im=-(1+.82)/2*vr;vs[a]+=im*ns;vx[a]+=im*nx;vs[b]-=im*ns;vx[b]-=im*nx}}}
-    if(t>=nextRec){frames.push([Float32Array.from(s),Float32Array.from(x)]);nextRec+=REC}
+    if(t>=nextRec){frames.push([Float32Array.from(s),Float32Array.from(x),Float32Array.from(z),Float32Array.from(dead)]);nextRec+=REC}
     t+=DT;if(order.length===N&&t>fin[order[N-1]]+.5)break}
+  const fallsTot=Array.from(falls);
   for(let i=0;i<N;i++)if(fin[i]<0){order.push(i)}
   /* las que no llegaron: por lo lejos que quedaron */
   const done=order.filter(i=>fin[i]>=0),rest=order.filter(i=>fin[i]<0).sort((a,b)=>s[b]-s[a]);
-  return{frames,REC,order:done.concat(rest),fin,L:pf.L}}
+  return{frames,REC,order:done.concat(rest),fin,L:pf.L,falls:fallsTot,obs}}
 /* posiciones a partir de la simulación (sin «empujones» de mentira) */
 mb3Place=function(sc,p,lat,dt,spin){const out=[];for(let i=0;i<MB_N;i++){const pp=Math.max(-.03,Math.min(1.02,p[i]));out.push({u:Math.max(.0005,Math.min(.9995,MB3_U0+(MB3_U1-MB3_U0)*pp)),lat:lat[i]})}
   out.forEach((o,i)=>{o.lat=Math.max(-MB3_HW*.98,Math.min(MB3_HW*.98,o.lat));const f=mb3Frame(sc.curve,o.u),m=sc.marbles[i];const h=mb3H(o.lat/MB3_HW);
-    const q=f.p.clone().addScaledVector(f.side,o.lat).addScaledVector(f.up,h+MB3_R);const prev=m.position.clone();m.position.copy(q);
+    const zz=(MB3.z&&MB3.z[i])||0,dd=(MB3.dead&&MB3.dead[i])||0;const q=f.p.clone().addScaledVector(f.side,o.lat).addScaledVector(f.up,h+MB3_R+zz);
+    if(dd>0){const e=2.6-dd;q.y-=Math.min(30,e*e*9);m.visible=e<1.1;if(m.visible)m.scale.setScalar(Math.max(.3,1-e*.5))}else{m.visible=true;m.scale.setScalar(1)}
+    const prev=m.position.clone();m.position.copy(q);
     if(spin){const d=prev.distanceTo(q);if(d>0&&d<3)m.rotateOnWorldAxis(f.side,-d/MB3_R)}o.f=f;o.q=q});return out};
 /* parrilla de salida (antes de la carrera) */
 function mbGrid(){const sc=MB3.cur,L=sc?(MB3_U1-MB3_U0)*sc.len:190;MB3.p=mbIdx().map(i=>(1.4-Math.floor(i/4)*1.05)/L);MB3.lat=mbIdx().map(i=>(i%4-1.5)*1.02);MB.p=MB3.p.slice()}
@@ -18980,9 +19016,13 @@ function mbMine(){return MB.type==='win'||MB.type==='pod'?[MB.pick]:MB.sel.slice
 async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk()){msg.textContent=MB.type==='exa'?'Elige la 1ª y la 2ª (toca dos colores en orden).':'Elige la 1ª, la 2ª y la 3ª (toca tres colores en orden).';try{sfx('lose')}catch(_){}return}
   const bet=c10Bet(msg);if(!bet)return;MB.busy=true;MB3.replay=null;const mult=MBP[MB.type][0];
   if(three){mb3SetTheme(MB3.next||MB3.theme);MB3.next=null}
-  const pf=mbProfile(three?MB3.cur:null),sim=mbSim(pf),F=sim.frames,lead=sim.order[0],tWin=sim.fin[lead]>0?sim.fin[lead]:F.length*sim.REC;
+  const pf=mbProfile(three?MB3.cur:null),obs=mbObsLayout(pf.L,pf),sim=mbSim(pf,obs),F=sim.frames,lead=sim.order[0],tWin=sim.fin[lead]>0?sim.fin[lead]:F.length*sim.REC;
+  if(three)try{mb3ObsBuild(MB3.cur,obs,pf.L)}catch(e){console.warn(e)}
   const speed=Math.max(1,Math.min(3,tWin/13)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
-  const pose=st=>{const fi=Math.min(F.length-1,st/sim.REC),a=Math.floor(fi),b=Math.min(F.length-1,a+1),w=fi-a;for(let i=0;i<MB_N;i++){const ss=F[a][0][i]*(1-w)+F[b][0][i]*w,xx=F[a][1][i]*(1-w)+F[b][1][i]*w;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L)}};
+  MB3.z=Array(MB_N).fill(0);MB3.dead=Array(MB_N).fill(0);
+  const pose=st=>{MB3.simT=st;const fi=Math.min(F.length-1,st/sim.REC),a=Math.floor(fi),b=Math.min(F.length-1,a+1),w=fi-a;for(let i=0;i<MB_N;i++){const da=F[a][3][i],db=F[b][3][i];const jump=Math.abs(F[b][0][i]-F[a][0][i])>2;const ww=jump?0:w;
+      const ss=F[a][0][i]*(1-ww)+F[b][0][i]*ww,xx=F[a][1][i]*(1-ww)+F[b][1][i]*ww;const wasDead=MB3.dead[i]>0;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L);MB3.z[i]=F[a][2][i]*(1-w)+F[b][2][i]*w;MB3.dead[i]=da>0?da-w/30:0;
+      if(!wasDead&&MB3.dead[i]>0&&!MB3.replay){try{sfx(mbMine().includes(i)?'lose':'hit')}catch(_){}}}};
   msg.textContent='¡Preparados…!';sfx('click');const INTRO=three?1400:300;
   await new Promise(res=>{const t0=performance.now();let lastTk=0,said=0,goSaid=0;const step=t=>{const e=t-t0;
       if(e<INTRO){if(three){MB3.run.intro=true;MB3.run.introK=e/INTRO;if(!said){said=1;mb3Big(MB3.theme.n,'trk')}}return false}
@@ -18992,12 +19032,13 @@ async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk(
       return st>=tEnd};
     if(three){MB3.run={intro:true,introK:0,step(t){if(step(t)){MB3.run=null;res()}}}}
     else{const f=t=>{const d=step(t);mbDraw();if(d)res();else requestAnimationFrame(f)};requestAnimationFrame(f)}});
-  const ord=sim.order;MB.hist.unshift(ord[0]);const win=mbWon(ord),pay=win?Math.floor(bet*mult):0;c10Settle('mb',bet,pay);
+  const ord=sim.order;MB.hist.unshift(ord[0]);MB3.dead=Array(MB_N).fill(0);const win=mbWon(ord),pay=win?Math.floor(bet*mult):0;c10Settle('mb',bet,pay);
   const podTxt=ord.slice(0,3).map((i,k)=>`${k+1}º ${MB_C[i][0]}`).join(' · ');
   if(three)mb3Confetti();
   if(win){msg.innerHTML=`¡Acertaste! ${podTxt}. Cobras ${c10E(pay)}`;c10Cheer(mult,three?MB3.el:$('#mbCv'));if(three)mb3Big(mult>=50?'¡LOCURA! '+mbXT(mult):'¡HAS GANADO!','win')}
   else{msg.textContent=`${podTxt}. Pierdes ${short(bet)} €.`;sfx('lose');if(three)mb3Big('Gana la '+MB_C[ord[0]][0],'lose')}
   MB.busy=false;
+  MB3.dead=Array(MB_N).fill(0);mb3Hud();
   if(three){MB3.next=mb3Pick();/* repetición a cámara lenta de la llegada */
     const r0=Math.max(0,tWin-2.4),r1=Math.min(F.length*sim.REC,tWin+.6);let k0=performance.now();MB3.replay={w:lead,step(t){const st=r0+(t-k0)/1000*.45;pose(Math.min(st,r1));if(st>=r1){MB3.replay=null;setTimeout(()=>{if(!MB.busy&&!MB3.run&&!MB3.replay)mb3SetTheme(MB3.next)},1800)}}};setTimeout(()=>{if(MB3.replay)mb3Big('REPETICIÓN','rep')},60)}
   else setTimeout(()=>{if(!MB.busy){mbGrid();mbDraw()}},2500)}
@@ -19025,6 +19066,46 @@ try{CZ.mb.d='Ocho canicas con física real en 5 circuitos 3D. Acierta la ganador
   czMaxF.mb=()=>320;C10SHOW.mb=C10UPD.mb=mbUI;czRenderHub()}catch(e){}
 /* que el 3D se monte una sola vez aunque lo pidan dos sitios a la vez */
 {const _en=mb3Ensure;let busyP=null;mb3Ensure=function(){if(MB3.el)return Promise.resolve(MB3.ok);if(busyP)return busyP;busyP=_en.apply(this,arguments).finally(()=>{busyP=null});return busyP}}
+/* ---------- obstáculos en 3D ---------- */
+function mb3SP(sc,L,s,x,lift){const u=Math.max(.0005,Math.min(.9995,MB3_U0+(MB3_U1-MB3_U0)*s/L)),f=mb3Frame(sc.curve,u);return{f,q:f.p.clone().addScaledVector(f.side,x).addScaledVector(f.up,mb3H(x/MB3_HW)+(lift||0))}}
+function mb3Patch(sc,L,s0,s1,x0,x1,mat,liftFn){const ns=10,nx=8,pos=[],uv=[],idx=[];for(let i=0;i<=ns;i++)for(let j=0;j<=nx;j++){const s=s0+(s1-s0)*i/ns,x=x0+(x1-x0)*j/nx;const {q}=mb3SP(sc,L,s,x,(liftFn?liftFn(i/ns,j/nx):0)+.03);pos.push(q.x,q.y,q.z);uv.push(j/nx,i/ns)}
+  for(let i=0;i<ns;i++)for(let j=0;j<nx;j++){const a=i*(nx+1)+j,b=a+nx+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;return m}
+let MB3_OT=null;
+function mb3ObsTex(){if(MB3_OT)return MB3_OT;
+  const arrow=mb3Tex(128,128,(g,w,h)=>{g.fillStyle='#003a4a';g.fillRect(0,0,w,h);g.fillStyle='#00f0ff';for(let k=0;k<2;k++){g.beginPath();const y=k*64+8;g.moveTo(20,y+40);g.lineTo(64,y);g.lineTo(108,y+40);g.lineTo(88,y+40);g.lineTo(64,y+18);g.lineTo(40,y+40);g.fill()}},true);
+  const stripes=mb3Tex(128,128,(g,w,h)=>{g.fillStyle='#ffd600';g.fillRect(0,0,w,h);g.fillStyle='#111';for(let i=-4;i<8;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32+16,0);g.lineTo(i*32+16+h,h);g.lineTo(i*32+h,h);g.fill()}},true);
+  const hole=mb3Tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,10,64,64,70);gr.addColorStop(0,'#000');gr.addColorStop(.75,'#050505');gr.addColorStop(1,'#ff6a00');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+  return MB3_OT={arrow,stripes,hole}}
+function mb3ObsBuild(sc,obs,L){if(sc.obsG){sc.S3.remove(sc.obsG);sc.obsG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}sc.fx=(sc.fxBase||(sc.fxBase=sc.fx.slice())).slice();MB3.fx=sc.fx;
+  const G=new THREE.Group();sc.obsG=G;sc.S3.add(G);const T=mb3ObsTex(),HW=MB3_HW;
+  const metal=new THREE.MeshStandardMaterial({color:'#9aa3b5',metalness:.85,roughness:.25}),red=new THREE.MeshStandardMaterial({color:'#e8132f',roughness:.35,metalness:.2});
+  for(const o of obs){
+    if(o.t==='turbo'){const m=new THREE.MeshStandardMaterial({map:T.arrow.clone(),emissive:'#00e0ff',emissiveMap:T.arrow,emissiveIntensity:1.4,transparent:true,opacity:.95});m.map.needsUpdate=true;m.map.repeat.set(1,2);const p=mb3Patch(sc,L,o.s0,o.s0+o.len,o.x0,o.x1,m);G.add(p);sc.fx.push(t=>{m.map.offset.y=-t*2;if(m.emissiveMap)m.emissiveMap.offset.y=-t*2})}
+    else if(o.t==='hole'){const m=new THREE.MeshBasicMaterial({map:T.hole});G.add(mb3Patch(sc,L,o.s0,o.s0+o.len,o.x0,o.x1,m))}
+    else if(o.t==='ramp'){const m=new THREE.MeshStandardMaterial({map:T.stripes,roughness:.5});G.add(mb3Patch(sc,L,o.s0,o.s0+o.len,-HW*1.05,HW*1.05,m,(a)=>a*.55))}
+    else if(o.t==='spikes'){const n=[];for(let ss=o.s0+.2;ss<o.s0+o.len;ss+=.45)for(let xx=o.x0+.2;xx<o.x1;xx+=.45)n.push([ss,xx]);const im=new THREE.InstancedMesh(new THREE.ConeGeometry(.16,.55,6),metal,n.length);const M4=new THREE.Matrix4(),Q=new THREE.Quaternion();
+      n.forEach(([ss,xx],k)=>{const {f,q}=mb3SP(sc,L,ss,xx,.27);Q.setFromUnitVectors(new THREE.Vector3(0,1,0),f.up);M4.compose(q,Q,new THREE.Vector3(1,1,1));im.setMatrixAt(k,M4)});im.castShadow=true;G.add(im);
+      const warn=new THREE.MeshStandardMaterial({color:'#e8132f',emissive:'#ff0020',emissiveIntensity:.6,transparent:true,opacity:.55});G.add(mb3Patch(sc,L,o.s0-.2,o.s0+o.len+.2,o.x0,o.x1,warn))}
+    else if(o.t==='bump'){const {f,q}=mb3SP(sc,L,o.s0,o.x0,0);const b=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.9,20),new THREE.MeshStandardMaterial({color:'#ff3dc8',emissive:'#ff3dc8',emissiveIntensity:.7,roughness:.3}));b.position.copy(q).addScaledVector(f.up,.45);b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),f.up);b.castShadow=true;G.add(b);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff',emissiveIntensity:1}));ring.position.copy(q).addScaledVector(f.up,.92);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),f.up);G.add(ring);sc.fx.push(t=>{ring.scale.setScalar(1+Math.sin(t*6+o.s0)*.12)})}
+    else if(o.t==='hammer'){const {f}=mb3SP(sc,L,o.s0,0,0);const top=f.p.clone().addScaledVector(f.up,5.6);
+      [-1,1].forEach(sd=>{const base=f.p.clone().addScaledVector(f.side,sd*HW*1.4);const post=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,6.2,10),metal);post.position.copy(base).addScaledVector(f.up,2.9);post.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),f.up);post.castShadow=true;G.add(post)});
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(HW*2.9,.3,.3),red);beam.position.copy(top);beam.lookAt(top.clone().add(f.t));beam.castShadow=true;G.add(beam);
+      const arm=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1,8),metal),head=new THREE.Group();const hc=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.3,18),red);hc.rotation.x=Math.PI/2;head.add(hc);[-1,1].forEach(k=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.12,18),metal);cap.rotation.x=Math.PI/2;cap.position.z=k*.62;head.add(cap)});
+      arm.castShadow=head.castShadow=hc.castShadow=true;G.add(arm);G.add(head);
+      const upd=t=>{const st=(MB3.run||MB3.replay)&&MB3.simT!=null?MB3.simT:t;const xh=HW*.92*Math.sin(o.w*st+o.ph);const {q}=mb3SP(sc,L,o.s0,xh,.55);head.position.copy(q);head.lookAt(q.clone().add(f.t));
+        const d=q.clone().sub(top),len=d.length();arm.position.copy(top).addScaledVector(d,.5);arm.scale.set(1,len,1);arm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};upd(0);sc.fx.push(upd)}}}
+/* ---------- contador de las que se caen ---------- */
+{const _h=mb3Hud;mb3Hud=function(){const r=_h.apply(this,arguments);try{const el=MB3.el&&MB3.el.querySelector('.mb3pos');if(!el)return r;const D=MB3.dead||[];
+    el.querySelectorAll('span').forEach(sp=>{const nm=sp.textContent.replace(/^\d+º/,'').trim();const i=MB_C.findIndex(c=>c[0]===nm);if(i>=0&&D[i]>0)sp.insertAdjacentHTML('beforeend',` <em class="mb3dd">💀 ${Math.ceil(D[i])}</em>`)});
+    let cd=MB3.el.querySelector('.mb3cd');if(!cd){cd=document.createElement('div');cd.className='mb3cd';MB3.el.appendChild(cd)}
+    const mine=mbMine().filter(i=>D[i]>0);cd.innerHTML=mine.map(i=>`<span style="--c:${MB_C[i][1]}">💀 ¡Tu ${MB_C[i][0]} se ha caído! Vuelve en <b>${Math.ceil(D[i])}</b></span>`).join('');cd.classList.toggle('on',mine.length>0)}catch(_){}return r}}
+/* el contador se actualiza a menudo mientras corren */
+setInterval(()=>{if(MB3.run&&MB3.el&&(MB3.dead||[]).some(d=>d>0))mb3Hud()},150);
+/* 2D: las que se caen salen en gris con su cuenta atrás */
+{const _d=mbDraw;mbDraw=function(){_d.apply(this,arguments);const cv=$('#mbCv');if(!cv||!MB3.dead)return;const g=cv.getContext('2d');MB_C.forEach(([n,c],i)=>{const d=MB3.dead[i];if(!(d>0))return;const u=Math.max(0,Math.min(1,MB.p[i]||0)),x=24+u*300,y=145+((MB3.lat&&MB3.lat[i])||0)/MB3_HW*105;
+  g.fillStyle='#000a';g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle='#fff';g.font='900 12px Arial';g.textAlign='center';g.fillText('💀'+Math.ceil(d),x,y-14);g.textAlign='left'})}}
 })();
 </script>
 
