@@ -13,7 +13,7 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-13-0210">
+<meta name="app-version" content="2026-12-13-0300">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
@@ -3494,6 +3494,8 @@ body.lite .rwrays{animation:none}
 .mb3pos i{width:15px;height:15px;border-width:2px}
 .mb3pos span.me{outline:3px solid #ffd600;background:#3a2f00e6}
 @media (max-width:420px){.mb3pos{top:40px;gap:3px}.mb3pos span{font-size:12.5px;padding:3px 10px 3px 6px}.mb3pos b{font-size:15px;min-width:20px}.mb3pos i{width:13px;height:13px}}
+/* 2026-12-13: prueba de sonidos en Ajustes */
+.sndt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.sndt .btn{justify-content:flex-start;gap:6px;white-space:normal;text-align:left;line-height:1.1;font-size:12.5px;min-width:0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7789,6 +7791,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-13-d',t:'🔊 Sonidos nuevos',items:[['🔊','Todos los sonidos, rehechos','Botones, monedas, compras, premios, niveles, mensajes y regalos suenan ahora como campanitas con un poco de eco, y los de perder ya no rascan. Todo el juego suena más suave y sin chasquidos.','new','#3f9bff'],['🎧','Prueba los sonidos','En Ajustes tienes botones para escuchar cada sonido.','new','#ffd600']]},
  {v:'2026-12-13-c',t:'⭐ El Pase, en su propio menú',items:[['⭐','El Pase de temporada tiene su menú','Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','new','#ff7ad9'],['🎁','Premios con dibujo','Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','new','#ffd600'],['🔮','Canicas un poco más rápidas','Cada carrera dura unos 15 segundos y la clasificación de la carrera se ve más grande.','imp','#3f9bff'],['🔧','Arreglos','Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','fix','#14e08a']]},
  {v:'2026-12-13-b',t:'📷 Canicas: más lentas y siempre ves la tuya',items:[['📷','La cámara sigue a tu canica','Carreras más lentas y más cortas para ver bien los choques. La cámara sigue a tu canica (con un aro de su color) o al líder con el botón 📷. El aviso de caída dura más y la repetición se ve desde la meta.','imp','#3f9bff']]},
  {v:'2026-12-13-a',t:'🔨 Obstáculos en las canicas',items:[['🔨','Turbos, rampas, agujeros, pinchos y martillos','Cada carrera trae obstáculos distintos. Si una canica se cae, reaparece a los pocos segundos un poco más atrás; si es la tuya, te sale una cuenta atrás. Ya no gana siempre la que va primera.','new','#ff6a00']]},
@@ -16981,6 +16984,7 @@ try{i18nAdd([['🔨 Obstáculos en las canicas','🔨 Obstacles in the marble ra
 try{i18nAdd([['📷 Canicas: más lentas y siempre ves la tuya','📷 Marbles: slower and you always see yours','📷 Billes : plus lentes et tu vois toujours la tienne','📷 Berlindes: mais lentos e vês sempre o teu'],['La cámara sigue a tu canica','The camera follows your marble','La caméra suit ta bille','A câmara segue o teu berlinde'],['Carreras más lentas y más cortas para ver bien los choques. La cámara sigue a tu canica (con un aro de su color) o al líder con el botón 📷. El aviso de caída dura más y la repetición se ve desde la meta.','Slower, shorter races so you can see the crashes. The camera follows your marble (with a ring in its colour) or the leader with the 📷 button. The fall warning lasts longer and the replay is shown from the finish line.','Courses plus lentes et plus courtes pour bien voir les chocs. La caméra suit ta bille (avec un anneau de sa couleur) ou la première avec le bouton 📷. L\'avis de chute dure plus et le ralenti se voit depuis l\'arrivée.','Corridas mais lentas e mais curtas para ver bem os choques. A câmara segue o teu berlinde (com um aro da cor dele) ou o líder com o botão 📷. O aviso de queda dura mais e a repetição vê-se a partir da meta.']])}catch(e){}
 try{i18nAdd([['⭐ El Pase, en su propio menú','⭐ The Pass gets its own menu','⭐ Le Passe a son propre menu','⭐ O Passe no seu próprio menu'],['El Pase de temporada tiene su menú','The Season pass has its own menu','Le Passe de saison a son menu','O Passe de temporada tem o seu menu'],['Premios con dibujo','Rewards with pictures','Récompenses illustrées','Prémios com desenho'],['Canicas un poco más rápidas','Slightly faster marbles','Billes un peu plus rapides','Berlindes um pouco mais rápidos'],['Arreglos','Fixes','Corrections','Correções'],['Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','It\'s now in the menu next to Home: your level ring, this month\'s exclusive rewards, the 50 levels on a path, weekly challenges and how to earn stars.','Il est maintenant dans le menu à côté d\'Accueil : ton niveau en anneau, les récompenses exclusives du mois, les 50 niveaux sur un chemin, les défis de la semaine et comment gagner des étoiles.','Agora está no menu, ao lado de Início: o teu nível num anel, os prémios exclusivos do mês, os 50 níveis num caminho, os desafios da semana e como ganhar estrelas.'],['Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','When you claim something (pass, missions, wheels, Advent, challenges) a window shows a picture of what you get: coins, packs, stars, frames, colours or titles.','Quand tu récupères quelque chose (passe, missions, roues, Avent, défis), une fenêtre montre le dessin de ce que tu gagnes : pièces, paquets, étoiles, cadres, couleurs ou titres.','Ao receber algo (passe, missões, roletas, Advento, desafios) aparece uma janela com o desenho do que ganhas: moedas, saquetas, estrelas, molduras, cores ou títulos.'],['Cada carrera dura unos 15 segundos y la clasificación de la carrera se ve más grande.','Each race lasts about 15 seconds and the race standings are bigger.','Chaque course dure environ 15 secondes et le classement de la course est plus grand.','Cada corrida dura uns 15 segundos e a classificação da corrida está maior.'],['Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','Gifts flying across the screen no longer use Halloween colours and long Rebirth buttons no longer overflow.','Les cadeaux qui traversent l\'écran n\'ont plus les couleurs d\'Halloween et les longs boutons de Renaissance ne débordent plus.','Os presentes que atravessam o ecrã já não têm cor de Halloween e os botões longos de Renascer já não saem fora.']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Dónde está el Pase de temporada?'))FAQ.unshift(['¿Dónde está el Pase de temporada?','Tiene su propio menú: el botón ⭐ Pase, justo al lado de Inicio. Ahí ves tu nivel, los premios exclusivos del mes, los 50 niveles, los retos de la semana y cómo ganar estrellas. Cuando tienes premios por cobrar sale un aviso amarillo en el botón.'])}catch(e){}
+try{i18nAdd([['🔊 Sonidos nuevos','🔊 New sounds','🔊 Nouveaux sons','🔊 Sons novos'],['Todos los sonidos, rehechos','Every sound, remade','Tous les sons refaits','Todos os sons refeitos'],['Prueba los sonidos','Try the sounds','Essaie les sons','Experimenta os sons'],['Botones, monedas, compras, premios, niveles, mensajes y regalos suenan ahora como campanitas con un poco de eco, y los de perder ya no rascan. Todo el juego suena más suave y sin chasquidos.','Buttons, coins, purchases, prizes, levels, messages and gifts now sound like little bells with a touch of echo, and losing sounds no longer scratch. The whole game sounds smoother, with no clicks.','Boutons, pièces, achats, gains, niveaux, messages et cadeaux sonnent maintenant comme des clochettes avec un peu d\'écho, et les sons de défaite ne grattent plus. Tout le jeu sonne plus doux, sans clics.','Botões, moedas, compras, prémios, níveis, mensagens e presentes soam agora como sininhos com um pouco de eco, e os de perder já não arranham. Todo o jogo soa mais suave e sem estalidos.'],['En Ajustes tienes botones para escuchar cada sonido.','In Settings there are buttons to hear each sound.','Dans Réglages, des boutons te permettent d\'écouter chaque son.','Em Definições tens botões para ouvir cada som.']])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -19377,6 +19381,68 @@ psCard=function(){const home=$('#v-inicio');if(!home)return;let c=$('#psCard');
 try{i18nAdd([['Pase de temporada','Season pass','Passe de saison','Passe de temporada'],['Pase','Pass','Passe','Passe'],['🏆 Premios exclusivos de esta temporada','🏆 Exclusive rewards this season','🏆 Récompenses exclusives de la saison','🏆 Prémios exclusivos desta temporada'],['🛤️ Los 50 niveles','🛤️ The 50 levels','🛤️ Les 50 niveaux','🛤️ Os 50 níveis'],['📅 Retos de la semana','📅 Weekly challenges','📅 Défis de la semaine','📅 Desafios da semana'],['Se renuevan cada lunes','New ones every Monday','Renouvelés chaque lundi','Renovam-se à segunda-feira'],['✨ Cómo ganar ⭐','✨ How to earn ⭐','✨ Comment gagner des ⭐','✨ Como ganhar ⭐'],['Mi nivel','My level','Mon niveau','O meu nível'],['Cobrar','Claim','Récupérer','Receber'],['¡Genial!','Great!','Génial !','Fixe!'],['¡Premios cobrados!','Rewards claimed!','Récompenses récupérées !','Prémios recebidos!'],['¡Reto cumplido!','Challenge done!','Défi réussi !','Desafio cumprido!'],['¡Misión cobrada!','Mission claimed!','Mission récupérée !','Missão recebida!'],['Abrir el pase ▶','Open the pass ▶','Ouvrir le passe ▶','Abrir o passe ▶'],['Partida en Juegos','Game in Games','Partie dans Jeux','Partida em Jogos'],['Victoria en el casino','Casino win','Victoire au casino','Vitória no casino'],['Misión cobrada','Mission claimed','Mission récupérée','Missão recebida'],['Superar a un amigo','Beat a friend','Battre un ami','Superar um amigo'],['Cromo repetido','Duplicate sticker','Vignette en double','Cromo repetido']])}catch(_){}
 /* en el resto del juego: los premios se ven con su dibujo */
 {const _psAddR=psAdd;psAdd=function(n,why,free){const s=psSt(),b=psLvl(s);const r=_psAddR.apply(this,arguments);try{const a=psLvl(psSt());if(view==='pase')renderPase()}catch(_){}return r}}
+/* ===================== 2026-12-13: sonidos nuevos (motor con compresor, eco suave y envolventes sin chasquidos) ===================== */
+const SND={bus:null,wet:null,nb:null};
+function sndBus(){const a=ac();if(!a)return null;if(SND.bus&&SND.ctx===a)return SND.bus;try{SND.ctx=a;
+  const comp=a.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.2;
+  const master=a.createGain();master.gain.value=.9;master.connect(comp);comp.connect(a.destination);
+  if(!LOWEND&&!cfg('lite')){const cv=a.createConvolver(),len=Math.floor(a.sampleRate*1.1),ir=a.createBuffer(2,len,a.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}cv.buffer=ir;
+    const wet=a.createGain();wet.gain.value=.16;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;wet.connect(hp);hp.connect(cv);cv.connect(master);SND.wet=wet}
+  SND.bus=master}catch(e){SND.bus=a.destination}return SND.bus}
+function sndNoise(){const a=ac();if(!a)return null;if(SND.nb&&SND.nbc===a)return SND.nb;const len=a.sampleRate,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;SND.nb=b;SND.nbc=a;return b}
+/* una nota con envolvente suave; o={type,v,a(ataque),slide,delay,det(segunda voz desafinada),lp,wet(0-1),h(armónicos [mult,vol])} */
+function nt(f,d,o){if(S.muted)return;const a=ac(),bus=sndBus();if(!a||!bus)return;o=o||{};try{const t=a.currentTime+(o.delay||0),vol=(o.v==null?.06:o.v)*cfg('vol');if(vol<=0)return;
+  const g=a.createGain(),at=Math.min(o.a==null?.006:o.a,d*.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  let out=g;if(o.lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(o.lp,t);if(o.lpEnd)fl.frequency.exponentialRampToValueAtTime(o.lpEnd,t+d);fl.Q.value=o.q||.7;g.connect(fl);out=fl}
+  out.connect(bus);if(SND.wet&&o.wet!==0){const s=a.createGain();s.gain.value=o.wet==null?.6:o.wet;out.connect(s);s.connect(SND.wet)}
+  const voices=[[1,1]].concat(o.h||[]);voices.forEach(([m,hv],k)=>{const osc=a.createOscillator();osc.type=k?'sine':(o.type||'sine');osc.frequency.setValueAtTime(f*m,t);
+    if(o.slide)osc.frequency.exponentialRampToValueAtTime(Math.max(30,(f+o.slide)*m),t+d*(o.sl||1));let gg=null;if(hv!==1){gg=a.createGain();gg.gain.setValueAtTime(hv,t);gg.gain.exponentialRampToValueAtTime(.001,t+d*.6);osc.connect(gg);gg.connect(g)}else osc.connect(g);
+    osc.start(t);osc.stop(t+d+.05)});
+  if(o.det){const o2=a.createOscillator();o2.type=o.type||'sine';o2.frequency.setValueAtTime(f,t);o2.detune.value=o.det;if(o.slide)o2.frequency.exponentialRampToValueAtTime(Math.max(30,f+o.slide),t+d*(o.sl||1));o2.connect(g);o2.start(t);o2.stop(t+d+.05)}}catch(e){}}
+/* ruido filtrado (golpes, soplidos, caja registradora) */
+function nz(d,o){if(S.muted)return;const a=ac(),bus=sndBus(),b=sndNoise();if(!a||!bus||!b)return;o=o||{};try{const t=a.currentTime+(o.delay||0),vol=(o.v==null?.05:o.v)*cfg('vol');
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.fEnd)f.frequency.exponentialRampToValueAtTime(o.fEnd,t+d);f.Q.value=o.q||1;
+  const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(o.a||.004));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(bus);
+  if(SND.wet&&o.wet){const w=a.createGain();w.gain.value=o.wet;g.connect(w);w.connect(SND.wet)}s.start(t,Math.random()*.5);s.stop(t+d+.05)}catch(e){}}
+/* campana: fundamental + armónicos que se apagan antes */
+const bell=(f,d,v,delay,wet)=>nt(f,d||.6,{type:'sine',v:v||.05,a:.003,delay,wet:wet==null?.8:wet,h:[[2,.45],[3,.18],[4.2,.08]]});
+/* el tono de siempre ahora es más suave: ataque sin chasquido y filtro para que el cuadrado y el diente de sierra no rasquen */
+tone=function(f,d=.08,type='square',v=.05,slide=0,delay=0){const harsh=type==='square'||type==='sawtooth';
+  nt(f,Math.max(.03,d),{type,v:harsh?v*.85:v,slide,delay,a:Math.min(.008,d*.25),lp:harsh?Math.min(9000,Math.max(900,f*4.5)):0,wet:d>.15?.5:.25})};
+Object.assign(SFX,{
+  tick:()=>{nt(2200,.03,{type:'sine',v:.03,slide:-700,wet:0});nz(.02,{f:4000,q:2,v:.012})},
+  click:()=>{nt(520,.07,{type:'sine',v:.11,slide:380,wet:.2});nt(1560,.04,{type:'triangle',v:.025,wet:0})},
+  pop:()=>{nt(280,.12,{type:'sine',v:.13,slide:640,sl:.6,wet:.3})},
+  coin:()=>{bell(1976,.35,.035,0);bell(2637,.55,.04,.065);nt(5274,.12,{v:.008,delay:.07,wet:.5})},
+  buy:()=>{nz(.05,{f:2500,q:.8,v:.05});nt(150,.06,{type:'triangle',v:.05,slide:-60,wet:0});bell(1319,.4,.04,.05);bell(1760,.6,.04,.11);bell(2637,.5,.02,.17)},
+  win:()=>{[523,659,784,1047].forEach((f,i)=>bell(f,.55,.045,i*.085));nt(1047,.6,{type:'triangle',v:.03,delay:.34,det:8,wet:.7});[2093,2637,3136].forEach((f,i)=>nt(f,.15,{v:.012,delay:.4+i*.05}))},
+  big:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>bell(f,.6,.045,i*.075));[523,659,784].forEach(f=>nt(f,1.1,{type:'sawtooth',v:.022,a:.05,delay:.45,lp:2200,lpEnd:900,det:10,wet:.8}));
+    for(let i=0;i<8;i++)nt(2000+Math.random()*2500,.12,{v:.012,delay:.5+i*.06})},
+  lose:()=>{nt(392,.28,{type:'triangle',v:.06,slide:-40,lp:1600,wet:.4});nt(311,.5,{type:'triangle',v:.06,slide:-90,delay:.24,lp:1200,lpEnd:500,wet:.5})},
+  hit:()=>{nt(150,.22,{type:'sine',v:.17,slide:-100,wet:.2});nz(.09,{ft:'lowpass',f:900,v:.06})},
+  flap:()=>{nz(.12,{f:600,fEnd:1800,q:1.5,v:.1});nt(420,.07,{type:'sine',v:.06,slide:260,wet:0})},
+  level:()=>{[784,988,1175,1568].forEach((f,i)=>bell(f,.5,.04,i*.065));nt(2093,.5,{v:.015,delay:.3})},
+  lvlup:()=>{[392,523,659,784,1047].forEach((f,i)=>bell(f,.55,.045,i*.07));[523,659,784,1047].forEach(f=>nt(f,1,{type:'triangle',v:.018,a:.04,delay:.38,det:7,wet:.8}))},
+  msg:()=>{bell(1175,.35,.045,0,.5);bell(1568,.5,.045,.09,.5)},
+  gift:()=>{[784,988,1175,1568,2093].forEach((f,i)=>bell(f,.45,.035,i*.06));nz(.3,{f:6000,q:.6,v:.012,delay:.1,wet:.6})},
+  upd:()=>{bell(523,.4,.05);bell(784,.4,.05,.12);bell(1047,.7,.05,.24)},
+  jackpot:()=>{for(let i=0;i<10;i++)bell(i%2?1319:1568,.3,.03,i*.06,.4);[523,659,784,1047,1568].forEach((f,i)=>bell(f,.9,.045,.62+i*.08));
+    [523,784,1047].forEach(f=>nt(f,1.4,{type:'sawtooth',v:.02,a:.06,delay:.9,lp:2400,lpEnd:800,det:12,wet:.9}))},
+  evento:()=>{[220,330,440].forEach((f,i)=>nt(f,.3,{type:'sawtooth',v:.03,delay:i*.16,lp:1400,wet:.6}));bell(880,.9,.05,.5)},
+  cjtick:()=>{nt(1100+Math.random()*300,.025,{type:'triangle',v:.025,wet:0});nz(.015,{f:5000,q:3,v:.008})},
+  cjopen:()=>{nz(.25,{f:400,fEnd:3000,q:1.2,v:.05});nt(220,.25,{type:'triangle',v:.05,slide:300,wet:.4})},
+  upspin:()=>nt(300,.06,{type:'triangle',v:.035,slide:220,wet:0}),
+  upwin:()=>[784,988,1175,1568].forEach((f,i)=>bell(f,.45,.045,i*.08)),
+  uplose:()=>{nt(330,.3,{type:'triangle',v:.06,slide:-150,lp:1500,wet:.3});nt(165,.5,{type:'triangle',v:.05,slide:-60,delay:.22,lp:900,wet:.4})},
+  vs:()=>{nz(.35,{f:300,fEnd:2500,q:1,v:.05});nt(180,.35,{type:'sawtooth',v:.035,slide:160,lp:1800,wet:.5});bell(720,.5,.04,.2)}});
+/* botón de prueba de sonidos en Ajustes */
+const SND_TEST=['click','coin','buy','win','big','lose','level','msg','gift','jackpot'];
+{const _raS=renderAjustes;renderAjustes=function(){const r=_raS.apply(this,arguments);try{const v=$('#v-ajustes');if(v&&!v.querySelector('#sndTest')){const p=document.createElement('div');p.className='panel';p.id='sndTest';
+  p.innerHTML='<h3>🔊 Prueba los sonidos</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Toca para escuchar cómo suena cada cosa. El volumen se cambia en esta misma página, en «Volumen».</p><div class="sndt">'+
+   [['click','👆','Botón'],['coin','🪙','Moneda'],['buy','🛍️','Comprar'],['win','🏆','Ganar'],['big','🎉','Premio gordo'],['lose','😢','Perder'],['level','⭐','Nivel'],['msg','💬','Mensaje'],['gift','🎁','Regalo'],['jackpot','💎','Bote']].map(x=>`<button class="btn alt sm" data-sndt="${x[0]}"><span class="emo">${x[1]}</span> ${x[2]}</button>`).join('')+'</div>';v.appendChild(p)}}catch(_){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sndt]');if(b){e.stopPropagation();sfx(b.dataset.sndt)}},true);
+try{i18nAdd([['🔊 Prueba los sonidos','🔊 Try the sounds','🔊 Essaie les sons','🔊 Experimenta os sons'],['Botón','Button','Bouton','Botão'],['Moneda','Coin','Pièce','Moeda'],['Comprar','Buy','Acheter','Comprar'],['Ganar','Win','Gagner','Ganhar'],['Premio gordo','Big prize','Gros lot','Prémio grande'],['Perder','Lose','Perdre','Perder'],['Nivel','Level','Niveau','Nível'],['Mensaje','Message','Message','Mensagem'],['Regalo','Gift','Cadeau','Presente'],['Bote','Jackpot','Jackpot','Jackpot']])}catch(_){}
 })();
 </script>
 
