@@ -13,9 +13,24 @@ d.onclick=function(){try{localStorage.setItem('vicio-arcade-v2-v','inicio')}catc
 <script>try{if(/[?&]v=\d/.test(location.search)){var q=location.search.replace(/[?&]v=\d+/,"").replace(/^&/,"?");history.replaceState(null,"",location.pathname+(q==="?"?"":q)+location.hash)}}catch(e){}</script>
 <title>Casinetori · Minijuegos, ligas y retos con amigos</title>
 <meta name="theme-color" content="#141416">
-<meta name="app-version" content="2026-12-14-1750">
+<meta name="app-version" content="2026-12-22-1830">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-<style>[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+<style>/* 2026-12-22: letras propias (antes venían de Google y el texto cambiaba de forma al llegar). Licencia OFL 1.1, en lib/fonts/ */
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:block;src:url(lib/fonts/anton.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:500 900;font-display:block;src:url(lib/fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:block;src:url(lib/fonts/dmmono.woff2) format("woff2")}
+/* pantalla de carga: se quita sola en cuanto está TODO puesto en su sitio (y, por si acaso, a los 6 s) */
+#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 80% at 50% 40%,#2b2540 0,#15141f 55%,#0c0b12 100%);color:#fff;animation:btFail .3s 6s forwards}
+#boot .bl{font:400 clamp(44px,13vw,84px)/.9 "Anton",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:center;text-shadow:0 5px 0 #000}#boot .bl b{color:#ffd600;font-weight:400}
+#boot .br{display:flex;gap:8px;padding:8px;border-radius:16px;background:linear-gradient(#ffe27a,#c98a12);box-shadow:0 0 0 4px #000,0 10px 30px #0009}
+#boot .br i{width:54px;height:64px;border-radius:9px;overflow:hidden;background:linear-gradient(#bbb,#fff 30%,#fff 70%,#aaa);box-shadow:inset 0 0 0 2px #000;display:block;position:relative}
+#boot .br i::before{content:"7\A★\A♦\A7\A★\A♦\A7";white-space:pre;position:absolute;left:0;right:0;top:0;text-align:center;font:400 46px/64px "Anton",Impact,sans-serif;color:#e8132f;animation:btSpin .5s linear infinite}
+#boot .br i:nth-child(2)::before{animation-duration:.42s;color:#1b7cff}#boot .br i:nth-child(3)::before{animation-duration:.36s;color:#12a150}
+#boot .bt{font:800 13px/1 "Archivo",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+@keyframes btSpin{to{transform:translateY(-192px)}}@keyframes btFail{to{opacity:0;visibility:hidden}}
+html.rdy #boot{animation:btOut .16s ease-out forwards;pointer-events:none}@keyframes btOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#boot .br i::before{animation:none}}
+[hidden]{display:none!important}html,body{margin:0}img{max-width:100%}#toasts{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:880px){#toasts{top:calc(var(--barh,64px) + 8px + env(safe-area-inset-top,0px));bottom:auto}}
 @media (max-width:880px){.nav .nb{font-size:9px;letter-spacing:0;min-width:0;overflow:hidden}.nav .nb .ico{width:36px}}
 @media (max-width:360px){.nav .nb{font-size:0}.nav .nb[aria-current="page"]{font-size:9px}}
@@ -3496,11 +3511,74 @@ body.lite .rwrays{animation:none}
 @media (max-width:420px){.mb3pos{top:40px;gap:3px}.mb3pos span{font-size:12.5px;padding:3px 10px 3px 6px}.mb3pos b{font-size:15px;min-width:20px}.mb3pos i{width:13px;height:13px}}
 /* 2026-12-13: prueba de sonidos en Ajustes */
 .sndt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.sndt .btn{justify-content:flex-start;gap:6px;white-space:normal;text-align:left;line-height:1.1;font-size:12.5px;min-width:0}
+/* 2026-12-22: menú de abajo del móvil con 6 botones: caben todos, sin cortarse */
+@media (max-width:880px){
+ #nav.nav5{overflow:hidden!important;display:flex!important;justify-content:space-between;gap:0;padding-left:4px!important;padding-right:4px!important}
+ #nav.nav5 .nb:not(.nbx):not([hidden]){flex:1 1 0!important;min-width:0!important;width:auto!important;padding:4px 1px!important;overflow:visible;font-size:clamp(8px,2.35vw,11px)!important;letter-spacing:-.1px!important}
+ #nav.nav5 .nb .ico{width:min(40px,10.4vw)!important}
+}
+/* la barra de eventos solo sale en Inicio (en lo demás hay una etiqueta flotante, que no empuja nada) y siempre ocupa lo mismo */
+body:not([data-v=inicio]) #evbar{display:none!important}
+body[data-v=inicio] #evbar,body[data-v=inicio] #evbar.evnext{min-height:58px!important;height:auto!important;box-sizing:border-box}
+@media (max-width:620px){body[data-v=inicio] #evbar,body[data-v=inicio] #evbar.evnext{min-height:66px!important}}
+/* ventana de Novedades: botones a lo ancho y cabecera que no se corta */
+.nt-head div{max-width:100%;box-sizing:border-box}.nt-head b{overflow-wrap:anywhere}
+.nt-foot .btn{flex:1 1 140px;justify-content:center;text-align:center}.nt-foot #ntOk{flex:1 1 100%}
+@media (max-width:480px){.nt-head{padding:12px}.nt-head b{font-size:28px}}
+/* ===== 2026-12-22: canicas — botones de apuesta nuevos y pantalla de carga ===== */
+.ball{display:block;border-radius:50%;background:url(img/covers/canicas-bolas.webp) calc(var(--k)*100%/7) 0/800% 100% no-repeat}
+#mbBets.mbxw{display:block!important;margin:0 0 10px}
+.mbx-h{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font:900 14px/1.15 var(--f-b);color:var(--fg)}
+.mbx-h i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sun);color:#111;font:400 14px/1 var(--f-d);font-style:normal}
+.mbx-h span{flex:1;min-width:0}
+.mbx-r{flex:none;margin-left:auto;padding:6px 10px;border-radius:99px;border:2px solid var(--line);background:var(--card2);color:var(--fg);font:800 12px/1 var(--f-b);cursor:pointer;touch-action:manipulation}
+.mbx-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mbx-b{--a:#ffd23d;--b:#d98200;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:0 8px;padding:9px 9px 8px;text-align:left;border-radius:14px;border:2.5px solid #000;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(160deg,#343949,#20232e);box-shadow:inset 0 2px 0 #ffffff1f,0 4px 0 #000;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.mbx-b.t-pod{--a:#6cc4ff;--b:#1d63d8}.mbx-b.t-exa{--a:#ff9a3d;--b:#e03a00}.mbx-b.t-tri{--a:#ff6ad5;--b:#8a18d8}
+.mbx-b .ic{grid-row:1/3;width:44px;height:44px;filter:drop-shadow(0 3px 0 #0007)}.mbx-b .ic svg{width:100%;height:100%;display:block}
+.mbx-b .tx{min-width:0}.mbx-b .tx b{display:block;font:400 17px/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
+.mbx-b .tx small{display:block;margin-top:2px;font:700 11px/1.15 var(--f-b);opacity:.78}
+.mbx-b em{grid-column:2;justify-self:start;margin-top:4px;font:400 15px/1 var(--f-d);font-style:normal;padding:3px 9px 2px;border-radius:99px;background:linear-gradient(180deg,var(--a),var(--b));color:#fff;text-shadow:0 1.5px 0 #0008;border:2px solid #000}
+.mbx-b[aria-pressed="true"]{background:linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 2px 0 #fff8,0 0 0 3px #fff,0 5px 0 3px #000}
+.mbx-b[aria-pressed="true"] .tx{text-shadow:0 1.5px 0 #000a}.mbx-b[aria-pressed="true"] .tx small{opacity:1}
+.mbx-b[aria-pressed="true"] em{background:#000;color:var(--sun)}
+.mbx-b:active,.mbx-m:active,.mbx-r:active,.mbx-x button:active{transform:translateY(3px) scale(.985)}
+.mbx-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mbx-m{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;border-radius:14px;border:2.5px solid #000;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--c) 26%,#2a2e3b),#1c1f29 75%);box-shadow:inset 0 2px 0 #ffffff1a,0 4px 0 #000;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.mbx-m .ball{width:min(48px,74%);aspect-ratio:1;filter:drop-shadow(0 4px 3px #000a)}
+.mbx-m b{font:800 11.5px/1.05 var(--f-b);white-space:nowrap;letter-spacing:-.2px;max-width:100%}
+.mbx-m u{position:absolute;top:-8px;right:-6px;min-width:26px;text-align:center;padding:3px 6px 2px;border-radius:99px;border:2px solid #000;background:var(--sun);color:#111;font:400 13px/1 var(--f-d);text-decoration:none}.mbx-m u:empty{display:none}
+.mbx-m[aria-pressed="true"]{background:radial-gradient(90% 80% at 50% 35%,color-mix(in srgb,var(--c) 80%,#fff),color-mix(in srgb,var(--c) 70%,#000));box-shadow:inset 0 2px 0 #fff8,0 0 0 3px #fff,0 5px 0 3px #000}
+.mbx-m[aria-pressed="true"] b{text-shadow:0 1.5px 0 #000,0 0 4px #000}
+@media (hover:hover){.mbx-b:hover,.mbx-m:hover{filter:brightness(1.13)}}
+.mbx .hit .ic,.mbx .hit .ball{animation:mbxHit .28s ease-out}@keyframes mbxHit{40%{transform:scale(1.18) rotate(-6deg)}}
+.mbx-s{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:14px;border:2px dashed #ffffff33;background:#0005}
+.mbx-s .sl{display:flex;gap:6px}.mbx-s .sl>span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.mbx-s .sl .ball{width:34px;height:34px}
+.mbx-s .sl .em{border:2px dashed #ffffff66}.mbx-s .sl .em i{font:400 13px/1 var(--f-d);font-style:normal;opacity:.75}
+.mbx-s .mbx-p{text-align:right;min-width:0}.mbx-s .mbx-p small{display:block;font:700 11px/1.1 var(--f-b);opacity:.75}.mbx-s .mbx-p b{font:400 22px/1.1 var(--f-d);color:var(--mint);overflow-wrap:anywhere}
+.mbx-x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mbx-x button{padding:9px 6px;border-radius:12px;border:2px solid #000;background:var(--card2);color:var(--fg);font:800 12.5px/1.1 var(--f-b);cursor:pointer;box-shadow:0 3px 0 #000;touch-action:manipulation}
+.mbx-x button[aria-pressed="true"]{background:var(--sun);color:#111}.mbx-x button:disabled{opacity:.42;cursor:default}
+#mbBets.next .mbx-h span::after{content:" · para la próxima";color:var(--sun)}
+/* la pantalla del juego tiene su tamaño desde el principio: no salta al llegar el 3D */
+.mb-stage:not(.is2d){position:relative;padding:0!important;display:block!important;min-height:0!important;overflow:hidden;aspect-ratio:10/9;max-height:62vh;width:100%}
+.mb-stage:not(.is2d) #mbCv{display:none!important}.mb-stage.is2d .mb3{display:none!important}.mb-stage.is2d.mb3on>canvas#mbCv{display:block}
+.mb-stage:not(.is2d) .mb3{position:absolute;inset:0;height:100%!important}
+.mbload{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;background:linear-gradient(#0007,#000a),url(img/covers/canicas.webp) center/cover;transition:opacity .28s}
+.mbload.out{opacity:0;pointer-events:none}.mbload b{font:400 22px/1 var(--f-d);letter-spacing:.03em;text-shadow:0 2px 0 #000}
+.mbl-b{display:flex;gap:10px}.mbl-b .ball{width:46px;height:46px;animation:mblB .7s ease-in-out var(--d) infinite alternate}@keyframes mblB{from{transform:translateY(8px) rotate(-20deg)}to{transform:translateY(-14px) rotate(25deg)}}
+@media (max-width:400px){.mbx-b{grid-template-columns:36px minmax(0,1fr);padding:8px 7px}.mbx-b .ic{width:36px;height:36px}.mbx-b .tx b{font-size:15px}.mbx-b .tx small{font-size:10px}.mbx-m b{font-size:10.5px}}
+.mb3next{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0b0d16e6;color:#fff;opacity:0;pointer-events:none;transition:opacity .22s}.mb3next.on{opacity:1;transition:opacity .1s}
+.mb3next small{font:800 12px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;opacity:.75}.mb3next b{font:400 clamp(24px,6vw,38px)/1.1 var(--f-d);text-shadow:0 3px 0 #000}
+.mb3pos .ball{flex:none;width:20px;height:20px}
+/* barra de apuesta en el móvil: lo que tienes no pisa el botón de sumar */
+@media (max-width:760px){.betbar{grid-template-columns:minmax(0,auto) minmax(0,1fr)!important}.betbar .bwal{min-width:0;justify-self:end;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;gap:1px;overflow-wrap:anywhere}.betbar .betin input{width:clamp(64px,20vw,110px)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&family=DM+Mono:wght@500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&family=DM+Mono:wght@500&display=swap"></noscript>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="lib/fonts/anton.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="lib/fonts/archivo.woff2" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=block">
 <style>
 /* Layout: consola de salón — menú lateral fijo (barra inferior en móvil), baldosas grandes de color plano, cada sala es su propia pantalla con botón de volver */
 :root{
@@ -5572,6 +5650,8 @@ html{scrollbar-gutter:stable}
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="bl">Casi<b>netori</b></div><div class="br"><i></i><i></i><i></i></div><div class="bt">Preparando la sala</div></div>
+<noscript><style>#boot{display:none!important}</style></noscript>
 <noscript><div style="max-width:640px;margin:24px auto;padding:20px;font:16px/1.5 system-ui,sans-serif;color:#f4f6ff;background:#1d2742;border-radius:12px"><h1 style="margin:0 0 8px;font-size:26px">Casinetori</h1><p style="margin:0">Minijuegos, ligas semanales y retos para competir con tus amigos. Todo con dinero de mentira: gratis y sin apuestas reales. Activa JavaScript para jugar.</p><p><a href="casino.html" style="color:#ffd600">Casino virtual</a> · <a href="trading.html" style="color:#ffd600">Simulador de trading</a> · <a href="ranking.html" style="color:#ffd600">Clasificación</a> · <a href="amigos.html" style="color:#ffd600">Jugar con amigos</a> · <a href="preguntas.html" style="color:#ffd600">Preguntas frecuentes</a> · <a href="guias/" style="color:#ffd600">Guías de cada juego</a></p></div></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -6087,6 +6167,31 @@ html{scrollbar-gutter:stable}
 <div id="bsod" hidden></div>
 <canvas id="fx"></canvas>
 
+<script>
+/* ===================== 2026-12-22: NADA PARPADEA =====================
+   Muchas tarjetas se repintan solas cada poco (setInterval). Antes se tiraban y se volvían a crear enteras aunque
+   no hubiera cambiado nada: parpadeos, saltos, animaciones que se repetían y botones que no respondían.
+   Ahora, cuando repinta un reloj, solo se cambia lo que de verdad es distinto (un número, un texto…). */
+(function(){
+  if(window.__calm||typeof WeakMap==='undefined'||typeof EventTarget==='undefined')return;
+  var T=0,TICK=0,SI=window.setInterval,P=Element.prototype,D=Object.getOwnPropertyDescriptor(P,'innerHTML'),EP=EventTarget.prototype,AE=EP.addEventListener,RE=EP.removeEventListener,LS=new WeakMap();
+  if(!D||!D.set)return;
+  function run(f,ctx,a){if(!T)TICK++;T++;try{return f.apply(ctx,a)}finally{T--}}
+  var C=window.__calm={n:0,on:function(){return T>0},wrap:function(f){return function(){return run(f,this,arguments)}},run:function(f){return run(f,null,[])},raw:function(el,h){D.set.call(el,h)}};
+  window.setInterval=function(f){if(typeof f!=='function')return SI.apply(window,arguments);var a=Array.prototype.slice.call(arguments);a[0]=C.wrap(f);return SI.apply(window,a)};
+  function same(a,b){return a.nodeType===b.nodeType&&a.nodeName===b.nodeName&&(a.nodeType!==1||(a.id||'')===(b.id||''))}
+  function attrs(l,r){var i,a,ra=r.attributes,la=l.attributes;for(i=0;i<ra.length;i++){a=ra[i];if(l.getAttribute(a.name)!==a.value)l.setAttribute(a.name,a.value)}
+    for(i=la.length-1;i>=0;i--){a=la[i];if(!r.hasAttribute(a.name))l.removeAttribute(a.name)}}
+  function kids(l,r){var x=l.firstChild,y=r.firstChild,nx,ny;while(y){ny=y.nextSibling;if(!x)l.appendChild(y);else{nx=x.nextSibling;if(same(x,y)){if(y.nodeType===1){attrs(x,y);if(x.firstChild||y.firstChild)kids(x,y)}else if(x.data!==y.data)x.data=y.data}else l.replaceChild(y,x);x=nx}y=ny}
+    while(x){nx=x.nextSibling;l.removeChild(x);x=nx}}
+  Object.defineProperty(P,'innerHTML',{configurable:true,enumerable:D.enumerable,get:D.get,set:function(h){
+    if(T>0&&h&&this.firstChild&&this.isConnected&&this.nodeName!=='TEMPLATE'&&this.nodeName!=='SCRIPT'&&this.nodeName!=='STYLE'){
+      try{var ref=this.cloneNode(false);D.set.call(ref,h);kids(this,ref);C.n++;return}catch(e){}}
+    D.set.call(this,h)}});
+  /* si un botón se conserva, su «al tocar» no se apunta dos veces */
+  EP.addEventListener=function(t,f,o){try{if(typeof f==='function'&&this&&this.nodeType===1){var m=LS.get(this);if(!m)LS.set(this,m={});var k=t+'|'+f,p=m[k];if(p&&T>0&&p.k!==TICK&&p.f!==f)RE.call(this,t,p.f,p.o);m[k]={f:f,o:o,k:TICK}}}catch(e){}return AE.call(this,t,f,o)};
+})();
+</script>
 <!-- ====== CONEXIÓN CON FIREBASE: pega aquí tu configuración ====== -->
 <script>
 window.FIREBASE_CONFIG = {
@@ -7791,6 +7896,7 @@ const _rme=renderMe;renderMe=function(){_rme();const v=$('#rkVit');if(v)v.innerH
 
 /* ---- Novedades ---- */
 const NOTES=[
+ {v:'2026-12-22-a',t:'⚡ Todo al instante',items:[['⚡','El juego ya no parpadea','Las tarjetas salen todas a la vez, nada empuja la pantalla ni aparece y desaparece, y los botones del casino responden siempre al primer toque.','new','#ffd600'],['🔮','Canicas: botones nuevos','Cada apuesta con su dibujo, canicas de verdad para elegir y lo que cobras si aciertas. Puedes preparar la siguiente apuesta mientras corren, ponerlas a velocidad x2 o saltar la carrera.','new','#ff3dc8'],['🎬','Entrada directa al 3D','Al abrir las canicas ya no sale el dibujo antiguo: ves la portada y enseguida la carrera.','new','#3f9bff'],['🔧','Más arreglos','El menú de abajo del móvil ya no corta «Competir», los eventos salen en una etiqueta que no mueve la pantalla y las canicas vuelven a funcionar en modo ahorro.','fix','#14e08a']]},
  {v:'2026-12-13-d',t:'🔊 Sonidos nuevos',items:[['🔊','Todos los sonidos, rehechos','Botones, monedas, compras, premios, niveles, mensajes y regalos suenan ahora como campanitas con un poco de eco, y los de perder ya no rascan. Todo el juego suena más suave y sin chasquidos.','new','#3f9bff'],['🎧','Prueba los sonidos','En Ajustes tienes botones para escuchar cada sonido.','new','#ffd600']]},
  {v:'2026-12-13-c',t:'⭐ El Pase, en su propio menú',items:[['⭐','El Pase de temporada tiene su menú','Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','new','#ff7ad9'],['🎁','Premios con dibujo','Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','new','#ffd600'],['🔮','Canicas un poco más rápidas','Cada carrera dura unos 15 segundos y la clasificación de la carrera se ve más grande.','imp','#3f9bff'],['🔧','Arreglos','Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','fix','#14e08a']]},
  {v:'2026-12-13-b',t:'📷 Canicas: más lentas y siempre ves la tuya',items:[['📷','La cámara sigue a tu canica','Carreras más lentas y más cortas para ver bien los choques. La cámara sigue a tu canica (con un aro de su color) o al líder con el botón 📷. El aviso de caída dura más y la repetición se ve desde la meta.','imp','#3f9bff']]},
@@ -7996,11 +8102,12 @@ const NOTES=[
  {v:'2026-10-02-d',t:'Arreglos',items:[['🛠️','Clasificación','Ya no sale «te ha pasado» al recargar.','fix','#3f7cff'],['🎡','Ruleta','Arreglado el contador de horas si el reloj iba adelantado.','fix','#ff4527']]},
  {v:'2026-10-02-c',t:'VAR y ajustes',items:[['📺','VAR en las carreras','Repetición a cámara lenta y foto finish.','new','#ff3b4f'],['⚙️','Ajustes','Volumen, avisos, modo ahorro y más.','new','#9c978e'],['🤝','Aviso de solicitudes','Sale arriba y se va solo.','new','#14e08a']]},
 ];
+const verFecha=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v||'');return m?(+m[3])+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m[2]-1]:String(v||'')};
 function openNotes(onlyNew){const prev=S.notesSeen||'';const list=onlyNew&&prev?NOTES.filter(n=>n.v>prev):NOTES;const main=list[0]||NOTES[0],rest=(onlyNew?[]:NOTES.slice(1));
   $('#modal').hidden=false;const mb=$('#mbox');mb.classList.remove('wide');mb.classList.add('notes');mb.onclick=null;
   const items=n=>n.items.map(([e,t,d,k,c])=>`<div class="nt-item"><span class="ni emo" style="--c:${c}">${e}</span><span><b>${esc(t)}<span class="tag ${k==='fix'?'fix':''}">${k==='fix'?'Arreglo':'Nuevo'}</span></b><span>${esc(d)}</span></span></div>`).join('');
-  mb.innerHTML=`<div class="nt-head"><div><small>Novedades · versión ${esc(main.v)}</small><b>${esc(main.t)}</b></div></div>
-   <div class="nt-body">${(onlyNew?list:[main]).map(items).join('')}${rest.length?rest.map(n=>`<p class="nt-old">${esc(n.t)} · ${esc(n.v)}</p>`+items(n)).join(''):''}</div>
+  mb.innerHTML=`<div class="nt-head"><div><small>Novedades · ${esc(verFecha(main.v))}</small><b>${esc(main.t)}</b></div></div>
+   <div class="nt-body">${(onlyNew?list:[main]).map(items).join('')}${rest.length?rest.map(n=>`<p class="nt-old">${esc(n.t)} · ${esc(verFecha(n.v))}</p>`+items(n)).join(''):''}</div>
    <div class="nt-foot"><button class="btn big" id="ntOk">¡A jugar!</button>${onlyNew?'<button class="btn alt" id="ntAll">Ver todas</button>':''}</div>`;
   $('#ntOk').onclick=()=>{$('#modal').hidden=true;mb.classList.remove('notes')};const a=$('#ntAll');if(a)a.onclick=()=>openNotes(false);
   S.notesSeen=NOTES[0].v;save()}
@@ -8317,7 +8424,7 @@ $('#updGo').addEventListener('click',()=>hardUpdate($('#updGo')));
 $('#updX').addEventListener('click',()=>{$('#updBar').hidden=true;$('#updMini').hidden=false;setBarH()});
 $('#updMini').addEventListener('click',()=>{$('#updGo').click()});
 setInterval(checkUpdate,600000);setTimeout(checkUpdate,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
-if(S.name&&(S.notesSeen||'')<NOTES[0].v)setTimeout(()=>{if($('#modal').hidden)openNotes(true)},1800);S.seenVer=APP_VER;
+if(S.name&&(S.notesSeen||'')<NOTES[0].v)setTimeout(()=>{if($('#modal').hidden)openNotes(true)},1300);S.seenVer=APP_VER;
 
 /* ================= BUCLE GENERAL ================= */
 let lastT=performance.now(),acc=0;
@@ -12132,7 +12239,7 @@ function evRender(){const el=$('#evbar');if(!el)return;const e=curEv();if(!e){el
   if(e.type==='gift'){extra=(S.evGift===e.id)?'<small>Ya has recogido tu regalo ✔</small>':`<button class="evbtn" id="evGift">🎁 Recoger</button>`}
   el.innerHTML=`<span class="eve">${T[0]}</span><span class="evt"><b>${esc(e.name||T[1])}</b><small>${esc(T[2])}</small>${e.type==='rain'?extra:''}</span>${e.type==='gift'?extra:''}<span class="num">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</span>`;
   const g=$('#evGift');if(g)g.onclick=()=>{if(S.evGift===e.id)return;S.evGift=e.id;const v=Math.max(5000,(S.lvl||1)*5000);give(v);save();sfx('big');confetti(160);troll((e&&e.auto?'🎁 REGALO SORPRESA':'🎁 REGALO DEL JEFE'),'+'+fmt(v)+' € para ti','#14e08a',true);evRender()};
-  if(evSeen!==e.id){evSeen=e.id;if(!(e.type==='x2'||e.type==='x3')||e.auto)setTimeout(()=>{try{sfx('evento');troll(T[0]+' '+String(e.name||T[1]).toUpperCase(),T[2],T[4],true)}catch(_){}},400)}}
+  if(evSeen!==e.id){evSeen=e.id;if(!(e.type==='x2'||e.type==='x3')||e.auto)setTimeout(()=>{try{if(performance.now()<12000||!$('#modal').hidden)return;sfx('evento');troll(T[0]+' '+String(e.name||T[1]).toUpperCase(),T[2],T[4],true)}catch(_){}},400)}}
 renderEvent=function(){evRender()};
 /* efectos que se notan cada segundo */
 setInterval(()=>{const e=curEv();try{evRender()}catch(_){}if(!e){rainStop();return}
@@ -12494,7 +12601,7 @@ const _rasBan=renderAdmSide;renderAdmSide=function(){const r=_rasBan.apply(this,
 function goGameRank(){go('arcade');setTimeout(()=>{const h=$('#arRankH');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},250)}
 const _rrGR=renderRank;renderRank=function(){const r=_rrGR.apply(this,arguments);try{const c=$('#rkCats');if(c&&!document.querySelector('.rkgames.inrk'))c.insertAdjacentHTML('beforebegin','<button type="button" class="rkgames inrk" id="rkGamesGo"><span class="e">🎮</span><span>Clasificación de cada minijuego<small>Snake, Dash, Pájaro, Memoria… por dificultad</small></span><span class="go">Ver ›</span></button>')}catch(e){}return r};
 document.addEventListener('click',e=>{if(e.target.closest('#rkGamesGo,#arGamesGo')){sfx('click');if(e.target.closest('#arGamesGo')){const h=$('#arRankH');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}else goGameRank()}});
-setInterval(()=>{if(view!=='arcade'||$('#arGamesGo')||document.querySelector('#v-arcade .gwrap:not([hidden])'))return;const v=$('#v-arcade');if(!v)return;const first=v.querySelector('.hub,.tiles,.ggrid,section,div');if(first)first.insertAdjacentHTML('beforebegin','<button type="button" class="rkgames" id="arGamesGo"><span class="e">🏆</span><span>Clasificación de los juegos<small>Mira quién va primero en cada minijuego</small></span><span class="go">Ver ↓</span></button>')},800);
+function arGamesBtn(){if(view!=='arcade'||$('#arGamesGo')||document.querySelector('#v-arcade .gwrap:not([hidden])'))return;const v=$('#v-arcade');if(!v)return;const first=v.querySelector('.hub,.tiles,.ggrid,section,div');if(first)first.insertAdjacentHTML('beforebegin','<button type="button" class="rkgames" id="arGamesGo"><span class="e">🏆</span><span>Clasificación de los juegos<small>Mira quién va primero en cada minijuego</small></span><span class="go">Ver ↓</span></button>')}setInterval(arGamesBtn,800);
 /* ===== 2026-10-06-j: los invitados (sin cuenta) se quedan fuera de todo lo online ===== */
 const isGuestP=p=>!!p&&p.acc==='a';
 refreshOnline=function(){const now=Date.now();NET.online=new Set([...NET.players.entries()].filter(([id,d])=>id!==NET.id&&now-(+d.t||0)<150000&&!isGuestP(d)&&!ADM.bans.has(id)).map(([id])=>id))};
@@ -14057,7 +14164,7 @@ function hwPumpkinBoom(){const d=rbLayer('rb-pk',5200);d.innerHTML='<span class=
 /* caras del evento en Tu perfil, y quitar del perfil lo de eventos que no tienes y ya terminó */
 {const _rpE=renderPerfil;renderPerfil=function(){const r=_rpE.apply(this,arguments);try{const live=seNow(),evIds=new Set();Object.entries(SE_COS).forEach(([k,o])=>Object.keys(o).forEach(id=>evIds.add(k+':'+id)));
   $$('#pfBody [data-set]').forEach(b=>{const key=b.dataset.set+':'+b.dataset.val;if(!evIds.has(key))return;const own=(S.cosOwn||[]).includes(key),lk=b.querySelector('.lk');
-    if(own){if(lk)lk.remove();b.insertAdjacentHTML('beforeend','<span class="lk xk sek">'+(/xm\d/.test(key)?'🎄':'🎃')+' 2026</span>')}else if(live&&!key.endsWith('king')){if(lk)lk.textContent=((live&&live.ico)||'🎃')+' Evento'}else b.remove()});
+    if(own){if(lk)lk.remove();b.insertAdjacentHTML('beforeend','<span class="lk xk sek">'+(/xm\d/.test(key)?'🎄':'🎃')+' 2026</span>')}else if(live&&key.split(':')[1].startsWith(live.id)&&!key.endsWith('king')){if(lk)lk.textContent=((live&&live.ico)||'🎃')+' Evento'}else b.remove()});
   const faces=Object.keys(SE_FACES).filter(a=>(S.evFaces||[]).includes(a)||(live&&SE_FACES[a]===live.id));const box=$('#pfBody .pfsec .opts');
   if(box&&faces.length)box.insertAdjacentHTML('beforeend',faces.map(a=>{const own=(S.evFaces||[]).includes(a);return`<button class="opt" data-set="av" data-val="${a}" aria-pressed="${S.av===a}" ${own?'':'disabled'}><span class="sw emo">${a}</span><span class="lk ${own?'xk sek':''}">${(SE_FACES[a]||'').startsWith('xm')?'🎄':'🎃'}${own?' 2026':' Evento'}</span></button>`}).join(''))}catch(_){}return r}}
 /* montar */
@@ -15254,6 +15361,7 @@ setInterval(walFit,700);addEventListener('resize',()=>setTimeout(walFit,60));
 
 /* efectos temporales: TODOS con contador a la vista (arriba a la derecha; en el móvil, abajo) */
 const BUFFS=[
+ ()=>{const e=curEv();if(!e||view==='inicio'||e.type==='casino')return null;const T=EVT[e.type];if(!T)return null;const r=e.type==='rain';return{k:'ev',ic:r&&RAINP.off?'▶️':r?'⏸️':T[0],n:r&&RAINP.off?'Lluvia parada':e.name||T[1],t:e.until-NOWS(),go:'inicio',h:T[2],c:T[4]+','+T[4],fn:r?()=>{const b=document.querySelector('[data-raintg]');if(b)b.click()}:null}},
  ()=>{const t=(+S.goldRush||0)-Date.now();return t>0&&{k:'gold',ic:'✨',n:'Doradas',t,go:'fabrica',h:'Salen monedas doradas en la fábrica cada pocos segundos',c:'#ffd600,#ff9d00'}},
  ()=>{const t=(+S.fabX2||0)-Date.now();return t>0&&{k:'fx2',ic:'🌈',n:'Clics x2',t,go:'fabrica',h:'Cada clic de la fábrica vale el doble',c:'#ff4fd8,#ffd600'}},
  ()=>{const n=+S.fabX5||0;return n>0&&{k:'fx5',ic:'🍀',n:'x5',cnt:n+' clics',go:'fabrica',h:'Tus próximos clics de la fábrica valen x5',c:'#14e08a,#b6ff3b'}},
@@ -15264,7 +15372,7 @@ function buffStack(){let st=$('#buffStack');if(!st){st=document.createElement('d
   ['multPill','fabPill'].forEach(id=>{const p=document.getElementById(id);if(p&&p.parentNode!==st)st.prepend(p)});
   const on=S.name?BUFFS.map(f=>{try{return f()}catch(e){return null}}).filter(Boolean):[];const keep=new Set(on.map(b=>'bf-'+b.k));
   st.querySelectorAll('.bpill').forEach(p=>{if(!keep.has(p.id))p.remove()});
-  on.forEach(b=>{let p=document.getElementById('bf-'+b.k);if(!p){p=document.createElement('button');p.type='button';p.id='bf-'+b.k;p.className='bpill'+(b.bad?' bad':'');p.style.setProperty('--bg','linear-gradient(135deg,'+b.c+')');p.title=b.h;p.onclick=()=>{try{sfx('click')}catch(_){}toast(b.ic+' '+b.n,b.h+(b.t?' · quedan '+bfT(b.t):''),'var(--sun)',b.ic);if(view!==b.go)go(b.go)};st.appendChild(p)}
+  on.forEach(b=>{let p=document.getElementById('bf-'+b.k);if(!p){p=document.createElement('button');p.type='button';p.id='bf-'+b.k;p.className='bpill'+(b.bad?' bad':'');p.style.setProperty('--bg','linear-gradient(135deg,'+b.c+')');p.title=b.h;p.onclick=()=>{const b=p._b;try{sfx('click')}catch(_){}if(b.fn){b.fn();return}toast(b.ic+' '+b.n,b.h+(b.t?' · quedan '+bfT(b.t):''),'var(--sun)',b.ic);if(view!==b.go)go(b.go)};st.appendChild(p)}p._b=b;
     const html=`<span class="bpi">${b.ic}</span><span class="bpl">${b.n}<b>${b.t?bfT(b.t):b.cnt}</b></span>`;if(p.dataset.h!==html){p.dataset.h=html;p.innerHTML=html}p.classList.toggle('low',!!b.t&&b.t<=15000)});
   st.hidden=!st.children.length}
 setInterval(()=>{try{buffStack()}catch(e){}},500);
@@ -16922,8 +17030,8 @@ function adsTextFix(){if(adsLive())return;const roots=[$('.main'),$('#modal')].f
 setInterval(adsTextFix,15000);setTimeout(adsTextFix,300);
 (function(){let q=0;const pend=new Set();
   const fixNode=n=>{const t=n.nodeValue;if(!t||!/anuncio/i.test(t))return;const p=n.parentElement;if(!p||p.closest('#v-ayuda,#v-admin,script,style,textarea,input'))return;let u=t;ADT.forEach(([re,to])=>{u=u.replace(re,to)});if(u!==t)n.nodeValue=u};
-  const run=()=>{q=0;mo.disconnect();try{pend.forEach(x=>{if(!x.isConnected)return;if(x.nodeType===3)fixNode(x);else{const w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fixNode(n)}})}catch(e){}pend.clear();obs()};
-  const mo=new MutationObserver(recs=>{if(adsLive())return;for(const r of recs){if(r.type==='characterData')pend.add(r.target);else r.addedNodes.forEach(n=>pend.add(n))}if(pend.size&&!q)q=requestAnimationFrame(run)});
+  const run=()=>{q=0;try{pend.forEach(x=>{if(!x.isConnected)return;if(x.nodeType===3)fixNode(x);else{const w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fixNode(n)}})}catch(e){}pend.clear();mo.takeRecords()};
+  const mo=new MutationObserver(recs=>{if(adsLive())return;for(const r of recs){if(r.type==='characterData')pend.add(r.target);else r.addedNodes.forEach(n=>pend.add(n))}if(pend.size)run()});
   const obs=()=>{[$('.main'),$('#modal')].forEach(r=>{if(r)mo.observe(r,{subtree:true,childList:true,characterData:true})})};obs()})();
 /* ===== 2026-11-02: en la liga salen también los que aún no han jugado esta semana (con 0 puntos), al final ===== */
 const LG_SEEN=30*864e5;
@@ -16987,6 +17095,8 @@ try{i18nAdd([['📷 Canicas: más lentas y siempre ves la tuya','📷 Marbles: s
 try{i18nAdd([['⭐ El Pase, en su propio menú','⭐ The Pass gets its own menu','⭐ Le Passe a son propre menu','⭐ O Passe no seu próprio menu'],['El Pase de temporada tiene su menú','The Season pass has its own menu','Le Passe de saison a son menu','O Passe de temporada tem o seu menu'],['Premios con dibujo','Rewards with pictures','Récompenses illustrées','Prémios com desenho'],['Canicas un poco más rápidas','Slightly faster marbles','Billes un peu plus rapides','Berlindes um pouco mais rápidos'],['Arreglos','Fixes','Corrections','Correções'],['Ahora está en el menú, junto a Inicio: tu nivel con un anillo, los premios exclusivos del mes, los 50 niveles en un camino, los retos de la semana y cómo ganar estrellas.','It\'s now in the menu next to Home: your level ring, this month\'s exclusive rewards, the 50 levels on a path, weekly challenges and how to earn stars.','Il est maintenant dans le menu à côté d\'Accueil : ton niveau en anneau, les récompenses exclusives du mois, les 50 niveaux sur un chemin, les défis de la semaine et comment gagner des étoiles.','Agora está no menu, ao lado de Início: o teu nível num anel, os prémios exclusivos do mês, os 50 níveis num caminho, os desafios da semana e como ganhar estrelas.'],['Al cobrar algo (pase, misiones, ruletas, Adviento, retos) sale una ventana con el dibujo de lo que te llevas: monedas, sobres, estrellas, marcos, colores o títulos.','When you claim something (pass, missions, wheels, Advent, challenges) a window shows a picture of what you get: coins, packs, stars, frames, colours or titles.','Quand tu récupères quelque chose (passe, missions, roues, Avent, défis), une fenêtre montre le dessin de ce que tu gagnes : pièces, paquets, étoiles, cadres, couleurs ou titres.','Ao receber algo (passe, missões, roletas, Advento, desafios) aparece uma janela com o desenho do que ganhas: moedas, saquetas, estrelas, molduras, cores ou títulos.'],['Cada carrera dura unos 15 segundos y la clasificación de la carrera se ve más grande.','Each race lasts about 15 seconds and the race standings are bigger.','Chaque course dure environ 15 secondes et le classement de la course est plus grand.','Cada corrida dura uns 15 segundos e a classificação da corrida está maior.'],['Los regalos que cruzan la pantalla ya no salen con color de Halloween y los botones largos de Renacer ya no se salen.','Gifts flying across the screen no longer use Halloween colours and long Rebirth buttons no longer overflow.','Les cadeaux qui traversent l\'écran n\'ont plus les couleurs d\'Halloween et les longs boutons de Renaissance ne débordent plus.','Os presentes que atravessam o ecrã já não têm cor de Halloween e os botões longos de Renascer já não saem fora.']])}catch(e){}
 try{if(!FAQ.some(x=>x[0]==='¿Dónde está el Pase de temporada?'))FAQ.unshift(['¿Dónde está el Pase de temporada?','Tiene su propio menú: el botón ⭐ Pase, justo al lado de Inicio. Ahí ves tu nivel, los premios exclusivos del mes, los 50 niveles, los retos de la semana y cómo ganar estrellas. Cuando tienes premios por cobrar sale un aviso amarillo en el botón.'])}catch(e){}
 try{i18nAdd([['🔊 Sonidos nuevos','🔊 New sounds','🔊 Nouveaux sons','🔊 Sons novos'],['Todos los sonidos, rehechos','Every sound, remade','Tous les sons refaits','Todos os sons refeitos'],['Prueba los sonidos','Try the sounds','Essaie les sons','Experimenta os sons'],['Botones, monedas, compras, premios, niveles, mensajes y regalos suenan ahora como campanitas con un poco de eco, y los de perder ya no rascan. Todo el juego suena más suave y sin chasquidos.','Buttons, coins, purchases, prizes, levels, messages and gifts now sound like little bells with a touch of echo, and losing sounds no longer scratch. The whole game sounds smoother, with no clicks.','Boutons, pièces, achats, gains, niveaux, messages et cadeaux sonnent maintenant comme des clochettes avec un peu d\'écho, et les sons de défaite ne grattent plus. Tout le jeu sonne plus doux, sans clics.','Botões, moedas, compras, prémios, níveis, mensagens e presentes soam agora como sininhos com um pouco de eco, e os de perder já não arranham. Todo o jogo soa mais suave e sem estalidos.'],['En Ajustes tienes botones para escuchar cada sonido.','In Settings there are buttons to hear each sound.','Dans Réglages, des boutons te permettent d\'écouter chaque son.','Em Definições tens botões para ouvir cada som.']])}catch(e){}
+try{i18nAdd([['⚡ Todo al instante','⚡ Everything, instantly','⚡ Tout, tout de suite','⚡ Tudo num instante'],['El juego ya no parpadea','No more flicker','Fini les clignotements','O jogo já não pisca'],['Canicas: botones nuevos','Marbles: new buttons','Billes : nouveaux boutons','Berlindes: botões novos'],['Entrada directa al 3D','Straight into 3D','Directement en 3D','Direto para o 3D'],['Más arreglos','More fixes','Autres corrections','Mais correções'],['Las tarjetas salen todas a la vez, nada empuja la pantalla ni aparece y desaparece, y los botones del casino responden siempre al primer toque.','Cards show up all at once, nothing pushes the screen or pops in and out, and casino buttons always react to the first tap.','Les cartes apparaissent toutes en même temps, rien ne pousse l\'écran ni n\'apparaît et disparaît, et les boutons du casino répondent toujours au premier toucher.','Os cartões aparecem todos ao mesmo tempo, nada empurra o ecrã nem aparece e desaparece, e os botões do casino respondem sempre ao primeiro toque.'],['Cada apuesta con su dibujo, canicas de verdad para elegir y lo que cobras si aciertas. Puedes preparar la siguiente apuesta mientras corren, ponerlas a velocidad x2 o saltar la carrera.','Every bet has its own picture, real marbles to choose from and what you get if you\'re right. Prepare your next bet while they race, set x2 speed or skip the race.','Chaque pari a son dessin, de vraies billes à choisir et ce que tu gagnes si tu as raison. Prépare le pari suivant pendant la course, passe en vitesse x2 ou saute la course.','Cada aposta com o seu desenho, berlindes a sério para escolher e o que recebes se acertares. Podes preparar a próxima aposta enquanto correm, pôr a velocidade x2 ou saltar a corrida.'],['Al abrir las canicas ya no sale el dibujo antiguo: ves la portada y enseguida la carrera.','Opening the marbles no longer shows the old drawing: you see the cover and then the race.','En ouvrant les billes, l\'ancien dessin n\'apparaît plus : tu vois la couverture puis la course.','Ao abrir os berlindes já não aparece o desenho antigo: vês a capa e logo a corrida.'],['El menú de abajo del móvil ya no corta «Competir», los eventos salen en una etiqueta que no mueve la pantalla y las canicas vuelven a funcionar en modo ahorro.','The phone\'s bottom menu no longer cuts off “Compete”, events show in a tag that doesn\'t move the screen and marbles work again in saver mode.','Le menu du bas sur mobile ne coupe plus « Compétition », les événements s\'affichent dans une étiquette qui ne bouge pas l\'écran et les billes remarchent en mode économie.','O menu de baixo do telemóvel já não corta «Competir», os eventos aparecem numa etiqueta que não mexe o ecrã e os berlindes voltam a funcionar no modo poupança.']])}catch(e){}
+try{if(!FAQ.some(x=>x[0]==='¿Puedo saltar la carrera de canicas o ponerla más rápida?'))FAQ.unshift(['¿Puedo saltar la carrera de canicas o ponerla más rápida?','Sí. Debajo del botón «¡Salida!» tienes «Velocidad x2» y «Saltar carrera». El resultado es el mismo: la carrera se calcula entera al salir y solo cambia lo que tardas en verla. Mientras corren también puedes elegir la apuesta de la siguiente.'])}catch(e){}
 /* al final de cargar: abrir la pantalla en la que estabas (antes podía romper el arranque, p. ej. desde Tu perfil) */
 try{if(typeof startV!=='undefined')go(view!==startV?startV:view)}catch(e){try{go('inicio')}catch(_){}}
 window.__casOK=1;
@@ -17297,7 +17407,7 @@ function nwMaybe(){try{if(S.nwSeen===NW_ID||!S.name)return;if(!$('#modal').hidde
 {const _onNW=openNotes;openNotes=function(auto){if(auto&&S.nwSeen!==NW_ID)return;return _onNW.apply(this,arguments)}}
 setTimeout(nwMaybe,2600);setInterval(nwMaybe,6000);setTimeout(nwBadges,800);
 /* botón para volver a verlo desde Novedades */
-setInterval(()=>{try{const box=$('#hlBody')||$('#v-ayuda');if(!box||$('#nwAgain'))return;const tl=box.querySelector('.tl');if(!tl)return;tl.insertAdjacentHTML('beforebegin','<button class="btn sm" id="nwAgain" style="margin-bottom:12px">🚀 Ver otra vez lo nuevo de hoy</button>')}catch(e){}},1500);
+function nwAgainBtn(){try{const box=$('#hlBody')||$('#v-ayuda');if(!box||$('#nwAgain'))return;const tl=box.querySelector('.tl');if(!tl)return;tl.insertAdjacentHTML('beforebegin','<button class="btn sm" id="nwAgain" style="margin-bottom:12px">🚀 Ver otra vez lo nuevo</button>')}catch(e){}}setInterval(nwAgainBtn,1500);
 document.addEventListener('click',e=>{if(e.target.closest('#nwAgain')){sfx('click');nwShow()}});
 try{i18nAdd([
  ['LA TORRE DE CASINETORI','THE CASINETORI TOWER','LA TOUR DE CASINETORI','A TORRE DE CASINETORI'],['ES TUYA','IT’S YOURS','ELLE EST À TOI','É TUA'],['LA TIENE','HELD BY','ELLE EST À','QUEM A TEM'],['SIN DUEÑO','NO OWNER','SANS PROPRIÉTAIRE','SEM DONO'],
@@ -18874,6 +18984,13 @@ function mb3TrackTex(th){return mb3Tex(256,256,(g,w,h)=>{
   else if(th.id==='volcan'){g.fillStyle='#2e211d';g.fillRect(0,0,w,h);g.strokeStyle='#ff6a1a';g.lineWidth=3;g.shadowColor='#ff8a2a';g.shadowBlur=10;for(let i=0;i<9;i++){g.beginPath();let x=(i*61)%w,y=0;g.moveTo(x,y);while(y<h){x+=(((i*31+y)%17)-8)*2;y+=22;g.lineTo(x,y)}g.stroke()}g.shadowBlur=0}
   else if(th.id==='caramelo'){g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#ff3b6b';for(let i=-4;i<8;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64+32,0);g.lineTo(i*64+32+h,h);g.lineTo(i*64+h,h);g.fill()}}
   else{g.fillStyle='#1d1f33';g.fillRect(0,0,w,h);g.fillStyle='#2c2f4a';for(let i=0;i<40;i++)g.fillRect((i*53)%w,(i*29)%h,3,3);g.fillStyle='#ffffffcc';g.fillRect(w/2-4,0,8,h*.45);g.fillStyle='#00f0ff';g.fillRect(0,0,8,h);g.fillRect(w-8,0,8,h)}},true)}
+/* vetas de canica de verdad: ruido suave sobre la esfera, con el color bien vivo */
+function mbSwirl(g,w,h,c,i){const im=g.createImageData(w,h),d=im.data,R=parseInt(c.slice(1,3),16),G=parseInt(c.slice(3,5),16),B=parseInt(c.slice(5,7),16),a=i*1.7+.6;
+  for(let y=0;y<h;y++){const la=(y/h-.5)*Math.PI,cy=Math.cos(la),Y=Math.sin(la);for(let x=0;x<w;x++){const lo=x/w*Math.PI*2,X=Math.cos(lo)*cy,Z=Math.sin(lo)*cy;
+    const n=Math.sin(3.1*X+1.7*Math.sin(2.3*Y+a)+a)+.6*Math.sin(5.3*Z+2.1*Math.sin(3.7*X+a*2))+.35*Math.sin(8.1*Y+3*Math.sin(4.4*Z-a));
+    const v=Math.sin(Y*3.4+n*1.25+a),u=Math.sin(Y*7.1-n*2+a*3);let k=.74+.3*(v*.5+.5),wh=0;if(v>.86)wh=(v-.86)/.14*.85;else if(u>.95)wh=.35;if(v<-.88)k*=.62;
+    const q=(y*w+x)*4;d[q]=Math.min(255,R*k+255*.05)*(1-wh)+255*wh;d[q+1]=Math.min(255,G*k+255*.05)*(1-wh)+255*wh;d[q+2]=Math.min(255,B*k+255*.05)*(1-wh)+255*wh;d[q+3]=255}}
+  g.putImageData(im,0,0)}
 function mb3SkyTex(th){return mb3Tex(16,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,th.sky[0]);gr.addColorStop(.55,th.sky[1]);gr.addColorStop(1,th.sky[2]);g.fillStyle=gr;g.fillRect(0,0,w,h);
   if(th.night){g.fillStyle='#fff';for(let i=0;i<40;i++){g.globalAlpha=.3+((i*7)%7)/10;g.fillRect((i*5)%w,(i*37)%(h*.5),1,1)}g.globalAlpha=1}})}
 /* ---------- forma de cada circuito ---------- */
@@ -18955,7 +19072,7 @@ function mb3Build(th){const S3=new THREE.Scene(),rnd=mb3Rand(th.id.length*977+th
     const cols=['#00f0ff','#ff3bd4','#ffd600','#39ff7a'];for(let i=0;i<12;i++){const u=.08+i*.075,f=mb3Frame(curve,u);const ring=new THREE.Mesh(new THREE.TorusGeometry(MB3_HW*1.45,.12,8,40,Math.PI),M(cols[i%4],{emissive:cols[i%4],emissiveIntensity:2}));ring.position.copy(f.p);ring.lookAt(f.p.clone().add(f.t));ring.position.addScaledVector(f.up,-.2);deco.add(ring);MB3.fx.push(t=>{ring.material.emissiveIntensity=1.5+Math.sin(t*6+i)*.8})}
     const tun=new THREE.Mesh(new THREE.CylinderGeometry(MB3_HW*1.6,MB3_HW*1.6,1,20,1,true,0,Math.PI),M('#22243a',{side:THREE.DoubleSide}));void tun}
   /* canicas */
-  const marbles=MB_C.map(([n,c],i)=>{const tex=mb3Tex(128,64,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.strokeStyle='#ffffffcc';g.lineWidth=4;for(let k=0;k<3;k++){g.beginPath();for(let x=0;x<=w;x+=4)g.lineTo(x,h/2+Math.sin(x/w*6.28*2+k*2+i)*14+(k-1)*12);g.stroke()}});
+  const marbles=MB_C.map(([n,c],i)=>{const tex=MB3.tx&&MB3.tx[i]||((MB3.tx=MB3.tx||[])[i]=mb3Tex(256,128,(g,w,h)=>mbSwirl(g,w,h,c,i)));
     const m=new THREE.Mesh(new THREE.SphereGeometry(MB3_R,28,20),new THREE.MeshPhysicalMaterial({map:tex,roughness:.18,metalness:0,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.55,emissive:c,emissiveIntensity:.22}));m.castShadow=true;S3.add(m);return m});
   const mk=new THREE.Mesh(new THREE.ConeGeometry(.42,.95,4),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff',emissiveIntensity:1.1}));mk.rotation.x=Math.PI;S3.add(mk);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(MB3_R*1.55,.07,8,32),new THREE.MeshBasicMaterial({color:'#fff'}));S3.add(ring);mk.userData.ring=ring;
@@ -18982,21 +19099,21 @@ function mb3Place(sc,p,lat,dt,spin){const out=[];for(let i=0;i<MB_N;i++){const p
     if(spin){const d=prev.distanceTo(q);if(d>0&&d<3)m.rotateOnWorldAxis(f.side,-d/MB3_R)}o.f=f;o.q=q});return out}
 /* ---------- arranque ---------- */
 async function mb3Ensure(){const stage=document.querySelector('#c-mb .mb-stage');if(!stage||MB3.el)return MB3.ok;
-  if(!mb3GL()||cfg("lite")){MB3.tried=true;return false}const ok=await mb3Load();if(!ok||!window.THREE)return false;
+  if(!mbCan3D()){MB3.tried=true;return false}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const ok=await mb3Load();if(!ok||!window.THREE)return false;
   try{const box=document.createElement('div');box.className='mb3';box.innerHTML='<div class="mb3hud"><div class="mb3trk"></div><div class="mb3pos"></div></div><div class="mb3big"></div>';stage.appendChild(box);MB3.el=box;
     const lowEnd=(navigator.hardwareConcurrency||4)<=4||Math.min(screen.width,screen.height)<500;MB3.shadows=!lowEnd;
     const R=new THREE.WebGLRenderer({antialias:!lowEnd,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,lowEnd?1.25:1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=MB3.shadows;R.shadowMap.type=THREE.PCFSoftShadowMap;
     box.prepend(R.domElement);MB3.R=R;MB3.cam=new THREE.PerspectiveCamera(55,1,.1,400);
-    const fit=()=>{const w=stage.clientWidth||360,h=Math.round(Math.min(w*.9,innerHeight*.62));box.style.height=h+'px';R.setSize(w,h,false);R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';MB3.cam.aspect=w/h;MB3.cam.updateProjectionMatrix()};
+    const fit=()=>{const w=stage.clientWidth||360,h=stage.clientHeight>80?stage.clientHeight:Math.round(Math.min(w*.9,innerHeight*.62));R.setSize(w,h,false);R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';MB3.cam.aspect=w/h;MB3.cam.updateProjectionMatrix()};
     fit();try{new ResizeObserver(fit).observe(stage)}catch(_){addEventListener('resize',fit)}
-    stage.classList.add('mb3on');MB3.ok=true;mb3SetTheme(mb3Pick());mb3Loop();return true}
+    stage.classList.add('mb3on');await new Promise(r=>setTimeout(r,30));mb3SetTheme(mb3Pick());await new Promise(r=>setTimeout(r,30));MB3.ok=true;mb3Loop();return true}
   catch(e){console.warn('mb3',e);MB3.ok=false;try{MB3.el&&MB3.el.remove()}catch(_){}MB3.el=null;return false}}
 function mb3Pick(){let t;do{t=MB3_TH[Math.floor(Math.random()*MB3_TH.length)]}while(MB3_TH.length>1&&t===MB3.theme);return t}
 function mb3SetTheme(th){MB3.theme=th;if(!MB3.scenes[th.id])MB3.scenes[th.id]=mb3Build(th);MB3.cur=MB3.scenes[th.id];const sc=MB3.cur;MB3.fx=sc.fx;
   MB3.lat=mbIdx().map(i=>(i%4-1.5)*1.15);MB3.p=Array(MB_N).fill(0);mb3Place(sc,MB3.p,MB3.lat,0,false);MB3.camP=null;sc.conf.p.visible=false;
   const t=MB3.el&&MB3.el.querySelector('.mb3trk');if(t)t.textContent=th.n;mb3Hud()}
 function mb3Hud(){const el=MB3.el&&MB3.el.querySelector('.mb3pos');if(!el)return;const ord=mbIdx().sort((a,b)=>MB3.p[b]-MB3.p[a]);
-  el.innerHTML=ord.map((i,k)=>`<span class="${i===MB.pick?'me':''}"><b>${k+1}º</b><i style="background:${MB_C[i][1]}"></i>${MB_C[i][0]}</span>`).join('')}
+  el.innerHTML=ord.map((i,k)=>`<span class="${i===MB.pick?'me':''}"><b>${k+1}º</b><em class="ball" style="--k:${i}"></em>${MB_C[i][0]}</span>`).join('')}
 /* ---------- bucle de dibujo (solo cuando se ve el juego) ---------- */
 function mb3Loop(){cancelAnimationFrame(MB3.raf);const f=t=>{MB3.raf=requestAnimationFrame(f);if(!MB3.ok||!MB3.el||MB3.el.getClientRects().length===0||document.hidden)return;
   const dt=Math.min(.05,(t-(MB3.last||t))/1000);MB3.last=t;const busy=!!(MB3.run||MB3.replay);if(!busy&&t-(MB3.idleT||0)<33)return;MB3.idleT=t;
@@ -19018,7 +19135,7 @@ function mb3Loop(){cancelAnimationFrame(MB3.raf);const f=t=>{MB3.raf=requestAnim
   /* confeti */
   const C=sc.conf;if(C.p.visible){C.t+=dt;for(let i=0;i<C.n;i++){C.v[i*3+1]-=9*dt;C.a[i*3]+=C.v[i*3]*dt;C.a[i*3+1]+=C.v[i*3+1]*dt;C.a[i*3+2]+=C.v[i*3+2]*dt}C.p.geometry.attributes.position.needsUpdate=true;if(C.t>4)C.p.visible=false}
   if(busy&&t-(MB3.hudT||0)>200){MB3.hudT=t;mb3Hud()}
-  MB3.R.render(sc.S3,cam)};MB3.raf=requestAnimationFrame(f)}
+  MB3.R.render(sc.S3,cam);if(!MB3.live&&(MB3.nf=(MB3.nf||0)+1)>1)mbLive()};MB3.raf=requestAnimationFrame(f)}
 function mb3Confetti(){const sc=MB3.cur,C=sc.conf,f=mb3Frame(sc.curve,MB3_U1);for(let i=0;i<C.n;i++){C.a[i*3]=f.p.x+(Math.random()-.5)*2;C.a[i*3+1]=f.p.y+5;C.a[i*3+2]=f.p.z+(Math.random()-.5)*2;C.v[i*3]=(Math.random()-.5)*12;C.v[i*3+1]=4+Math.random()*9;C.v[i*3+2]=(Math.random()-.5)*12}C.t=0;C.p.visible=true}
 function mb3Big(txt,cls){const b=MB3.el&&MB3.el.querySelector('.mb3big');if(!b)return;b.className='mb3big '+(cls||'');b.textContent=txt;void b.offsetWidth;b.classList.add('on')}
 /* ---------- la carrera (mismo sorteo que la versión 2D) ---------- */
@@ -19067,8 +19184,6 @@ async function mbGo2D(){if(MB.busy)return;const msg=$('#mbMsg'),bet=c10Bet(msg);
   const w=ord[0];MB.hist.unshift(w);const win=w===MB.pick,pay=win?Math.floor(bet*MB3_X):0;c10Settle('mb',bet,pay);
   if(win){msg.innerHTML=`¡Gana la <b>${MB_C[w][0]}</b>! Cobras ${c10E(pay)}`;c10Cheer(MB3_X,$('#mbCv'))}else{msg.textContent=`Gana la ${MB_C[w][0]}. Pierdes ${short(bet)} €.`;sfx('lose')}
   MB.busy=false;setTimeout(()=>{if(!MB.busy){MB.p=Array(MB_N).fill(0);mbDraw()}},2500)}
-/* el juego se registra con la función antigua, así que comprobamos cada segundo si está abierto */
-setInterval(()=>{const c=document.getElementById('c-mb');if(c&&!c.hidden&&c.offsetParent&&!MB3.el&&!MB3.tried){MB3.tried=true;mb3Ensure().then(ok=>{if(!ok)MB3.tried=false})}},1000);
 /* ===================== 2026-12-12 (3): canicas con FÍSICA REAL y apuestas locas =====================
    Nada está preparado: cada carrera se simula de verdad (gravedad, rozamiento, aire, fuerza hacia fuera en
    las curvas, rebotes en las paredes y choques entre canicas) y gana la que llega primero.
@@ -19158,9 +19273,9 @@ function mbBetOk(){return MB.type==='win'||MB.type==='pod'?true:MB.sel.length===
 function mbWon(ord){const T=MB.type;if(T==='win')return ord[0]===MB.pick;if(T==='pod')return ord.slice(0,3).includes(MB.pick);const n=mbNeed();for(let k=0;k<n;k++)if(ord[k]!==MB.sel[k])return false;return true}
 function mbMine(){return MB.type==='win'||MB.type==='pod'?[MB.pick]:MB.sel.slice()}
 /* la carrera */
-async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk()){msg.textContent=MB.type==='exa'?'Elige la 1ª y la 2ª (toca dos colores en orden).':'Elige la 1ª, la 2ª y la 3ª (toca tres colores en orden).';try{sfx('lose')}catch(_){}return}
-  const bet=c10Bet(msg);if(!bet)return;MB.busy=true;MB3.replay=null;const mult=MBP[MB.type][0];
-  if(three){mb3SetTheme(MB3.next||MB3.theme);MB3.next=null}
+async function mbRun(three){if(MB.busy)return;MB3.replay=null;MB3.run=null;mbApply();const msg=$('#mbMsg');if(!mbBetOk()){msg.textContent=MB.type==='exa'?'Elige la 1ª y la 2ª (toca dos colores en orden).':'Elige la 1ª, la 2ª y la 3ª (toca tres colores en orden).';try{sfx('lose')}catch(_){}return}
+  const bet=c10Bet(msg);if(!bet)return;MB.busy=true;MB.skip=false;mbxSync();const mult=MBP[MB.type][0];
+  if(three){await mbScene(MB3.next||MB3.theme);MB3.next=null}else mbGrid();
   const pf=mbProfile(three?MB3.cur:null),obs=mbObsLayout(pf.L,pf),sim=mbSim(pf,obs),F=sim.frames,lead=sim.order[0],tWin=sim.fin[lead]>0?sim.fin[lead]:F.length*sim.REC;
   if(three)try{mb3ObsBuild(MB3.cur,obs,pf.L)}catch(e){console.warn(e)}
   const speed=Math.max(1.15,Math.min(2.5,tWin/15.5)),tEnd=Math.min(F.length*sim.REC,tWin+2.2);
@@ -19169,10 +19284,10 @@ async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk(
       const ss=F[a][0][i]*(1-ww)+F[b][0][i]*ww,xx=F[a][1][i]*(1-ww)+F[b][1][i]*ww;const wasDead=MB3.dead[i]>0;MB3.p[i]=ss/sim.L;MB3.lat[i]=xx;MB.p[i]=Math.min(1,ss/sim.L);MB3.z[i]=F[a][2][i]*(1-w)+F[b][2][i]*w;MB3.dead[i]=da>0?da-w/30:0;MB3.dc=MB3.dc||[];MB3.dc[i]=F[a][4]?F[a][4][i]:1;
       if(!wasDead&&MB3.dead[i]>0&&!MB3.replay){try{mbAud.fall(MB3.dc[i],mbMine().includes(i))}catch(_){}}}};
   msg.textContent='¡Preparados…!';sfx('click');const INTRO=three?1400:300;MB3._pp=null;mbAud.start();
-  await new Promise(res=>{const t0=performance.now();let lastTk=0,said=0,goSaid=0;const step=t=>{const e=t-t0;
-      if(e<INTRO){if(three){MB3.run.intro=true;MB3.run.introK=e/INTRO;if(!said){said=1;mb3Big(MB3.theme.n,'trk')}}return false}
+  await new Promise(res=>{const t0=performance.now();let said=0,goSaid=0,stN=0,lt=0;const step=t=>{const e=t-t0;
+      if(e<INTRO&&!MB.skip){if(three){MB3.run.intro=true;MB3.run.introK=e/INTRO;if(!said){said=1;mb3Big(MB3.theme.n,'trk')}}return false}
       if(!goSaid){goSaid=1;if(MB3.run)MB3.run.intro=false;if(three)mb3Big('¡YA!','go');msg.textContent='¡Allá van!';try{sfx('big')}catch(_){}}
-      const st=(e-INTRO)/1000*speed;pose(st);
+      const dS=lt?Math.min(.1,(t-lt)/1000):0;lt=t;stN=MB.skip?tEnd:stN+dS*speed*(S.mbX2?2:1);const st=stN;pose(st);
       try{const now=MB3.p.slice();if(MB3._pp){let sum=0;for(let i=0;i<MB_N;i++)sum+=Math.abs(now[i]-MB3._pp[i]);const vel=sum/MB_N*sim.L/Math.max(.001,(t-(MB3._pt||t))/1000);mbAud.update(Math.min(30,vel))}MB3._pp=now;MB3._pt=t;mbAud.clacks()}catch(_){}
       return st>=tEnd};
     if(three){MB3.run={intro:true,introK:0,step(t){if(step(t)){MB3.run=null;res()}}}}
@@ -19182,12 +19297,17 @@ async function mbRun(three){if(MB.busy)return;const msg=$('#mbMsg');if(!mbBetOk(
   if(three)mb3Confetti();
   if(win){msg.innerHTML=`¡Acertaste! ${podTxt}. Cobras ${c10E(pay)}`;c10Cheer(mult,three?MB3.el:$('#mbCv'));if(three)mb3Big(mult>=50?'¡LOCURA! '+mbXT(mult):'¡HAS GANADO!','win')}
   else{msg.textContent=`${podTxt}. Pierdes ${short(bet)} €.`;sfx('lose');if(three)mb3Big('Gana la '+MB_C[ord[0]][0],'lose')}
-  MB.busy=false;
-  MB3.dead=Array(MB_N).fill(0);mb3Hud();
-  if(three){MB3.next=mb3Pick();/* repetición a cámara lenta de la llegada */
-    const r0=Math.max(0,tWin-2.2),r1=Math.min(F.length*sim.REC,tWin+.8);let k0=performance.now();MB3.replay={w:lead,step(t){const st=r0+(t-k0)/1000*.5;pose(Math.min(st,r1));if(st>=r1){MB3.replay=null;setTimeout(()=>{if(!MB.busy&&!MB3.run&&!MB3.replay)mb3SetTheme(MB3.next)},1800)}}};setTimeout(()=>{if(MB3.replay)mb3Big('REPETICIÓN','rep')},60)}
+  MB.busy=false;const skipped=MB.skip;MB.skip=false;
+  MB3.dead=Array(MB_N).fill(0);mb3Hud();mbxSync();
+  if(three&&skipped){MB3.next=mb3Pick();setTimeout(()=>{if(!MB.busy&&!MB3.run)mbScene(MB3.next).then(mbApply)},1600)}
+  else if(three){MB3.next=mb3Pick();/* repetición a cámara lenta de la llegada */
+    const r0=Math.max(0,tWin-2.2),r1=Math.min(F.length*sim.REC,tWin+.8);let k0=performance.now();MB3.replay={w:lead,step(t){const st=r0+(t-k0)/1000*.5;pose(Math.min(st,r1));if(st>=r1){MB3.replay=null;mbApply();mbxSync();setTimeout(()=>{if(!MB.busy&&!MB3.run&&!MB3.replay)mbScene(MB3.next)},1800)}}};setTimeout(()=>{if(MB3.replay)mb3Big('REPETICIÓN','rep')},60)}
   else setTimeout(()=>{if(!MB.busy){mbGrid();mbDraw()}},2500)}
-mbGo=function(){return mbRun(!!MB3.ok&&!c10Lite())};
+mbGo=async function(){if(MB.busy||MB.wait)return;if(mbCan3D()&&!MB.no3d&&!MB3.ok){MB.wait=1;try{await mb3Ensure()}catch(_){}MB.wait=0}return mbRun(!!MB3.ok&&mbCan3D())};
+/* cambio de circuito: cartelito con el nombre mientras se construye (antes se quedaba parado un momento) */
+async function mbScene(th){if(!MB3.el||!th)return;if(MB3.theme===th&&MB3.cur)return mb3SetTheme(th);if(MB3.scenes[th.id])return mb3SetTheme(th);const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  let c=MB3.el.querySelector('.mb3next');if(!c){c=document.createElement('div');c.className='mb3next';MB3.el.appendChild(c)}c.innerHTML=`<small>Siguiente circuito</small><b>${th.n}</b>`;c.classList.add('on');await raf2();await new Promise(r=>setTimeout(r,140));
+  mb3SetTheme(th);try{MB3.R.compile(MB3.cur.S3,MB3.cam)}catch(_){}await raf2();c.classList.remove('on')}
 mbGo2D=function(){return mbRun(false)};
 /* 2D: carril según la posición lateral real */
 mbDraw=function(){const cv=$('#mbCv');if(!cv)return;const g=cv.getContext('2d'),W=360,H=290;g.clearRect(0,0,W,H);
@@ -19445,6 +19565,85 @@ const SND_TEST=['click','coin','buy','win','big','lose','level','msg','gift','ja
    [['click','👆','Botón'],['coin','🪙','Moneda'],['buy','🛍️','Comprar'],['win','🏆','Ganar'],['big','🎉','Premio gordo'],['lose','😢','Perder'],['level','⭐','Nivel'],['msg','💬','Mensaje'],['gift','🎁','Regalo'],['jackpot','💎','Bote']].map(x=>`<button class="btn alt sm" data-sndt="${x[0]}"><span class="emo">${x[1]}</span> ${x[2]}</button>`).join('')+'</div>';v.appendChild(p)}}catch(_){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sndt]');if(b){e.stopPropagation();sfx(b.dataset.sndt)}},true);
 try{i18nAdd([['🔊 Prueba los sonidos','🔊 Try the sounds','🔊 Essaie les sons','🔊 Experimenta os sons'],['Botón','Button','Bouton','Botão'],['Moneda','Coin','Pièce','Moeda'],['Comprar','Buy','Acheter','Comprar'],['Ganar','Win','Gagner','Ganhar'],['Premio gordo','Big prize','Gros lot','Prémio grande'],['Perder','Lose','Perdre','Perder'],['Nivel','Level','Niveau','Nível'],['Mensaje','Message','Message','Mensagem'],['Regalo','Gift','Cadeau','Presente'],['Bote','Jackpot','Jackpot','Jackpot']])}catch(_){}
+/* ===================== 2026-12-22: todo en su sitio desde el primer momento =====================
+   Antes cada tarjeta se montaba a su ritmo (medio segundo, segundo y medio, cuatro segundos…) y empujaba lo de abajo.
+   Ahora se monta todo de golpe al abrir cada sección y al arrancar, antes de que se vea. */
+const nowTry=f=>{try{return f()}catch(e){}};
+const NOW_IN={
+  inicio:()=>{[()=>wListMount(),()=>wSwitchDraw(),()=>safeMount(),()=>seCard(),()=>startCard(),()=>guDayMount(),()=>ptMount(),()=>{if(S.name)psCard()},()=>tqCard(),()=>hqEvIco(),()=>hoyNav(),()=>foldSync(),()=>homeMason()].forEach(nowTry)},
+  casino:()=>{[()=>rqMount(),()=>rqSync(),()=>olBtnSync(),()=>freeRender(),()=>lzDraw(),()=>betFit(),()=>foldSync()].forEach(nowTry)},
+  arcade:()=>nowTry(arGamesBtn),
+  ayuda:()=>nowTry(nwAgainBtn),
+  rico:()=>{nowTry(()=>skRender());nowTry(foldSync)}};
+function nowMount(v){try{const f=NOW_IN[v||view];if(f)f();nowTry(buffStack);nowTry(fitNums);numFitAll()}catch(e){}}
+{const _goNow=go;go=function(){const r=_goNow.apply(this,arguments);nowMount();return r}}
+{const _scNow=showCasino;showCasino=function(){const r=_scNow.apply(this,arguments);nowTry(howtoCas);nowTry(()=>{rqMount();rqSync();freeRender()});return r}}
+{const _rhNow=renderAyuda;renderAyuda=function(){const r=_rhNow.apply(this,arguments);nowTry(nwAgainBtn);return r}}
+/* lo que llega por internet (clasificación, récords…) se actualiza sin tirar y rehacer la lista entera, salvo que la hayas pedido tú */
+let lastTouch=-1e9;['pointerdown','keydown','click'].forEach(t=>addEventListener(t,()=>{lastTouch=performance.now()},{capture:true,passive:true}));
+const calmNet=f=>function(){const a=arguments,me=this;if(window.__calm&&performance.now()-lastTouch>450)return __calm.run(()=>f.apply(me,a));return f.apply(me,a)};
+renderRank=calmNet(renderRank);renderCasRec=calmNet(renderCasRec);renderKing=calmNet(renderKing);
+/* arranque: se monta todo y se quita la pantalla de carga */
+(function(){try{[()=>evRender(),()=>xmDeco(),()=>fx11Brand(),()=>buffStack(),()=>nwBadges(),()=>tqMine(),()=>bcMine(),()=>nowMount(),()=>pendDraw(),()=>setBarH(),()=>homeMason(),()=>numFitAll()].forEach(nowTry)}catch(e){}
+  let done=0;const go_=()=>{if(done)return;done=1;requestAnimationFrame(()=>{nowTry(()=>{homeMason();numFitAll()});document.documentElement.classList.add('rdy');setTimeout(()=>{const b=document.getElementById('boot');if(b)b.remove()},400)})};
+  try{const F=document.fonts;if(F&&F.load){Promise.race([Promise.all([F.load('400 20px Anton'),F.load('700 16px Archivo')]),new Promise(r=>setTimeout(r,900))]).then(go_,go_)}else go_()}catch(e){go_()}setTimeout(go_,1200)})();
+/* ===================== 2026-12-22: canicas — entrada sin imagen vieja, botones nuevos e instantáneos, x2 y saltar ===================== */
+MB.nx={type:MB.type,pick:MB.pick,sel:MB.sel.slice()};
+/* lo que tocas se guarda al momento; si hay una carrera en marcha, vale para la siguiente */
+function mbApply(){if(MB.busy||MB3.run||MB3.replay)return false;const n=MB.nx;MB.type=n.type;MB.pick=n.pick;MB.sel=n.sel.slice();return true}
+const mbNeedNx=()=>MBP[MB.nx.type][3];
+const MBX_IC={
+ win:`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#b86a00"/></linearGradient></defs><path d="M15 12H7c0 12 4 18 13 19M49 12h8c0 12-4 18-13 19" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/><path d="M15 12H7c0 12 4 18 13 19M49 12h8c0 12-4 18-13 19" fill="none" stroke="url(#mxg1)" stroke-width="3.6" stroke-linecap="round"/><path d="M15 7h34c0 20-5 32-17 32S15 27 15 7z" fill="url(#mxg1)" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M21 12c0 11 2 18 6 22" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><path d="M28 39h8v7h-8z" fill="#c98100" stroke="#000" stroke-width="3"/><path d="M18 46h28l3 10H15z" fill="#5b2f12" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M32 13l3 6 6.6.9-4.8 4.6 1.2 6.5-6-3.1-6 3.1 1.2-6.5-4.8-4.6L29 19z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>`,
+ pod:`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mxg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#1d63d8"/></linearGradient></defs><g stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M4 36h18v22H4z" fill="url(#mxg2)"/><path d="M42 42h18v16H42z" fill="url(#mxg2)"/><path d="M22 26h20v32H22z" fill="url(#mxg2)"/><circle cx="13" cy="26" r="7.5" fill="#1565ff"/><circle cx="51" cy="32" r="7.5" fill="#00d43a"/><circle cx="32" cy="15" r="9" fill="#ff1a1a"/></g><g fill="#fff" opacity=".85"><ellipse cx="29" cy="11" rx="3.4" ry="2.3"/><ellipse cx="10.6" cy="22.8" rx="2.6" ry="1.8"/><ellipse cx="48.6" cy="28.8" rx="2.6" ry="1.8"/></g><g font-family="Anton,Impact,Arial" font-size="17" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="32" y="49">1</text><text x="13" y="54">2</text><text x="51" y="57" font-size="14">3</text></g></svg>`,
+ exa:`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mxg3" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#fff5a0"/><stop offset=".4" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff3d00"/></radialGradient></defs><path d="M33 3c3 10 17 16 17 34 0 13-8 23-19 23S12 51 12 39c0-8 4-13 8-17 0 5 2 8 5 9 0-11 3-19 8-28z" fill="url(#mxg3)" stroke="#000" stroke-width="3" stroke-linejoin="round"/><g stroke="#000" stroke-width="2.6"><circle cx="24" cy="43" r="10" fill="#ff3dc8"/><circle cx="41" cy="49" r="8.5" fill="#00e5e5"/></g><g font-family="Anton,Impact,Arial" fill="#fff" stroke="#000" stroke-width="2.6" paint-order="stroke" text-anchor="middle"><text x="24" y="49" font-size="16">1</text><text x="41" y="54" font-size="13">2</text></g></svg>`,
+ tri:`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mxg4" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe14d"/><stop offset="1" stop-color="#ff2ea6"/></radialGradient></defs><path d="M32 2l6 12 11-8-1 13 14-2-9 11 10 7-13 3 5 13-13-5-3 14-9-10-9 10-1-14-14 4 6-12L1 33l12-5-8-11 13 2-2-13 11 8z" fill="url(#mxg4)" stroke="#000" stroke-width="3" stroke-linejoin="round"/><g stroke="#000" stroke-width="2.4"><circle cx="22" cy="38" r="8" fill="#ff1a1a"/><circle cx="42" cy="38" r="8" fill="#1565ff"/><circle cx="32" cy="23" r="8.6" fill="#ffe500"/></g><g font-family="Anton,Impact,Arial" font-size="12" fill="#fff" stroke="#000" stroke-width="2.4" paint-order="stroke" text-anchor="middle"><text x="32" y="28">1</text><text x="22" y="42.5">2</text><text x="42" y="42.5">3</text></g></svg>`};
+const MBX_NM={win:['Ganadora','Llega la primera'],pod:['Podio','Entre las 3 primeras'],exa:['Exacta','1ª y 2ª en orden'],tri:['Locura','1ª, 2ª y 3ª en orden']};
+/* se crea UNA vez; después solo se encienden y se apagan los botones */
+function mbxBuild(){const b=$('#mbBets');if(!b||b.querySelector('.mbx'))return;b.className='mbxw';const lb=b.parentNode.querySelector('.c10-lbl');if(lb&&/canica/i.test(lb.textContent))lb.remove();
+  b.innerHTML=`<div class="mbx"><div class="mbx-h"><i>1</i>¿A qué apuestas?</div>
+   <div class="mbx-t">${Object.keys(MBP).map(k=>`<button type="button" class="mbx-b t-${k}" data-mxt="${k}" aria-pressed="false"><span class="ic">${MBX_IC[k]}</span><span class="tx"><b>${MBX_NM[k][0]}</b><small>${MBX_NM[k][1]}</small></span><em>${mbXT(MBP[k][0])}</em></button>`).join('')}</div>
+   <div class="mbx-h"><i>2</i><span id="mbxQ">Elige tu canica</span><button type="button" class="mbx-r" data-mxr>🎲 Al azar</button></div>
+   <div class="mbx-c">${MB_C.map(([n,c],i)=>`<button type="button" class="mbx-m" data-mxc="${i}" aria-pressed="false" aria-label="${n}" style="--c:${c};--k:${i}"><span class="ball"></span><b>${n}</b><u></u></button>`).join('')}</div>
+   <div class="mbx-s"><div class="sl" id="mbxSl"></div><div class="mbx-p"><small>Si aciertas cobras</small><b id="mbxPay">0 €</b></div></div></div>`;
+  const go_=$('#mbGo');if(go_&&!$('#mbxX2'))go_.insertAdjacentHTML('afterend',`<div class="mbx-x"><button type="button" id="mbxX2" aria-pressed="false">⏩ Velocidad x2</button><button type="button" id="mbxSk" disabled>⏭️ Saltar carrera</button></div>`)}
+function mbxSync(){const b=$('#mbBets');if(!b||!b.querySelector('.mbx'))return;const n=MB.nx,need=mbNeedNx(),one=need===1;const set=(e,a,v)=>{v=String(v);if(e.getAttribute(a)!==v)e.setAttribute(a,v)},txt=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+  b.querySelectorAll('[data-mxt]').forEach(e=>set(e,'aria-pressed',e.dataset.mxt===n.type));
+  b.querySelectorAll('[data-mxc]').forEach(e=>{const i=+e.dataset.mxc,k=n.sel.indexOf(i),on=one?n.pick===i:k>=0;set(e,'aria-pressed',on);txt(e.lastElementChild,!one&&k>=0?(k+1)+'ª':'')});
+  txt($('#mbxQ'),one?(n.type==='win'?'¿Cuál llega primera?':'¿Cuál llega al podio?'):'Toca '+need+' en orden de llegada');
+  const sl=$('#mbxSl'),pk=one?[n.pick]:Array.from({length:need},(_,k)=>n.sel[k]??-1),key=n.type+pk.join();
+  if(sl.dataset.k!==key){sl.dataset.k=key;sl.innerHTML=pk.map((i,k)=>`<span class="${i<0?'em':''}" style="--k:${Math.max(0,i)}">${i<0?`<i>${k+1}ª</i>`:'<span class="ball"></span>'}</span>`).join('')}
+  let m=0;try{m=curBet()}catch(_){}const pay=short(Math.floor(Math.max(0,m)*MBP[n.type][0]))+' €';txt($('#mbxPay'),pay);
+  const x2=$('#mbxX2'),sk=$('#mbxSk');if(x2)set(x2,'aria-pressed',!!S.mbX2);if(sk){const off=!(MB.busy||MB3.replay);if(sk.disabled!==off)sk.disabled=off}
+  b.classList.toggle('next',!!MB.busy)}
+function mbxPick(e){const t=e.target.closest&&e.target.closest('[data-mxt],[data-mxc],[data-mxr],#mbxX2,#mbxSk');if(!t||t.disabled)return false;const n=MB.nx;
+  if(t.dataset.mxt){if(n.type!==t.dataset.mxt){const was=MBP[n.type][3],now=MBP[t.dataset.mxt][3];n.type=t.dataset.mxt;if(now>1&&was===1)n.sel=[];else if(now>1)n.sel=n.sel.slice(0,now)}}
+  else if(t.dataset.mxc!=null){const i=+t.dataset.mxc,need=mbNeedNx();if(need===1)n.pick=i;else{const k=n.sel.indexOf(i);if(k>=0)n.sel.splice(k,1);else if(n.sel.length<need)n.sel.push(i);else n.sel=[i];if(n.sel.length)n.pick=n.sel[0]}}
+  else if(t.dataset.mxr!=null){const need=mbNeedNx(),L=mbIdx();for(let i=MB_N-1;i>0;i--){const j=c10I(i+1);[L[i],L[j]]=[L[j],L[i]]}n.pick=L[0];n.sel=need>1?L.slice(0,need):[]}
+  else if(t.id==='mbxX2'){S.mbX2=!S.mbX2;try{save()}catch(_){}}
+  else if(t.id==='mbxSk'){MB.skip=true;if(MB3.replay){MB3.replay=null;try{mb3SetTheme(MB3.next||MB3.theme)}catch(_){}}}
+  t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');try{sfx('click')}catch(_){}
+  if(mbApply()){try{if(MB3.ok)mb3Hud();else mbDraw()}catch(_){}}mbxSync();return true}
+/* con ratón responde al apretar; con el dedo, al tocar (así se puede deslizar la pantalla sin elegir sin querer) */
+let mbxT=0;
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;if(e.target.closest&&e.target.closest('#c-mb')&&mbxPick(e))mbxT=performance.now()},true);
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#c-mb .mbx,#c-mb .mbx-x'))return;if(e.detail&&performance.now()-mbxT<700)return;mbxPick(e)});
+/* ---------- qué se ve en la pantalla del juego: portada mientras carga → 3D (nunca el dibujo antiguo) ---------- */
+let mbGLok=null;const mbCan3D=()=>{if(mbGLok===null)mbGLok=mb3GL();return mbGLok&&!c10Lite()};
+function mbStage(){const st=document.querySelector('#c-mb .mb-stage');if(!st)return;const d3=mbCan3D()&&!MB.no3d;st.classList.toggle('is2d',!d3);
+  if(d3&&!MB3.live){let l=st.querySelector('.mbload');if(!l){l=document.createElement('div');l.className='mbload';l.innerHTML=`<div class="mbl-b">${[0,3,1,6].map((k,i)=>`<span class="ball" style="--k:${k};--d:${i*.12}s"></span>`).join('')}</div><b>Preparando la pista…</b>`;st.appendChild(l)}}
+  if(!d3){const l=st.querySelector('.mbload');if(l)l.remove()}}
+function mbLive(){if(MB3.live)return;MB3.live=true;const st=document.querySelector('#c-mb .mb-stage'),l=st&&st.querySelector('.mbload');if(l){l.classList.add('out');setTimeout(()=>l.remove(),320)}}
+mbUI=function(){mbxBuild();mbStage();mbApply();mbxSync();if(!mbCan3D()||MB.no3d){mbDraw();try{c10Ui()}catch(e){}return}
+  if(!MB3.el)mb3Ensure().then(ok=>{if(ok){mb3Hud()}else if(!MB3.el){MB.no3d=true;mbStage();mbDraw()}})};
+C10SHOW.mb=mbUI;C10UPD.mb=function(){mbStage();mbApply();mbxSync();if(!MB3.el&&mbCan3D()&&!MB.no3d)mbUI()};
+{const _ub=updBetUI;updBetUI=function(){const r=_ub.apply(this,arguments);try{if(casTab==='mb'&&view==='casino')mbxSync()}catch(_){}return r}}
+/* la lista de la carrera cambia de orden sin parpadear */
+{const _hud=mb3Hud;mb3Hud=window.__calm?function(){const a=arguments,m=this;return __calm.run(()=>_hud.apply(m,a))}:_hud}
+/* precarga: en cuanto entras al Casino se baja el motor 3D (solo si el móvil y la conexión van bien) */
+function preload3D(){try{const n=navigator.connection;if(window.THREE||MB3.loading||c10Lite()||(n&&(n.saveData||/2g/.test(n.effectiveType||''))))return;(window.requestIdleCallback||(f=>setTimeout(f,900)))(()=>{try{mb3Load()}catch(_){}},{timeout:2500})}catch(_){}}
+{const _goPl=go;go=function(){const r=_goPl.apply(this,arguments);if(view==='casino')preload3D();return r}}
+if(view==='casino')preload3D();
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-cz="mb"]')&&mbCan3D())mb3Load()},{capture:true,passive:true});
 })();
 </script>
 
